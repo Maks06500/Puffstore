@@ -309,43 +309,9 @@
 
   <script>
     const ADMIN_SECRET_CODE = '1403';
-    const STORAGE_KEY = 'jnr_falcon_18k_flavors_v3';
+    const STORAGE_KEY = 'jnr_falcon_18k_flavors_v4';
     const IG_HANDLE = 'puff.06k5';
     const IG_URL = 'https://instagram.com/puff.06k5';
-
-    function makeFalconArtwork(label, topHex, midHex, botHex) {
-      const safeLabel = String(label).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0f0f17"/>
-            <stop offset="100%" stop-color="#191629"/>
-          </linearGradient>
-          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${topHex}"/>
-            <stop offset="52%" stop-color="${midHex}"/>
-            <stop offset="100%" stop-color="${botHex}"/>
-          </linearGradient>
-          <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#9ca3af"/>
-            <stop offset="45%" stop-color="#e5e7eb"/>
-            <stop offset="100%" stop-color="#6b7280"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="600" rx="36" fill="url(#bg)"/>
-        <circle cx="300" cy="300" r="195" fill="${midHex}" opacity="0.14"/>
-        <rect x="256" y="86" width="88" height="36" rx="12" fill="url(#metalGrad)"/>
-        <rect x="205" y="122" width="190" height="346" rx="44" fill="url(#bodyGrad)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
-        <path d="M235 205 C265 170, 325 168, 358 202 C376 220, 372 252, 344 268 C318 282, 286 276, 268 298 L244 276 C262 248, 250 225, 235 205 Z" fill="#ffffff" fill-opacity="0.22"/>
-        <rect x="234" y="236" width="132" height="126" rx="22" fill="#09090b" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.14"/>
-        <text x="300" y="274" text-anchor="middle" fill="#f97316" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="3">JNR FALCON</text>
-        <text x="300" y="302" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" opacity="0.9">${safeLabel}</text>
-        <rect x="252" y="318" width="96" height="28" rx="14" fill="url(#metalGrad)"/>
-        <text x="300" y="337" text-anchor="middle" fill="#09090b" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">18000 PUFFS</text>
-        <rect x="218" y="468" width="164" height="30" rx="12" fill="url(#metalGrad)"/>
-      </svg>`;
-      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    }
 
     const DEFAULT_FLAVORS = [
       {
@@ -353,56 +319,56 @@
         name: 'KIWI WATERMELON ICE',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('KIWI MELON', '#22c55e', '#f43f5e', '#38bdf8')
+        image: './images/kiwi-watermelon-ice.jpg'
       },
       {
         id: 'watermelon-ice',
         name: 'WATERMELON ICE',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('WATERMELON', '#fb7185', '#e11d48', '#22d3ee')
+        image: './images/watermelon-ice.jpg'
       },
       {
         id: 'lady-killa',
         name: 'LADY KILLA',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('LADY KILLA', '#ec4899', '#a855f7', '#fb923c')
+        image: './images/lady-killa.jpg'
       },
       {
         id: 'mi-amor',
         name: 'MI AMOR',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('MI AMOR', '#f97316', '#ec4899', '#8b5cf6')
+        image: './images/mi-amor.jpg'
       },
       {
         id: 'black-ice',
         name: 'BLACK ICE',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('BLACK ICE', '#3b82f6', '#4f46e5', '#0f172a')
+        image: './images/black-ice.jpg'
       },
       {
         id: 'triple-melon',
         name: 'TRIPLE MELON',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('TRIPLE MELON', '#4ade80', '#f97316', '#facc15')
+        image: './images/triple-melon.jpg'
       },
       {
         id: 'cool-mint',
         name: 'COOL MINT',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('COOL MINT', '#2dd4bf', '#0284c7', '#1e293b')
+        image: './images/cool-mint.jpg'
       },
       {
         id: 'white-peach-razz',
         name: 'WHITE PEACH RAZZ',
         price: 15,
         inStock: true,
-        image: makeFalconArtwork('PEACH RAZZ', '#fda4af', '#d946ef', '#f97316')
+        image: './images/white-peach-razz.jpg'
       }
     ];
 
@@ -815,7 +781,7 @@
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '') || 'saveur';
 
-      const image = imgEl.value.trim() || makeFalconArtwork(name, '#8b5cf6', '#ec4899', '#f97316');
+      const image = imgEl.value.trim() || `./images/${slug}.jpg`;
 
       flavors.push({
         id: `${slug}-${Date.now()}`,
