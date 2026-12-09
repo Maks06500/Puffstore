@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JNR 18K — Stock en Direct (@puff.06k5)</title>
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            darkBg: '#080a12',
+            cardBg: '#101524',
+            cardBorder: '#1e273b',
+          },
+          boxShadow: {
+            neonPurple: '0 0 28px -5px rgba(168, 85, 247, 0.4)',
+            neonBlue: '0 0 28px -5px rgba(59, 130, 246, 0.4)',
+            instaGlow: '0 0 24px -4px rgba(236, 72, 153, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-darkBg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500/30 selection:text-purple-200">
+
+  <!-- Arrière-plan néon violet et bleu -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-28 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-blue-600/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/4 -right-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-purple-600/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-72 h-72 bg-pink-600/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- En-tête -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-darkBg/85 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Badge Logo JNR -->
+        <div class="px-2.5 py-1.5 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex flex-col items-center justify-center shadow-neonBlue shrink-0">
+          <span class="text-sm sm:text-base font-black tracking-tighter text-white leading-none">JNR</span>
+          <span class="text-[7px] font-bold tracking-widest text-blue-100 uppercase mt-0.5">FALCON</span>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+            <span>JNR 18K — STOCK EN DIRECT</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400">
+            18000 Puffs • Écran Digital • Commande sur <span class="text-pink-400 font-semibold">@puff.06k5</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions rapides Header : Instagram + Mode Admin -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <a
+          id="headerInstaBtn"
+          href="https://instagram.com/puff.06k5"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-xs font-bold text-white shadow-instaGlow transition flex items-center gap-1.5 active:scale-95"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span id="headerInstaHandle">@puff.06k5</span>
+        </a>
+
+        <button
+          id="toggleAdminBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95"
+          title="Gérer les stocks et prix"
+        >
+          <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span id="adminBtnLabel" class="hidden sm:inline">Gérer</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+
+    <!-- Bandeau statut stock + lien direct Instagram -->
+    <section class="rounded-2xl bg-cardBg/90 border border-cardBorder p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-neonPurple">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="availableCountText">Mis à jour aujourd'hui • 8 goûts en stock</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white pt-1">
+          Les goûts disponibles JNR Falcon 18K
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Appuie sur <span class="text-white font-semibold">Commander</span> : le goût est copié automatiquement et tu es redirigé vers <span class="text-pink-400 font-semibold">@puff.06k5</span>.
+        </p>
+      </div>
+
+      <a
+        id="bannerInstaBtn"
+        href="https://instagram.com/puff.06k5"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-3 rounded-xl bg-gradient-to-r from-blue-600/20 to-purple-600/20 hover:from-blue-600/30 hover:to-purple-600/30 border border-purple-500/40 text-xs sm:text-sm font-bold text-white transition flex items-center justify-center gap-2 shrink-0 active:scale-95"
+      >
+        <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>Instagram : @puff.06k5</span>
+      </a>
+    </section>
+
+    <!-- Panneau d'administration rapide (masqué par défaut) -->
+    <section id="adminPanel" class="hidden rounded-2xl bg-cardBg border border-purple-500/40 p-4 sm:p-6 shadow-neonPurple space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">Admin</span>
+            Gestion des stocks, prix & goûts JNR 18K
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Modifie le prix ou le statut (En stock / Dernières puffs / Rupture) directement sur chaque carte ci-dessous.
+          </p>
+        </div>
+        <button
+          id="resetDataBtn"
+          type="button"
+          class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-medium text-rose-300 transition"
+        >
+          Réinitialiser les 8 goûts
+        </button>
+      </div>
+
+      <!-- Configuration du compte Instagram -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white/[0.02] p-3.5 rounded-xl border border-white/5">
+        <div>
+          <label for="instaHandleInput" class="block text-xs font-medium text-slate-300 mb-1">Pseudo Instagram</label>
+          <input
+            id="instaHandleInput"
+            type="text"
+            value="puff.06k5"
+            placeholder="puff.06k5"
+            class="w-full rounded-xl bg-darkBg border border-white/15 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="instaUrlInput" class="block text-xs font-medium text-slate-300 mb-1">Lien direct Instagram</label>
+          <div class="flex gap-2">
+            <input
+              id="instaUrlInput"
+              type="url"
+              value="https://instagram.com/puff.06k5"
+              placeholder="https://instagram.com/puff.06k5"
+              class="flex-1 rounded-xl bg-darkBg border border-white/15 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+            />
+            <button
+              id="saveContactBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:opacity-90 text-xs font-semibold text-white transition shrink-0"
+            >
+              Enregistrer
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire d'ajout d'un nouveau goût JNR 18K -->
+      <form id="addFlavorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+        <div class="lg:col-span-2">
+          <label for="newFlavorName" class="block text-xs font-medium text-slate-300 mb-1">Ajouter un goût JNR 18K *</label>
+          <input
+            id="newFlavorName"
+            type="text"
+            required
+            placeholder="Ex: BERRY BURST"
+            class="w-full rounded-xl bg-darkBg border border-white/15 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+          />
+        </div>
+
+        <div>
+          <label for="newFlavorCategory" class="block text-xs font-medium text-slate-300 mb-1">Catégorie</label>
+          <select id="newFlavorCategory" class="w-full rounded-xl bg-darkBg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+            <option value="Fruités">Fruités</option>
+            <option value="Frais">Frais</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="newFlavorPrice" class="block text-xs font-medium text-slate-300 mb-1">Prix</label>
+          <input
+            id="newFlavorPrice"
+            type="text"
+            value="15€"
+            placeholder="Ex: 15€"
+            class="w-full rounded-xl bg-darkBg border border-white/15 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+          />
+        </div>
+
+        <div>
+          <label for="newFlavorColor" class="block text-xs font-medium text-slate-300 mb-1">Style visuel</label>
+          <select id="newFlavorColor" class="w-full rounded-xl bg-darkBg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+            <option value="kiwiWatermelon">Kiwi / Pastèque Glacée</option>
+            <option value="watermelon">Pastèque Glacée</option>
+            <option value="ladyKilla">Lady Killa (Rose / Orange)</option>
+            <option value="miAmor">Mi Amor (Or / Ambre)</option>
+            <option value="blackIce">Black Ice (Bleu Nuit / Cyan)</option>
+            <option value="tripleMelon">Triple Melon (Corail / Vert)</option>
+            <option value="coolMint">Cool Mint (Bleu Glacier / Menthe)</option>
+            <option value="whitePeach">White Peach Razz (Violet / Rose)</option>
+          </select>
+        </div>
+
+        <div>
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:opacity-95 text-sm font-semibold text-white shadow-neonPurple transition active:scale-95"
+          >
+            + Ajouter
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Barre de recherche & filtres -->
+    <section class="space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Champ recherche -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Rechercher un goût (ex: Lady Killa, Mi Amor, Black Ice, Cool Mint...)"
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-cardBg border border-cardBorder text-sm text-white placeholder-slate-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition"
+          />
+        </div>
+
+        <!-- Interrupteur "En stock uniquement" -->
+        <label class="flex items-center justify-between md:justify-start gap-3 px-4 py-3 rounded-2xl bg-cardBg border border-cardBorder cursor-pointer select-none hover:border-white/20 transition">
+          <span class="text-sm font-medium text-slate-200">En Stock uniquement</span>
+          <div class="relative inline-flex items-center">
+            <input id="inStockOnlyToggle" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:bg-gradient-to-r peer-checked:from-blue-600 peer-checked:to-purple-600 transition-colors"></div>
+            <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Boutons de catégories -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-category="Tous" class="category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-blue-600/30 to-purple-600/30 text-white border border-purple-500 shadow-neonPurple">
+          Tous (8)
+        </button>
+        <button data-category="Fruités" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cardBg text-slate-300 border border-cardBorder hover:border-white/20">
+          Fruités 🍓
+        </button>
+        <button data-category="Frais" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cardBg text-slate-300 border border-cardBorder hover:border-white/20">
+          Frais ❄️
+        </button>
+        <button data-category="EnStock" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cardBg text-slate-300 border border-cardBorder hover:border-white/20">
+          En Stock ✅
+        </button>
+      </div>
+    </section>
+
+    <!-- Grille des cartes de saveurs JNR 18K -->
+    <section>
+      <div id="flavorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+      <!-- État vide si aucun résultat -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-cardBg/60 border border-cardBorder">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/5 flex items-center justify-center text-2xl">
+          🔍
+        </div>
+        <h3 class="text-base font-bold text-white">Aucun goût trouvé</h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-md mx-auto">
+          Essaie un autre mot-clé ou réinitialise les filtres pour afficher tous tes goûts JNR 18K.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notification flottante (Toast) -->
+  <div
+    id="toastMessage"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl bg-slate-900/95 border border-pink-500/50 text-xs sm:text-sm font-medium text-white shadow-instaGlow opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 max-w-[92vw]"
+  >
+    <span class="w-2 h-2 rounded-full bg-pink-400 shrink-0"></span>
+    <span id="toastText">Goût copié ! Ouverture de @puff.06k5...</span>
+  </div>
+
+  <!-- Pied de page avec bouton Instagram & avertissement légal 18+ -->
+  <footer class="border-t border-white/10 bg-darkBg/95 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 text-center sm:text-left">
+        <span class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold shrink-0">
+          18+
+        </span>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Pour commander ou réserver : clique sur un goût ou contacte directement <strong class="text-white">@puff.06k5</strong> sur Instagram. Vente strictement réservée aux majeurs.
+        </p>
+      </div>
+
+      <a
+        id="footerInstaBtn"
+        href="https://instagram.com/puff.06k5"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-xs font-bold text-white shadow-instaGlow transition flex items-center gap-2 shrink-0 active:scale-95"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span id="footerInstaLabel">Ouvrir @puff.06k5</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const DEFAULT_CONTACT = {
+      handle: "puff.06k5",
+      url: "https://instagram.com/puff.06k5"
+    };
+
+    const PUFF_THEMES = {
+      kiwiWatermelon: {
+        label: "Kiwi / Pastèque Glacée",
+        cap: "#10b981",
+        bgTop: "#059669",
+        bgMid: "#be185d",
+        bgBot: "#06110d",
+        falconMain: "#34d399",
+        falconAccent: "#f43f5e",
+        falconChest: "#fde047"
+      },
+      watermelon: {
+        label: "Pastèque Glacée",
+        cap: "#16a34a",
+        bgTop: "#15803d",
+        bgMid: "#b91c1c",
+        bgBot: "#090d0b",
+        falconMain: "#fb7185",
+        falconAccent: "#4ade80",
+        falconChest: "#fef08a"
+      },
+      ladyKilla: {
+        label: "Lady Killa",
+        cap: "#f97316",
+        bgTop: "#db2777",
+        bgMid: "#c2410c",
+        bgBot: "#120710",
+        falconMain: "#f472b6",
+        falconAccent: "#fb923c",
+        falconChest: "#fef08a"
+      },
+      miAmor: {
+        label: "Mi Amor",
+        cap: "#eab308",
+        bgTop: "#ca8a04",
+        bgMid: "#9a3412",
+        bgBot: "#120c04",
+        falconMain: "#facc15",
+        falconAccent: "#fb923c",
+        falconChest: "#fef9c3"
+      },
+      blackIce: {
+        label: "Black Ice",
+        cap: "#1e293b",
+        bgTop: "#1d4ed8",
+        bgMid: "#0f172a",
+        bgBot: "#04060b",
+        falconMain: "#38bdf8",
+        falconAccent: "#818cf8",
+        falconChest: "#e0f2fe"
+      },
+      tripleMelon: {
+        label: "Triple Melon",
+        cap: "#fb923c",
+        bgTop: "#ea580c",
+        bgMid: "#15803d",
+        bgBot: "#0c0a05",
+        falconMain: "#4ade80",
+        falconAccent: "#fb923c",
+        falconChest: "#fde047"
+      },
+      coolMint: {
+        label: "Cool Mint",
+        cap: "#0284c7",
+        bgTop: "#0369a1",
+        bgMid: "#0f172a",
+        bgBot: "#040d14",
+        falconMain: "#2dd4bf",
+        falconAccent: "#38bdf8",
+        falconChest: "#f0f9ff"
+      },
+      whitePeach: {
+        label: "White Peach Razz",
+        cap: "#7e22ce",
+        bgTop: "#7e22ce",
+        bgMid: "#be185d",
+        bgBot: "#0c0614",
+        falconMain: "#c084fc",
+        falconAccent: "#fb7185",
+        falconChest: "#fed7aa"
+      }
+    };
+
+    const THEME_KEYS = Object.keys(PUFF_THEMES);
+
+    function createPuffDataUri(flavorName, themeKey) {
+      const theme = PUFF_THEMES[themeKey] || PUFF_THEMES.coolMint;
+      const upperName = String(flavorName || "JNR 18K").toUpperCase();
+      const labelSize = upperName.length > 17 ? 5.1 : upperName.length > 13 ? 5.7 : 6.4;
+
+      const escapeXml = (str) =>
+        str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      const safeTitle = escapeXml(upperName);
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 254">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="${theme.bgTop}"/>
+            <stop offset="55%" stop-color="${theme.bgMid}"/>
+            <stop offset="100%" stop-color="${theme.bgBot}"/>
+          </linearGradient>
+          <linearGradient id="falcon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${theme.falconAccent}"/>
+            <stop offset="55%" stop-color="${theme.falconMain}"/>
+            <stop offset="100%" stop-color="#1e1b4b"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
+            <stop offset="16%" stop-color="rgba(255,255,255,0.06)"/>
+            <stop offset="84%" stop-color="rgba(255,255,255,0.06)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0.38)"/>
+          </linearGradient>
+          <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="25%" stop-color="#f8fafc"/>
+            <stop offset="55%" stop-color="#94a3b8"/>
+            <stop offset="80%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <clipPath id="clipBody">
+            <rect x="16" y="47" width="100" height="174" rx="10"/>
+          </clipPath>
+        </defs>
+
+        <path d="M47 10 C47 6, 85 6, 85 10 L89 29 L43 29 Z" fill="rgba(226,232,240,0.25)" stroke="rgba(255,255,255,0.68)" stroke-width="1.3"/>
+        <line x1="55" y1="9" x2="53" y2="28" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+        <line x1="77" y1="9" x2="79" y2="28" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+
+        <path d="M43 29 L89 29 L115 47 L17 47 Z" fill="${theme.cap}" stroke="rgba(255,255,255,0.5)" stroke-width="1.1"/>
+        <path d="M46 30 L65 30 L50 46 L24 46 Z" fill="rgba(255,255,255,0.24)"/>
+
+        <g clip-path="url(#clipBody)">
+          <rect x="16" y="47" width="100" height="174" fill="url(#bg)"/>
+          <circle cx="66" cy="108" r="44" fill="${theme.falconMain}" opacity="0.26"/>
+
+          <path d="M35 166 C30 142, 35 110, 50 87 C56 78, 64 73, 73 73 C80 73, 84 77, 85 83 L94 87 L85 91 C89 106, 93 132, 88 166 Z" fill="url(#falcon)"/>
+          <path d="M39 164 C37 142, 43 118, 56 102 C53 122, 51 144, 49 165 Z" fill="rgba(15,23,42,0.42)"/>
+          <path d="M62 84 C69 85, 75 89, 78 97 C73 102, 66 105, 60 105 C58 97, 59 90, 62 84 Z" fill="${theme.falconChest}" opacity="0.9"/>
+          <circle cx="76.5" cy="81.5" r="2.2" fill="#090d16"/>
+          <circle cx="77.2" cy="80.8" r="0.8" fill="#ffffff"/>
+          <path d="M84 82 L94 87 L85 90 Z" fill="#facc15"/>
+
+          <text x="66" y="137" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="-0.5">JNR</text>
+          <text x="87" y="125" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="700" font-size="4.6">®</text>
+          <text x="66" y="145.5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.8">JUST NO REASON</text>
+
+          <text x="66" y="172" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="${labelSize}" letter-spacing="0.35">${safeTitle}</text>
+
+          <rect x="25" y="181" width="82" height="32" rx="5.5" fill="#05070c" stroke="rgba(255,255,255,0.28)" stroke-width="1.1"/>
+          <circle cx="36.5" cy="197" r="5.2" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="10 3"/>
+          <text x="60.5" y="202.5" text-anchor="middle" fill="#ffffff" font-family="monospace" font-weight="900" font-size="14">100</text>
+          <text x="76.5" y="202.5" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-weight="800" font-size="5.6">%</text>
+          <path d="M87 190 C87 190, 91.2 195.5, 91.2 199 A4.2 4.2 0 0 1 82.8 199 C82.8 195.5, 87 190, 87 190 Z" fill="#38bdf8"/>
+          <circle cx="98.5" cy="197" r="5.2" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 3"/>
+        </g>
+
+        <rect x="16" y="47" width="100" height="174" rx="10" fill="url(#glass)" stroke="rgba(255,255,255,0.48)" stroke-width="1.2"/>
+        <line x1="21" y1="53" x2="21" y2="214" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+
+        <path d="M16 218 L116 218 L113 234 C112 238, 108 240, 103 240 L29 240 C24 240, 20 238, 19 234 Z" fill="url(#base)"/>
+        <rect x="29" y="224" width="12" height="3" rx="1.5" fill="#334155"/>
+        <rect x="91" y="224" width="12" height="3" rx="1.5" fill="#334155"/>
+      </svg>`;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_FLAVORS = [
+      {
+        id: "jnr-kiwi-watermelon-ice",
+        name: "KIWI WATERMELON ICE",
+        category: "Frais",
+        price: "15€",
+        status: "available",
+        themeKey: "kiwiWatermelon"
+      },
+      {
+        id: "jnr-watermelon-ice",
+        name: "WATERMELON ICE",
+        category: "Frais",
+        price: "15€",
+        status: "available",
+        themeKey: "watermelon"
+      },
+      {
+        id: "jnr-lady-killa",
+        name: "LADY KILLA",
+        category: "Fruités",
+        price: "15€",
+        status: "available",
+        themeKey: "ladyKilla"
+      },
+      {
+        id: "jnr-mi-amor",
+        name: "MI AMOR",
+        category: "Fruités",
+        price: "15€",
+        status: "available",
+        themeKey: "miAmor"
+      },
+      {
+        id: "jnr-black-ice",
+        name: "BLACK ICE",
+        category: "Frais",
+        price: "15€",
+        status: "available",
+        themeKey: "blackIce"
+      },
+      {
+        id: "jnr-triple-melon",
+        name: "TRIPLE MELON",
+        category: "Fruités",
+        price: "15€",
+        status: "available",
+        themeKey: "tripleMelon"
+      },
+      {
+        id: "jnr-cool-mint",
+        name: "COOL MINT",
+        category: "Frais",
+        price: "15€",
+        status: "available",
+        themeKey: "coolMint"
+      },
+      {
+        id: "jnr-white-peach-razz",
+        name: "WHITE PEACH RAZZ",
+        category: "Fruités",
+        price: "15€",
+        status: "available",
+        themeKey: "whitePeach"
+      }
+    ];
+
+    function getFlavorImageSrc(flavor) {
+      const key = PUFF_THEMES[flavor.themeKey] ? flavor.themeKey : "coolMint";
+      return createPuffDataUri(flavor.name, key);
+    }
+
+    const STORAGE_KEY_FLAVORS = "jnr18k_flavors_datauri_v1";
+    const STORAGE_KEY_CONTACT = "jnr18k_insta_datauri_v1";
+
+    let flavors = [];
+    let contactConfig = { ...DEFAULT_CONTACT };
+    let selectedCategory = "Tous";
+    let searchQuery = "";
+    let inStockOnly = false;
+    let isAdminMode = false;
+
+    function loadState() {
+      try {
+        const savedFlavors = localStorage.getItem(STORAGE_KEY_FLAVORS);
+        flavors = savedFlavors ? JSON.parse(savedFlavors) : [...DEFAULT_FLAVORS];
+      } catch (e) {
+        flavors = [...DEFAULT_FLAVORS];
+      }
+
+      try {
+        const savedContact = localStorage.getItem(STORAGE_KEY_CONTACT);
+        contactConfig = savedContact ? JSON.parse(savedContact) : { ...DEFAULT_CONTACT };
+      } catch (e) {
+        contactConfig = { ...DEFAULT_CONTACT };
+      }
+    }
+
+    function saveFlavors() {
+      try {
+        localStorage.setItem(STORAGE_KEY_FLAVORS, JSON.stringify(flavors));
+      } catch (e) {
+        console.error("Erreur sauvegarde:", e);
+      }
+    }
+
+    function saveContact() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CONTACT, JSON.stringify(contactConfig));
+      } catch (e) {
+        console.error("Erreur sauvegarde Instagram:", e);
+      }
+    }
+
+    function syncInstagramLinks() {
+      const cleanHandle = contactConfig.handle.replace(/^@+/, "").trim() || "puff.06k5";
+      const cleanUrl = contactConfig.url.trim() || `https://instagram.com/${cleanHandle}`;
+
+      const headerBtn = document.getElementById("headerInstaBtn");
+      const headerLabel = document.getElementById("headerInstaHandle");
+      const bannerBtn = document.getElementById("bannerInstaBtn");
+      const footerBtn = document.getElementById("footerInstaBtn");
+      const footerLabel = document.getElementById("footerInstaLabel");
+
+      headerBtn.href = cleanUrl;
+      headerLabel.textContent = `@${cleanHandle}`;
+      bannerBtn.href = cleanUrl;
+      bannerBtn.querySelector("span").textContent = `Instagram : @${cleanHandle}`;
+      footerBtn.href = cleanUrl;
+      footerLabel.textContent = `Ouvrir @${cleanHandle}`;
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastMessage");
+      const toastText = document.getElementById("toastText");
+      toastText.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(tempInput);
+    }
+
+    function renderFlavors() {
+      const grid = document.getElementById("flavorsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const availableCountText = document.getElementById("availableCountText");
+
+      const totalAvailable = flavors.filter((f) => f.status !== "out").length;
+      availableCountText.textContent = `Mis à jour aujourd'hui • ${totalAvailable} goût${totalAvailable > 1 ? "s" : ""} en stock`;
+
+      const filtered = flavors.filter((flavor) => {
+        const matchesCategory =
+          selectedCategory === "Tous" ||
+          (selectedCategory === "EnStock" ? flavor.status !== "out" : flavor.category === selectedCategory);
+        const matchesStock = !inStockOnly || flavor.status !== "out";
+        const matchesSearch = flavor.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        return matchesCategory && matchesStock && matchesSearch;
+      });
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      const cleanHandle = contactConfig.handle.replace(/^@+/, "").trim() || "puff.06k5";
+      const instaUrl = contactConfig.url.trim() || `https://instagram.com/${cleanHandle}`;
+
+      filtered.forEach((flavor) => {
+        const isOut = flavor.status === "out";
+        const isLow = flavor.status === "low";
+        const dmMessage = `Salut @${cleanHandle} ! Je voudrais commander la JNR 18K : ${flavor.name} (${flavor.price})`;
+        const imgSrc = getFlavorImageSrc(flavor);
+        const fallbackSrc = createPuffDataUri(flavor.name, "coolMint");
+
+        const card = document.createElement("article");
+        card.className = `rounded-2xl bg-cardBg border border-cardBorder hover:border-purple-500/45 p-4 transition-all duration-200 flex flex-col justify-between gap-3 ${
+          isOut ? "opacity-65" : "hover:shadow-neonPurple"
+        }`;
+
+        let statusBadge = `
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            EN STOCK ✅
+          </span>
+        `;
+        if (isLow) {
+          statusBadge = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              DERNIÈRES PUFFS ⚡
+            </span>
+          `;
+        } else if (isOut) {
+          statusBadge = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+              RUPTURE ❌
+            </span>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3.5 sm:gap-4">
+            <div class="shrink-0 flex items-center justify-center bg-darkBg/80 rounded-xl p-1.5 border border-white/10">
+              <img
+                src="${imgSrc}"
+                alt="Puff JNR 18K ${flavor.name.replace(/"/g, "&quot;")}"
+                onerror="this.onerror=null;this.src='${fallbackSrc}';"
+                class="w-24 h-28 sm:w-28 sm:h-32 object-contain select-none"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between space-y-2.5">
+              <div class="space-y-1.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-tight break-words">
+                  ${flavor.name}
+                </h3>
+                <div>${statusBadge}</div>
+              </div>
+
+              <div class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-purple-400 leading-none">
+                ${flavor.price}
+              </div>
+
+              <ul class="space-y-1 text-xs text-slate-300">
+                <li class="flex items-center gap-1.5">
+                  <span class="text-sky-400">🔥</span>
+                  <span>18K Puffs (18000)</span>
+                </li>
+                <li class="flex items-center gap-1.5">
+                  <span class="text-purple-400">📟</span>
+                  <span>Digital screen</span>
+                </li>
+              </ul>
+
+              ${
+                !isOut
+                  ? `<a
+                      href="${instaUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-dm-text="${dmMessage.replace(/"/g, "&quot;")}"
+                      data-flavor-name="${flavor.name.replace(/"/g, "&quot;")}"
+                      class="insta-order-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600/35 to-purple-600/35 hover:from-purple-600 hover:to-pink-600 border border-blue-400/50 hover:border-pink-400 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
+                    >
+                      <span>Commander</span>
+                      <svg class="w-3.5 h-3.5 opacity-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </a>`
+                  : `<button
+                      type="button"
+                      disabled
+                      class="mt-1 w-full py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-500 cursor-not-allowed"
+                    >
+                      Indisponible
+                    </button>`
+              }
+            </div>
+          </div>
+
+          ${
+            isAdminMode
+              ? `<div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-dashed border-purple-500/30">
+                  <button
+                    type="button"
+                    data-cycle-id="${flavor.id}"
+                    class="cycle-status-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition"
+                  >
+                    Statut stock
+                  </button>
+                  <button
+                    type="button"
+                    data-price-id="${flavor.id}"
+                    class="edit-price-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-300 transition"
+                  >
+                    Prix (${flavor.price})
+                  </button>
+                  <button
+                    type="button"
+                    data-img-id="${flavor.id}"
+                    class="cycle-img-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-300 transition"
+                  >
+                    Style puff
+                  </button>
+                  <button
+                    type="button"
+                    data-delete-id="${flavor.id}"
+                    class="delete-flavor-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 transition"
+                    title="Supprimer ce goût"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>`
+              : ""
+          }
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      syncInstagramLinks();
+
+      const searchInput = document.getElementById("searchInput");
+      const inStockOnlyToggle = document.getElementById("inStockOnlyToggle");
+      const categoryBtns = document.querySelectorAll(".category-btn");
+      const toggleAdminBtn = document.getElementById("toggleAdminBtn");
+      const adminPanel = document.getElementById("adminPanel");
+      const adminBtnLabel = document.getElementById("adminBtnLabel");
+      const addFlavorForm = document.getElementById("addFlavorForm");
+      const resetDataBtn = document.getElementById("resetDataBtn");
+      const instaHandleInput = document.getElementById("instaHandleInput");
+      const instaUrlInput = document.getElementById("instaUrlInput");
+      const saveContactBtn = document.getElementById("saveContactBtn");
+      const flavorsGrid = document.getElementById("flavorsGrid");
+
+      instaHandleInput.value = contactConfig.handle;
+      instaUrlInput.value = contactConfig.url;
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderFlavors();
+      });
+
+      inStockOnlyToggle.addEventListener("change", (e) => {
+        inStockOnly = e.target.checked;
+        renderFlavors();
+      });
+
+      categoryBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.getAttribute("data-category");
+          categoryBtns.forEach((b) => {
+            b.className = "category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cardBg text-slate-300 border border-cardBorder hover:border-white/20";
+          });
+          btn.className = "category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-blue-600/30 to-purple-600/30 text-white border border-purple-500 shadow-neonPurple";
+          renderFlavors();
+        });
+      });
+
+      toggleAdminBtn.addEventListener("click", () => {
+        isAdminMode = !isAdminMode;
+        adminPanel.classList.toggle("hidden", !isAdminMode);
+        adminBtnLabel.textContent = isAdminMode ? "Fermer" : "Gérer";
+        renderFlavors();
+      });
+
+      saveContactBtn.addEventListener("click", () => {
+        const handle = instaHandleInput.value.replace(/^@+/, "").trim() || "puff.06k5";
+        const url = instaUrlInput.value.trim() || `https://instagram.com/${handle}`;
+        contactConfig = { handle, url };
+        instaHandleInput.value = handle;
+        instaUrlInput.value = url;
+        saveContact();
+        syncInstagramLinks();
+        renderFlavors();
+        showToast(`Compte Instagram @${handle} enregistré !`);
+      });
+
+      addFlavorForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("newFlavorName");
+        const categoryInput = document.getElementById("newFlavorCategory");
+        const priceInput = document.getElementById("newFlavorPrice");
+        const colorInput = document.getElementById("newFlavorColor");
+
+        const name = nameInput.value.trim().toUpperCase();
+        if (!name) return;
+
+        flavors.unshift({
+          id: "jnr-" + Date.now(),
+          name,
+          category: categoryInput.value,
+          price: priceInput.value.trim() || "15€",
+          status: "available",
+          themeKey: colorInput.value || "coolMint"
+        });
+
+        saveFlavors();
+        renderFlavors();
+        nameInput.value = "";
+        showToast(`JNR 18K « ${name} » ajoutée !`);
+      });
+
+      resetDataBtn.addEventListener("click", () => {
+        flavors = [...DEFAULT_FLAVORS];
+        contactConfig = { ...DEFAULT_CONTACT };
+        instaHandleInput.value = contactConfig.handle;
+        instaUrlInput.value = contactConfig.url;
+        saveFlavors();
+        saveContact();
+        syncInstagramLinks();
+        renderFlavors();
+        showToast("Les 8 goûts JNR 18K et @puff.06k5 ont été restaurés");
+      });
+
+      flavorsGrid.addEventListener("click", (e) => {
+        const orderBtn = e.target.closest(".insta-order-btn");
+        if (orderBtn) {
+          const dmText = orderBtn.getAttribute("data-dm-text");
+          const flavorName = orderBtn.getAttribute("data-flavor-name");
+          copyTextToClipboard(dmText);
+          showToast(`« ${flavorName} » copié ! Redirection vers @${contactConfig.handle}...`);
+          return;
+        }
+
+        const cycleBtn = e.target.closest(".cycle-status-btn");
+        if (cycleBtn) {
+          const id = cycleBtn.getAttribute("data-cycle-id");
+          const target = flavors.find((f) => f.id === id);
+          if (target) {
+            const order = ["available", "low", "out"];
+            const nextIdx = (order.indexOf(target.status) + 1) % order.length;
+            target.status = order[nextIdx];
+            saveFlavors();
+            renderFlavors();
+          }
+          return;
+        }
+
+        const priceBtn = e.target.closest(".edit-price-btn");
+        if (priceBtn) {
+          const id = priceBtn.getAttribute("data-price-id");
+          const target = flavors.find((f) => f.id === id);
+          if (target) {
+            const presets = ["10€", "12€", "15€", "18€", "20€"];
+            const currentIdx = presets.indexOf(target.price);
+            target.price = presets[(currentIdx + 1) % presets.length];
+            saveFlavors();
+            renderFlavors();
+            showToast(`Prix de ${target.name} mis à jour : ${target.price}`);
+          }
+          return;
+        }
+
+        const imgBtn = e.target.closest(".cycle-img-btn");
+        if (imgBtn) {
+          const id = imgBtn.getAttribute("data-img-id");
+          const target = flavors.find((f) => f.id === id);
+          if (target) {
+            const currentIdx = THEME_KEYS.indexOf(target.themeKey);
+            const nextKey = THEME_KEYS[(currentIdx + 1) % THEME_KEYS.length];
+            target.themeKey = nextKey;
+            saveFlavors();
+            renderFlavors();
+            showToast(`Visuel de ${target.name} : ${PUFF_THEMES[nextKey].label}`);
+          }
+          return;
+        }
+
+        const deleteBtn = e.target.closest(".delete-flavor-btn");
+        if (deleteBtn) {
+          const id = deleteBtn.getAttribute("data-delete-id");
+          flavors = flavors.filter((f) => f.id !== id);
+          saveFlavors();
+          renderFlavors();
+          showToast("Goût supprimé");
+        }
+      });
+
+      renderFlavors();
+    });
+  </script>
+</body>
+</html>
