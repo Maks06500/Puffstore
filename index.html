@@ -890,13 +890,20 @@
             const id = imageBtn.getAttribute("data-edit-image");
             const item = flavorsList.find((f) => f.id === id);
             if (item) {
-              const paletteKeys = Object.keys(ARTWORK_PALETTES);
-              const nextPalette = paletteKeys[(paletteKeys.indexOf(item.palette) + 1) % paletteKeys.length];
-              item.palette = nextPalette;
-              item.imageUrl = "";
-              persistFlavors();
-              renderGrid();
-              triggerToast(`Visuel de ${item.name} mis à jour.`);
+              const enteredUrl = window.prompt(
+                `URL de l'image pour ${item.name} (laisse vide pour revenir au visuel par défaut) :`,
+                item.imageUrl || ""
+              );
+              if (enteredUrl !== null) {
+                item.imageUrl = enteredUrl.trim();
+                persistFlavors();
+                renderGrid();
+                triggerToast(
+                  item.imageUrl
+                    ? `Image mise à jour pour ${item.name}.`
+                    : `Visuel par défaut restauré pour ${item.name}.`
+                );
+              }
             }
           }
         });
