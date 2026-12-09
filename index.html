@@ -309,7 +309,7 @@
 
   <script>
     const ADMIN_SECRET_CODE = '1403';
-    const STORAGE_KEY = 'jnr_falcon_18k_flavors_v1';
+    const STORAGE_KEY = 'jnr_falcon_18k_flavors_v2';
     const IG_HANDLE = 'puff.06k5';
     const IG_URL = 'https://instagram.com/puff.06k5';
 
@@ -379,17 +379,27 @@
     let isUnlocked = false;
     let toastTimer = null;
 
+    function cloneDefaults() {
+      return DEFAULT_FLAVORS.map((item) => ({ ...item }));
+    }
+
     function loadFlavors() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_FLAVORS);
+        if (!raw) return cloneDefaults();
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length === 0) {
-          return structuredClone(DEFAULT_FLAVORS);
+          return cloneDefaults();
         }
-        return parsed;
+        return parsed.map((item, index) => ({
+          id: String(item.id || `flavor-${index}`),
+          name: String(item.name || '').trim() || 'SAVEUR',
+          price: Number(item.price) > 0 ? Number(item.price) : 15,
+          inStock: Boolean(item.inStock),
+          image: String(item.image || '')
+        }));
       } catch (_) {
-        return structuredClone(DEFAULT_FLAVORS);
+        return cloneDefaults();
       }
     }
 
@@ -510,6 +520,14 @@
                  Indisponible
                </button>`;
 
+          const hasImage = Boolean(safeImg);
+          const imgClass = hasImage
+            ? 'w-full h-full object-contain rounded-xl'
+            : 'hidden w-full h-full object-contain rounded-xl';
+          const fallbackClass = hasImage
+            ? 'hidden flex-col items-center justify-center text-center px-2'
+            : 'flex flex-col items-center justify-center text-center px-2';
+
           return `
             <article class="bg-card border border-zinc-800/90 rounded-2xl overflow-hidden flex flex-col justify-between card-glow transition">
               <div>
@@ -518,10 +536,10 @@
                     src="${safeImg}"
                     alt="${safeName}"
                     loading="lazy"
-                    class="w-full h-full object-contain rounded-xl"
-                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    class="${imgClass}"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
                   />
-                  <div class="hidden flex-col items-center justify-center text-center px-2">
+                  <div class="${fallbackClass}">
                     <span class="text-xs font-extrabold tracking-widest uppercase text-violet-300 mb-1">JNR FALCON 18K</span>
                     <span class="text-sm font-bold text-zinc-200">${safeName}</span>
                   </div>
@@ -708,7 +726,6 @@
       showToast('Panneau verrouillé');
     }
 
-    // Event Listeners
     document.getElementById('openAdminBtn').addEventListener('click', () => {
       if (isUnlocked) {
         openAdminDrawer();
@@ -741,7 +758,7 @@
     document.getElementById('lockAdminBtn').addEventListener('click', lockAdmin);
 
     document.getElementById('resetDefaultBtn').addEventListener('click', () => {
-      flavors = structuredClone(DEFAULT_FLAVORS);
+      flavors = cloneDefaults();
       saveFlavors();
       renderGrid();
       renderAdminList();
@@ -822,7 +839,6 @@
       renderGrid();
     });
 
-    // Initial render
     renderGrid();
   </script>
 </body>
