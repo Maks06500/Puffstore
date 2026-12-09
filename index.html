@@ -3,843 +3,905 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JNR FALCON 18K — Catalogue &amp; Commandes (@puff.06k5)</title>
+  <title>JNR FALCON 18K — Commandes directes sur @puff.06k5</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            obsidian: '#09090b',
-            surface: '#111116',
-            card: '#16161d',
-            accentPurple: '#8b5cf6',
-            accentOrange: '#f97316'
-          },
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            voidBg: '#07070c',
+            surfaceCard: '#111426',
+            surfaceBorder: '#242946',
+          },
+          boxShadow: {
+            violetGlow: '0 0 28px -6px rgba(168, 85, 247, 0.45)',
+            amberGlow: '0 0 24px -6px rgba(249, 115, 22, 0.45)',
           }
         }
       }
     };
   </script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .glass-header {
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .gradient-btn {
-      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 45%, #f97316 100%);
-    }
-    .gradient-btn:hover {
-      filter: brightness(1.08);
-    }
-    .card-glow:hover {
-      border-color: rgba(139, 92, 246, 0.55);
-      box-shadow: 0 12px 32px -12px rgba(124, 58, 237, 0.35);
-    }
-  </style>
 </head>
-<body class="min-h-screen flex flex-col bg-obsidian text-zinc-100 selection:bg-violet-600/40 selection:text-white">
+<body class="bg-voidBg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 max-w-[92vw]">
-    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900/95 border border-violet-500/40 shadow-2xl text-sm font-medium text-white">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-      <span id="toastText">Message copié ! Redirection vers @puff.06k5...</span>
-    </div>
+  <!-- Ambient violet & orange glow -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-28 -left-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-purple-600/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-orange-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-72 h-72 bg-fuchsia-600/10 rounded-full blur-3xl"></div>
   </div>
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 z-30 glass-header border-b border-zinc-800/80">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-voidBg/85 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-xl gradient-btn flex flex-col items-center justify-center shrink-0 shadow-lg shadow-violet-950/50">
-          <span class="text-[11px] font-extrabold tracking-wider leading-none text-white">JNR</span>
-          <span class="text-[9px] font-bold tracking-widest uppercase leading-tight text-white/90 mt-0.5">FALCON</span>
+        <!-- JNR FALCON Badge -->
+        <div class="px-2.5 py-1.5 rounded-xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-orange-500 flex flex-col items-center justify-center shadow-violetGlow shrink-0">
+          <span class="text-sm sm:text-base font-black tracking-tighter text-white leading-none">JNR</span>
+          <span class="text-[8px] font-extrabold tracking-widest text-orange-100 uppercase mt-0.5">FALCON</span>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">JNR FALCON 18K</h1>
-          <p class="text-xs text-zinc-400 truncate">18000 Puffs • Saveurs disponibles</p>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">
+            JNR FALCON 18K
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400 truncate">
+            18000 Puffs • Commandes directes sur <span class="text-orange-400 font-semibold">@puff.06k5</span>
+          </p>
         </div>
       </div>
 
+      <!-- Instagram & Lock/Manage buttons -->
       <div class="flex items-center gap-2 shrink-0">
         <a
+          id="headerInstaLink"
           href="https://instagram.com/puff.06k5"
           target="_blank"
           rel="noopener noreferrer"
-          class="gradient-btn text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-md flex items-center gap-1.5 transition"
+          class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-xs font-bold text-white shadow-amberGlow transition flex items-center gap-1.5 active:scale-95"
         >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
           <span>@puff.06k5</span>
         </a>
+
         <button
-          id="openAdminBtn"
+          id="lockManageBtn"
           type="button"
-          aria-label="Ouvrir le panneau de gestion"
-          class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
+          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95"
+          title="Gérer"
         >
-          <span id="lockIcon">🔒</span>
-          <span>Gérer</span>
+          <svg id="lockIconSvg" class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="manageBtnText" class="hidden sm:inline">Gérer</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
 
-    <!-- Search & Filter Controls -->
-    <section class="bg-surface/90 border border-zinc-800/90 rounded-2xl p-4 space-y-4">
-      <div class="flex flex-col sm:flex-row gap-3">
-        <div class="relative flex-1">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm">🔍</span>
+    <!-- Admin Drawer (hidden until unlocked via code '1403') -->
+    <section id="adminDrawer" class="hidden rounded-2xl bg-surfaceCard border border-purple-500/45 p-4 sm:p-6 shadow-violetGlow space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/35 text-purple-200 text-xs font-semibold">
+            Panneau Gérer Déverrouillé
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white mt-1.5">
+            Gestion des saveurs, stocks, prix & images
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Modifie le stock ou le prix directement sur chaque carte, ajoute une saveur ou réinitialise les 8 saveurs par défaut.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            id="resetFlavorsBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/35 text-xs font-semibold text-orange-200 transition active:scale-95"
+          >
+            Réinitialiser (8)
+          </button>
+          <button
+            id="closeAdminBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition active:scale-95"
+          >
+            Fermer
+          </button>
+        </div>
+      </div>
+
+      <!-- Add flavor form -->
+      <form id="addFlavorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-3">
+          <label for="newFlavorName" class="block text-xs font-medium text-slate-300 mb-1">Nom de la saveur *</label>
           <input
-            id="searchInput"
+            id="newFlavorName"
             type="text"
-            placeholder="Rechercher une saveur (ex: Lady Killa, Mi Amor, Black Ice...)"
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-violet-500 focus:outline-none text-sm text-white placeholder-zinc-500 transition"
+            required
+            placeholder="Ex: BLUE RAZZ ICE"
+            class="w-full rounded-xl bg-voidBg border border-white/15 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
           />
         </div>
 
-        <label class="flex items-center justify-between sm:justify-start gap-3 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer select-none">
-          <span class="text-sm font-medium text-zinc-200">En Stock uniquement</span>
-          <input id="inStockToggle" type="checkbox" class="sr-only peer" />
-          <div class="w-11 h-6 bg-zinc-700 peer-checked:bg-violet-600 rounded-full relative transition after:content-[''] after:w-4 after:h-4 after:bg-white after:rounded-full after:absolute after:top-1 after:left-1 peer-checked:after:translate-x-5 after:transition-all"></div>
+        <div class="lg:col-span-2">
+          <label for="newFlavorPrice" class="block text-xs font-medium text-slate-300 mb-1">Prix (€)</label>
+          <input
+            id="newFlavorPrice"
+            type="number"
+            min="1"
+            step="1"
+            value="15"
+            class="w-full rounded-xl bg-voidBg border border-white/15 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+          />
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="newFlavorImage" class="block text-xs font-medium text-slate-300 mb-1">URL image (optionnel)</label>
+          <input
+            id="newFlavorImage"
+            type="text"
+            placeholder="https://..."
+            class="w-full rounded-xl bg-voidBg border border-white/15 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+          />
+        </div>
+
+        <div class="lg:col-span-4">
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-sm font-bold text-white shadow-amberGlow transition active:scale-95"
+          >
+            + Ajouter
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search bar -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Rechercher une saveur (ex: Lady Killa, Mi Amor...)"
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-surfaceCard border border-surfaceBorder text-sm text-white placeholder-slate-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition"
+          />
+        </div>
+
+        <!-- Toggle switch for "En Stock uniquement" -->
+        <label class="flex items-center justify-between md:justify-start gap-3 px-4 py-3 rounded-2xl bg-surfaceCard border border-surfaceBorder cursor-pointer select-none hover:border-white/20 transition">
+          <span class="text-sm font-medium text-slate-200">En Stock uniquement</span>
+          <div class="relative inline-flex items-center">
+            <input id="inStockToggle" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:bg-gradient-to-r peer-checked:from-purple-600 peer-checked:to-orange-500 transition-colors"></div>
+            <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+          </div>
         </label>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            data-filter="all"
-            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-violet-600/20 border-violet-500 text-white"
-          >
-            Tous (<span id="allCount">8</span>)
-          </button>
-          <button
-            type="button"
-            data-filter="stock"
-            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-700"
-          >
-            En Stock (<span id="stockCount">8</span>)
-          </button>
-        </div>
-
-        <p id="resultsMeta" class="text-xs text-zinc-400">Affichage de 8 saveurs</p>
+      <!-- Filter chips -->
+      <div id="filterChips" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-filter="all" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-purple-600/35 to-orange-500/35 text-white border border-purple-400/70 shadow-violetGlow">
+          Tous (<span id="allCountChip">8</span>)
+        </button>
+        <button data-filter="instock" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20">
+          En Stock
+        </button>
       </div>
     </section>
 
     <!-- Flavors Grid -->
-    <section aria-label="Liste des saveurs">
-      <div id="flavorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    <section>
+      <div id="flavorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
 
-      <div id="emptyState" class="hidden text-center py-14 px-4 rounded-2xl bg-surface border border-zinc-800/80 mt-4">
-        <p class="text-lg font-bold text-white mb-1">Aucune saveur trouvée</p>
-        <p class="text-sm text-zinc-400 mb-4">Essaie un autre mot-clé ou réinitialise les filtres.</p>
-        <button
-          id="resetFiltersBtn"
-          type="button"
-          class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold text-white transition cursor-pointer"
-        >
-          Réinitialiser les filtres
-        </button>
+      <!-- Empty state -->
+      <div id="emptyState" class="hidden text-center py-14 px-4 rounded-2xl bg-surfaceCard/70 border border-surfaceBorder">
+        <p class="text-sm sm:text-base font-bold text-white">Aucune saveur correspondante</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Modifie ta recherche ou réinitialise les filtres.
+        </p>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-800/80 bg-surface/70 mt-10">
-    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-extrabold">18+</span>
-        <p class="text-xs sm:text-sm text-zinc-400">
-          JNR FALCON 18K • Commandes directes sur <span class="text-white font-semibold">@puff.06k5</span> • Réservé aux majeurs.
-        </p>
-      </div>
-      <a
-        href="https://instagram.com/puff.06k5"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="gradient-btn text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition"
-      >
-        Commander sur @puff.06k5
-      </a>
-    </div>
-  </footer>
+  <!-- Toast notification -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl bg-slate-900/95 border border-orange-400/50 text-xs sm:text-sm font-semibold text-white shadow-amberGlow opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 max-w-[92vw]"
+  >
+    <span class="w-2 h-2 rounded-full bg-orange-400 shrink-0"></span>
+    <span id="toastText">Message copié !</span>
+  </div>
 
-  <!-- Code Lock Modal -->
-  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-sm rounded-2xl bg-surface border border-zinc-800 p-6 shadow-2xl space-y-4">
+  <!-- Secret Code Modal ('1403') -->
+  <div id="codeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-surfaceCard border border-purple-500/40 p-5 shadow-violetGlow space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">Accès Gestion</h2>
-        <button id="closePinModalBtn" type="button" class="text-zinc-400 hover:text-white text-lg leading-none cursor-pointer">✕</button>
+        <h3 class="text-base font-extrabold text-white">Code d'accès Gérer</h3>
+        <button id="cancelCodeModalBtn" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">
+          ✕
+        </button>
       </div>
-      <p class="text-xs text-zinc-400">Entre le code à 4 chiffres pour déverrouiller la gestion des goûts et du stock.</p>
-      <form id="pinForm" class="space-y-3">
+      <p class="text-xs text-slate-400">
+        Entre le code secret pour ouvrir le panneau de gestion.
+      </p>
+      <form id="codeForm" class="space-y-3">
         <input
-          id="pinInput"
+          id="secretCodeInput"
           type="password"
           inputmode="numeric"
-          maxlength="8"
-          placeholder="Code d'accès"
           autocomplete="off"
-          class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-violet-500 focus:outline-none text-center tracking-[0.35em] text-base font-bold text-white"
+          placeholder="Code secret"
+          class="w-full rounded-xl bg-voidBg border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-400"
         />
-        <p id="pinError" class="hidden text-xs text-rose-400 font-medium text-center">Code incorrect. Réessaie.</p>
-        <button
-          type="submit"
-          class="w-full py-2.5 rounded-xl gradient-btn text-white text-sm font-bold shadow-md transition cursor-pointer"
-        >
-          Déverrouiller
-        </button>
+        <p id="codeErrorMsg" class="hidden text-xs font-semibold text-rose-400">
+          Code incorrect. Réessaie.
+        </p>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            id="cancelCodeBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 transition"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-orange-500 hover:opacity-95 text-xs font-bold text-white shadow-amberGlow transition"
+          >
+            Valider
+          </button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- Admin Drawer -->
-  <div id="adminBackdrop" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs"></div>
-  <aside
-    id="adminDrawer"
-    class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-surface border-l border-zinc-800 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl"
-    aria-label="Gestion du catalogue"
-  >
-    <div class="p-4 border-b border-zinc-800 flex items-center justify-between gap-2">
-      <div>
-        <h2 class="text-base font-extrabold text-white">Gestion JNR FALCON 18K</h2>
-        <p class="text-xs text-zinc-400">Stock, prix, image et ajout de saveurs</p>
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-voidBg/95 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/35 text-orange-300 text-xs font-extrabold shrink-0">
+          18+
+        </span>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          JNR FALCON 18K • Commandes directes sur <strong class="text-white">@puff.06k5</strong>. Vente réservée aux personnes majeures.
+        </p>
       </div>
-      <div class="flex items-center gap-2">
-        <button
-          id="resetDefaultBtn"
-          type="button"
-          class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition cursor-pointer"
-        >
-          Réinitialiser
-        </button>
-        <button
-          id="lockAdminBtn"
-          type="button"
-          class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-300 transition cursor-pointer"
-        >
-          Verrouiller
-        </button>
-        <button
-          id="closeAdminBtn"
-          type="button"
-          class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-sm font-bold cursor-pointer"
-        >
-          ✕
-        </button>
-      </div>
+
+      <a
+        href="https://instagram.com/puff.06k5"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-xs font-bold text-white shadow-amberGlow transition flex items-center gap-2 shrink-0 active:scale-95"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>Ouvrir @puff.06k5</span>
+      </a>
     </div>
-
-    <div class="flex-1 overflow-y-auto p-4 space-y-6">
-      <!-- Add Flavor Form -->
-      <form id="addFlavorForm" class="p-4 rounded-2xl bg-zinc-950/90 border border-zinc-800 space-y-3">
-        <h3 class="text-sm font-bold text-white">Ajouter une saveur</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-zinc-400 mb-1">Nom de la saveur</label>
-            <input
-              id="newFlavorName"
-              type="text"
-              required
-              placeholder="Ex: BLUE RAZZ ICE"
-              class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-violet-500 focus:outline-none text-sm text-white"
-            />
-          </div>
-          <div>
-            <label class="block text-xs text-zinc-400 mb-1">Prix (€)</label>
-            <input
-              id="newFlavorPrice"
-              type="number"
-              step="0.5"
-              min="1"
-              value="15"
-              required
-              class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-violet-500 focus:outline-none text-sm text-white"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-zinc-400 mb-1">Image (chemin ou URL)</label>
-            <input
-              id="newFlavorImage"
-              type="text"
-              placeholder="./images/saveur.jpg"
-              class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-violet-500 focus:outline-none text-sm text-white"
-            />
-          </div>
-          <div class="flex items-end pb-1">
-            <label class="flex items-center gap-2 text-sm text-zinc-200 cursor-pointer">
-              <input id="newFlavorInStock" type="checkbox" checked class="w-4 h-4 accent-violet-600 rounded" />
-              <span>Disponible en stock</span>
-            </label>
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          class="w-full py-2.5 rounded-xl gradient-btn text-white text-sm font-bold shadow-md transition cursor-pointer"
-        >
-          Ajouter la saveur
-        </button>
-      </form>
-
-      <!-- Existing Flavors Management -->
-      <div class="space-y-3">
-        <h3 class="text-sm font-bold text-white">Saveurs actuelles (<span id="adminCount">8</span>)</h3>
-        <div id="adminFlavorsList" class="space-y-3"></div>
-      </div>
-    </div>
-  </aside>
+  </footer>
 
   <script>
-    const ADMIN_SECRET_CODE = '1403';
-    const STORAGE_KEY = 'jnr_falcon_18k_flavors_v4';
-    const IG_HANDLE = 'puff.06k5';
-    const IG_URL = 'https://instagram.com/puff.06k5';
+    const ADMIN_SECRET_CODE = "1403";
+    const INSTAGRAM_HANDLE = "puff.06k5";
+    const INSTAGRAM_URL = "https://instagram.com/puff.06k5";
+    const STORAGE_KEY = "jnr_falcon_18k_flavors_v1";
+
+    const ARTWORK_PALETTES = {
+      kiwiWatermelon: { top: "#7c3aed", mid: "#ec4899", bot: "#f97316", wing: "#f59e0b", glow: "#c084fc" },
+      watermelon:     { top: "#9333ea", mid: "#e11d48", bot: "#ea580c", wing: "#fb923c", glow: "#f472b6" },
+      ladyKilla:      { top: "#a855f7", mid: "#d946ef", bot: "#f97316", wing: "#fbbf24", glow: "#e879f9" },
+      miAmor:         { top: "#6d28d9", mid: "#c026d3", bot: "#ea580c", wing: "#facc15", glow: "#f0abfc" },
+      blackIce:       { top: "#4c1d95", mid: "#7e22ce", bot: "#c2410c", wing: "#fb923c", glow: "#a78bfa" },
+      tripleMelon:    { top: "#7e22ce", mid: "#db2777", bot: "#f97316", wing: "#fde047", glow: "#f472b6" },
+      coolMint:       { top: "#5b21b6", mid: "#9333ea", bot: "#ea580c", wing: "#fdba74", glow: "#c4b5fd" },
+      whitePeach:     { top: "#86198f", mid: "#e11d48", bot: "#f97316", wing: "#fed7aa", glow: "#f5d0fe" }
+    };
+
+    function escapeSvgText(text) {
+      return String(text || "JNR 18K")
+        .toUpperCase()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildPuffArtwork(name, paletteKey) {
+      const p = ARTWORK_PALETTES[paletteKey] || ARTWORK_PALETTES.ladyKilla;
+      const safeLabel = escapeSvgText(name);
+      const fontSize = safeLabel.length > 17 ? 5.2 : safeLabel.length > 13 ? 5.9 : 6.6;
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 220">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0.3" y2="1">
+            <stop offset="0%" stop-color="${p.top}"/>
+            <stop offset="52%" stop-color="${p.mid}"/>
+            <stop offset="100%" stop-color="${p.bot}"/>
+          </linearGradient>
+          <linearGradient id="falconGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${p.wing}"/>
+            <stop offset="60%" stop-color="${p.glow}"/>
+            <stop offset="100%" stop-color="#311042"/>
+          </linearGradient>
+          <linearGradient id="chromeBase" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="30%" stop-color="#f8fafc"/>
+            <stop offset="65%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <clipPath id="shellClip">
+            <rect x="18" y="42" width="84" height="146" rx="11"/>
+          </clipPath>
+        </defs>
+
+        <!-- Mouthpiece -->
+        <path d="M44 8 C44 5, 76 5, 76 8 L79 25 L41 25 Z" fill="rgba(226,232,240,0.28)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
+
+        <!-- Top Collar -->
+        <path d="M41 25 L79 25 L101 42 L19 42 Z" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+
+        <!-- Puff Body -->
+        <g clip-path="url(#shellClip)">
+          <rect x="18" y="42" width="84" height="146" fill="url(#bodyGrad)"/>
+          <circle cx="60" cy="92" r="36" fill="${p.glow}" opacity="0.25"/>
+
+          <!-- Falcon Emblem -->
+          <path d="M35 140 C31 118, 36 92, 49 73 C55 65, 62 61, 70 61 C76 61, 79 64, 80 69 L88 73 L80 76 C83 89, 86 111, 82 140 Z" fill="url(#falconGrad)"/>
+          <circle cx="73" cy="68" r="1.9" fill="#090b14"/>
+          <path d="M79 68 L88 73 L80 75 Z" fill="#fde047"/>
+
+          <!-- JNR FALCON branding -->
+          <text x="60" y="118" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="16" letter-spacing="-0.4">JNR</text>
+          <text x="60" y="125" text-anchor="middle" fill="#ffedd5" font-family="Arial, sans-serif" font-weight="800" font-size="5.2" letter-spacing="1.4">FALCON 18K</text>
+
+          <!-- Flavor Name -->
+          <text x="60" y="148" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="${fontSize}" letter-spacing="0.3">${safeLabel}</text>
+
+          <!-- Minimal battery pill without "Digital screen" text -->
+          <rect x="28" y="157" width="64" height="21" rx="5" fill="#070912" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          <text x="60" y="171" text-anchor="middle" fill="#fb923c" font-family="monospace" font-weight="800" font-size="8.5">18000 PUFFS</text>
+        </g>
+
+        <!-- Glossy border -->
+        <rect x="18" y="42" width="84" height="146" rx="11" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+
+        <!-- Base -->
+        <path d="M18 185 L102 185 L99 201 C98 205, 95 207, 90 207 L30 207 C25 207, 22 205, 21 201 Z" fill="url(#chromeBase)"/>
+      </svg>`;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
     const DEFAULT_FLAVORS = [
       {
-        id: 'kiwi-watermelon-ice',
-        name: 'KIWI WATERMELON ICE',
-        price: 15,
+        id: "kiwi-watermelon-ice",
+        name: "KIWI WATERMELON ICE",
         inStock: true,
-        image: './images/kiwi-watermelon-ice.jpg'
+        price: 15,
+        palette: "kiwiWatermelon",
+        imageUrl: ""
       },
       {
-        id: 'watermelon-ice',
-        name: 'WATERMELON ICE',
-        price: 15,
+        id: "watermelon-ice",
+        name: "WATERMELON ICE",
         inStock: true,
-        image: './images/watermelon-ice.jpg'
+        price: 15,
+        palette: "watermelon",
+        imageUrl: ""
       },
       {
-        id: 'lady-killa',
-        name: 'LADY KILLA',
-        price: 15,
+        id: "lady-killa",
+        name: "LADY KILLA",
         inStock: true,
-        image: './images/lady-killa.jpg'
+        price: 15,
+        palette: "ladyKilla",
+        imageUrl: ""
       },
       {
-        id: 'mi-amor',
-        name: 'MI AMOR',
-        price: 15,
+        id: "mi-amor",
+        name: "MI AMOR",
         inStock: true,
-        image: './images/mi-amor.jpg'
+        price: 15,
+        palette: "miAmor",
+        imageUrl: ""
       },
       {
-        id: 'black-ice',
-        name: 'BLACK ICE',
-        price: 15,
+        id: "black-ice",
+        name: "BLACK ICE",
         inStock: true,
-        image: './images/black-ice.jpg'
+        price: 15,
+        palette: "blackIce",
+        imageUrl: ""
       },
       {
-        id: 'triple-melon',
-        name: 'TRIPLE MELON',
-        price: 15,
+        id: "triple-melon",
+        name: "TRIPLE MELON",
         inStock: true,
-        image: './images/triple-melon.jpg'
+        price: 15,
+        palette: "tripleMelon",
+        imageUrl: ""
       },
       {
-        id: 'cool-mint',
-        name: 'COOL MINT',
-        price: 15,
+        id: "cool-mint",
+        name: "COOL MINT",
         inStock: true,
-        image: './images/cool-mint.jpg'
+        price: 15,
+        palette: "coolMint",
+        imageUrl: ""
       },
       {
-        id: 'white-peach-razz',
-        name: 'WHITE PEACH RAZZ',
-        price: 15,
+        id: "white-peach-razz",
+        name: "WHITE PEACH RAZZ",
         inStock: true,
-        image: './images/white-peach-razz.jpg'
+        price: 15,
+        palette: "whitePeach",
+        imageUrl: ""
       }
     ];
 
-    let flavors = loadFlavors();
-    let currentFilter = 'all';
-    let searchQuery = '';
+    let flavorsList = [];
+    let activeFilter = "all";
+    let searchTerm = "";
     let onlyInStock = false;
-    let isUnlocked = false;
-    let toastTimer = null;
+    let isAdminUnlocked = false;
 
-    function cloneDefaults() {
-      return DEFAULT_FLAVORS.map((item) => ({ ...item }));
+    function cloneDefaultFlavors() {
+      return DEFAULT_FLAVORS.map((item) => ({
+        ...item
+      }));
     }
 
     function loadFlavors() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneDefaults();
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          return cloneDefaults();
+        if (!raw) {
+          flavorsList = cloneDefaultFlavors();
+          return;
         }
-        return parsed.map((item, index) => ({
-          id: String(item.id || `flavor-${index}`),
-          name: String(item.name || '').trim() || 'SAVEUR',
-          price: Number(item.price) > 0 ? Number(item.price) : 15,
-          inStock: Boolean(item.inStock),
-          image: String(item.image || '')
-        }));
-      } catch (_) {
-        return cloneDefaults();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          flavorsList = parsed;
+        } else {
+          flavorsList = cloneDefaultFlavors();
+        }
+      } catch (err) {
+        flavorsList = cloneDefaultFlavors();
       }
     }
 
-    function saveFlavors() {
+    function persistFlavors() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(flavors));
-      } catch (_) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(flavorsList));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function getFlavorImageSrc(flavor) {
+      const customUrl = (flavor.imageUrl || "").trim();
+      if (customUrl) {
+        return customUrl;
+      }
+      return buildPuffArtwork(flavor.name, flavor.palette);
     }
 
-    function formatPrice(price) {
-      const num = Number(price);
-      if (Number.isNaN(num)) return '15€';
-      return Number.isInteger(num) ? `${num}€` : `${num.toFixed(2).replace('.', ',')}€`;
-    }
+    let toastTimer = null;
+    function triggerToast(message) {
+      const banner = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastText");
+      if (!banner || !textEl) return;
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-      toastText.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
+      textEl.textContent = message;
+      banner.classList.remove("opacity-0", "pointer-events-none");
+      banner.classList.add("opacity-100");
+
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-3');
+        banner.classList.remove("opacity-100");
+        banner.classList.add("opacity-0", "pointer-events-none");
       }, 2800);
     }
 
-    async function copyOrderMessage(flavor) {
-      const text = `Bonjour @${IG_HANDLE}, je souhaite commander la puff JNR FALCON 18K — ${flavor.name} (${formatPrice(flavor.price)}).`;
+    function copyOrderMessage(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const temp = document.createElement('textarea');
-          temp.value = text;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          document.body.removeChild(temp);
-        }
-      } catch (_) {}
-      showToast(`« ${flavor.name} » copié ! Ouverture de @${IG_HANDLE}...`);
+        document.execCommand("copy");
+      } catch (err) {
+        // Fallback silent
+      }
+      document.body.removeChild(textarea);
     }
 
-    function getFilteredFlavors() {
-      const q = searchQuery.trim().toLowerCase();
-      return flavors.filter((f) => {
-        const matchesSearch = !q || String(f.name || '').toLowerCase().includes(q);
-        const matchesStockToggle = !onlyInStock || Boolean(f.inStock);
-        const matchesFilterPill = currentFilter !== 'stock' || Boolean(f.inStock);
-        return matchesSearch && matchesStockToggle && matchesFilterPill;
-      });
-    }
-
-    function renderCounts() {
-      const total = flavors.length;
-      const inStock = flavors.filter((f) => Boolean(f.inStock)).length;
-      document.getElementById('allCount').textContent = String(total);
-      document.getElementById('stockCount').textContent = String(inStock);
-      document.getElementById('adminCount').textContent = String(total);
+    function updateManageButtonState() {
+      const btnText = document.getElementById("manageBtnText");
+      const lockIcon = document.getElementById("lockIconSvg");
+      if (btnText) {
+        btnText.textContent = isAdminUnlocked ? "Gérer (Ouvert)" : "Gérer";
+      }
+      if (lockIcon) {
+        lockIcon.innerHTML = isAdminUnlocked
+          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />'
+          : '<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />';
+      }
     }
 
     function renderGrid() {
-      renderCounts();
-      const grid = document.getElementById('flavorsGrid');
-      const emptyState = document.getElementById('emptyState');
-      const resultsMeta = document.getElementById('resultsMeta');
-      const list = getFilteredFlavors();
+      const grid = document.getElementById("flavorsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const allCountChip = document.getElementById("allCountChip");
+      if (!grid) return;
 
-      resultsMeta.textContent = `Affichage de ${list.length} saveur${list.length > 1 ? 's' : ''}`;
+      if (allCountChip) {
+        allCountChip.textContent = String(flavorsList.length);
+      }
 
-      if (list.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
+      const normalizedQuery = searchTerm.trim().toLowerCase();
+
+      const filtered = flavorsList.filter((flavor) => {
+        const matchesSearch = !normalizedQuery || String(flavor.name || "").toLowerCase().includes(normalizedQuery);
+        const matchesStockToggle = !onlyInStock || Boolean(flavor.inStock);
+        const matchesChip = activeFilter === "instock" ? Boolean(flavor.inStock) : true;
+
+        return matchesSearch && matchesStockToggle && matchesChip;
+      });
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        if (emptyState) emptyState.classList.remove("hidden");
         return;
       }
 
-      emptyState.classList.add('hidden');
-      grid.innerHTML = list
-        .map((flavor) => {
-          const available = Boolean(flavor.inStock);
-          const safeName = escapeHtml(flavor.name);
-          const safeImg = escapeHtml(flavor.image || '');
-          const badgeHtml = available
-            ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 w-fit">
-                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>En Stock
-               </span>`
-            : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 w-fit">
-                 <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Rupture
-               </span>`;
+      if (emptyState) emptyState.classList.add("hidden");
 
-          const actionHtml = available
-            ? `<a
-                 href="${IG_URL}"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 data-order-id="${escapeHtml(flavor.id)}"
-                 class="order-link w-full py-2.5 px-4 rounded-xl gradient-btn text-white text-sm font-bold flex items-center justify-center gap-2 shadow-md transition cursor-pointer"
-               >
-                 <span>Commander</span>
-                 <span>→</span>
-               </a>`
-            : `<button
-                 type="button"
-                 disabled
-                 class="w-full py-2.5 px-4 rounded-xl bg-zinc-800/80 border border-zinc-700/60 text-zinc-500 text-sm font-semibold cursor-not-allowed"
-               >
-                 Indisponible
-               </button>`;
+      filtered.forEach((flavor) => {
+        const priceNum = Number(flavor.price) || 15;
+        const flavorTitle = String(flavor.name || "").toUpperCase();
+        const orderMsg = `Bonjour @${INSTAGRAM_HANDLE}, je souhaite commander JNR FALCON 18K - ${flavorTitle} (${priceNum}€).`;
+        const primaryImg = getFlavorImageSrc(flavor);
+        const fallbackImg = buildPuffArtwork(flavorTitle, flavor.palette);
 
-          const hasImage = Boolean(safeImg);
-          const imgClass = hasImage
-            ? 'w-full h-full object-contain rounded-xl'
-            : 'hidden w-full h-full object-contain rounded-xl';
-          const fallbackClass = hasImage
-            ? 'hidden flex-col items-center justify-center text-center px-2'
-            : 'flex flex-col items-center justify-center text-center px-2';
+        const stockBadge = flavor.inStock
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">En Stock</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">Rupture</span>`;
 
-          return `
-            <article class="bg-card border border-zinc-800/90 rounded-2xl overflow-hidden flex flex-col justify-between card-glow transition">
-              <div>
-                <div class="aspect-square w-full bg-zinc-950/90 border-b border-zinc-800/80 flex items-center justify-center p-4 relative overflow-hidden">
-                  <img
-                    src="${safeImg}"
-                    alt="${safeName}"
-                    loading="lazy"
-                    class="${imgClass}"
-                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
-                  />
-                  <div class="${fallbackClass}">
-                    <span class="text-xs font-extrabold tracking-widest uppercase text-violet-300 mb-1">JNR FALCON 18K</span>
-                    <span class="text-sm font-bold text-zinc-200">${safeName}</span>
-                  </div>
-                </div>
+        const actionControl = flavor.inStock
+          ? `<a
+              href="${INSTAGRAM_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-order-msg="${orderMsg.replace(/"/g, "&quot;")}"
+              data-flavor-label="${flavorTitle.replace(/"/g, "&quot;")}"
+              class="order-cta-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600/40 to-orange-500/40 hover:from-purple-600 hover:to-orange-500 border border-purple-400/50 hover:border-orange-300 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
+            >
+              <span>Commander</span>
+              <span aria-hidden="true">-&gt;</span>
+            </a>`
+          : `<button
+              type="button"
+              disabled
+              class="mt-1 w-full py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-500 cursor-not-allowed"
+            >
+              Rupture
+            </button>`;
 
-                <div class="p-4 space-y-2.5">
-                  <div class="flex items-start justify-between gap-2">
-                    <h2 class="text-base font-extrabold tracking-tight text-white leading-snug">${safeName}</h2>
-                    <span class="text-base font-extrabold text-amber-400 shrink-0">${formatPrice(flavor.price)}</span>
-                  </div>
+        const adminControls = isAdminUnlocked
+          ? `<div class="mt-3 pt-3 border-t border-dashed border-purple-500/35 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-toggle-stock="${flavor.id}"
+                class="admin-toggle-stock flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition"
+              >
+                ${flavor.inStock ? "Mettre Rupture" : "Mettre En Stock"}
+              </button>
+              <button
+                type="button"
+                data-edit-price="${flavor.id}"
+                class="admin-edit-price py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/35 text-orange-200 transition"
+              >
+                Prix (${priceNum}€)
+              </button>
+              <button
+                type="button"
+                data-edit-image="${flavor.id}"
+                class="admin-edit-image py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-purple-200 transition"
+              >
+                Image URL
+              </button>
+            </div>`
+          : "";
 
-                  ${badgeHtml}
+        const card = document.createElement("article");
+        card.className = `rounded-2xl bg-surfaceCard border border-surfaceBorder hover:border-purple-400/50 p-4 transition-all duration-200 flex flex-col justify-between ${
+          flavor.inStock ? "hover:shadow-violetGlow" : "opacity-70"
+        }`;
 
-                  <p class="text-xs text-zinc-400 pt-0.5">🔥 18K Puffs (18000)</p>
-                </div>
-              </div>
-
-              <div class="px-4 pb-4 pt-1">
-                ${actionHtml}
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-
-      grid.querySelectorAll('.order-link').forEach((link) => {
-        link.addEventListener('click', () => {
-          const id = link.getAttribute('data-order-id');
-          const found = flavors.find((item) => item.id === id);
-          if (found) copyOrderMessage(found);
-        });
-      });
-    }
-
-    function renderAdminList() {
-      const container = document.getElementById('adminFlavorsList');
-      document.getElementById('adminCount').textContent = String(flavors.length);
-
-      container.innerHTML = flavors
-        .map((flavor) => {
-          const safeId = escapeHtml(flavor.id);
-          const safeName = escapeHtml(flavor.name);
-          const safeImg = escapeHtml(flavor.image || '');
-          const checkedAttr = flavor.inStock ? 'checked' : '';
-
-          return `
-            <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 space-y-3" data-admin-id="${safeId}">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-violet-300 truncate">${safeName}</span>
-                <button
-                  type="button"
-                  data-delete-id="${safeId}"
-                  class="delete-flavor-btn px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition cursor-pointer"
-                >
-                  Supprimer
-                </button>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] text-zinc-400 mb-1">Nom</label>
-                  <input
-                    type="text"
-                    data-field="name"
-                    value="${safeName}"
-                    class="admin-input w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white focus:border-violet-500 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label class="block text-[11px] text-zinc-400 mb-1">Prix (€)</label>
-                  <input
-                    type="number"
-                    step="0.5"
-                    min="1"
-                    data-field="price"
-                    value="${escapeHtml(flavor.price)}"
-                    class="admin-input w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white focus:border-violet-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Image (chemin ou URL)</label>
-                <input
-                  type="text"
-                  data-field="image"
-                  value="${safeImg}"
-                  placeholder="./images/photo.jpg"
-                  class="admin-input w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white focus:border-violet-500 focus:outline-none"
-                />
-              </div>
-
-              <label class="flex items-center gap-2 text-xs font-medium text-zinc-200 cursor-pointer">
-                <input
-                  type="checkbox"
-                  data-field="inStock"
-                  ${checkedAttr}
-                  class="admin-stock w-4 h-4 accent-emerald-500 rounded"
-                />
-                <span>En Stock</span>
-              </label>
+        card.innerHTML = `
+          <div class="flex items-center gap-3.5 sm:gap-4">
+            <div class="shrink-0 w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-voidBg/85 border border-white/10 p-1.5 flex items-center justify-center">
+              <img
+                src="${primaryImg}"
+                alt="${flavorTitle.replace(/"/g, "&quot;")}"
+                onerror="this.onerror=null;this.src='${fallbackImg}';"
+                class="w-full h-full object-contain select-none"
+              />
             </div>
-          `;
-        })
-        .join('');
 
-      container.querySelectorAll('[data-admin-id]').forEach((row) => {
-        const id = row.getAttribute('data-admin-id');
-        const nameInput = row.querySelector('[data-field="name"]');
-        const priceInput = row.querySelector('[data-field="price"]');
-        const imageInput = row.querySelector('[data-field="image"]');
-        const stockInput = row.querySelector('[data-field="inStock"]');
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
+              <div class="space-y-1.5">
+                <h2 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-snug break-words">
+                  ${flavorTitle}
+                </h2>
+                <div>${stockBadge}</div>
+              </div>
 
-        const syncRow = () => {
-          const target = flavors.find((item) => item.id === id);
-          if (!target) return;
-          const nextName = nameInput.value.trim();
-          if (nextName) target.name = nextName;
-          const nextPrice = parseFloat(priceInput.value);
-          if (!Number.isNaN(nextPrice) && nextPrice > 0) target.price = nextPrice;
-          target.image = imageInput.value.trim();
-          target.inStock = Boolean(stockInput.checked);
-          saveFlavors();
-          renderGrid();
-        };
+              <div class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-orange-400 leading-none">
+                ${priceNum}€
+              </div>
 
-        nameInput.addEventListener('input', syncRow);
-        priceInput.addEventListener('input', syncRow);
-        imageInput.addEventListener('input', syncRow);
-        stockInput.addEventListener('change', syncRow);
-      });
+              <p class="text-xs font-semibold text-slate-300">
+                18K Puffs (18000)
+              </p>
 
-      container.querySelectorAll('.delete-flavor-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-delete-id');
-          flavors = flavors.filter((item) => item.id !== id);
-          saveFlavors();
-          renderGrid();
-          renderAdminList();
-          showToast('Saveur supprimée');
-        });
+              ${actionControl}
+            </div>
+          </div>
+          ${adminControls}
+        `;
+
+        grid.appendChild(card);
       });
     }
 
-    function openPinModal() {
-      const modal = document.getElementById('pinModal');
-      const input = document.getElementById('pinInput');
-      const err = document.getElementById('pinError');
-      err.classList.add('hidden');
-      input.value = '';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => input.focus(), 50);
+    function openCodeModal() {
+      const modal = document.getElementById("codeModal");
+      const input = document.getElementById("secretCodeInput");
+      const errorMsg = document.getElementById("codeErrorMsg");
+      if (!modal) return;
+
+      if (errorMsg) errorMsg.classList.add("hidden");
+      if (input) input.value = "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (input) {
+        setTimeout(() => input.focus(), 50);
+      }
     }
 
-    function closePinModal() {
-      const modal = document.getElementById('pinModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function closeCodeModal() {
+      const modal = document.getElementById("codeModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
     function openAdminDrawer() {
-      renderAdminList();
-      document.getElementById('adminBackdrop').classList.remove('hidden');
-      const drawer = document.getElementById('adminDrawer');
-      requestAnimationFrame(() => {
-        drawer.classList.remove('translate-x-full');
-      });
-      document.getElementById('lockIcon').textContent = '🔓';
+      isAdminUnlocked = true;
+      const drawer = document.getElementById("adminDrawer");
+      if (drawer) drawer.classList.remove("hidden");
+      updateManageButtonState();
+      renderGrid();
     }
 
     function closeAdminDrawer() {
-      const drawer = document.getElementById('adminDrawer');
-      drawer.classList.add('translate-x-full');
-      setTimeout(() => {
-        document.getElementById('adminBackdrop').classList.add('hidden');
-      }, 280);
+      const drawer = document.getElementById("adminDrawer");
+      if (drawer) drawer.classList.add("hidden");
+      renderGrid();
     }
 
-    function lockAdmin() {
-      isUnlocked = false;
-      document.getElementById('lockIcon').textContent = '🔒';
-      closeAdminDrawer();
-      showToast('Panneau verrouillé');
-    }
-
-    document.getElementById('openAdminBtn').addEventListener('click', () => {
-      if (isUnlocked) {
-        openAdminDrawer();
-      } else {
-        openPinModal();
-      }
-    });
-
-    document.getElementById('closePinModalBtn').addEventListener('click', closePinModal);
-    document.getElementById('pinModal').addEventListener('click', (e) => {
-      if (e.target.id === 'pinModal') closePinModal();
-    });
-
-    document.getElementById('pinForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = document.getElementById('pinInput').value.trim();
-      const err = document.getElementById('pinError');
-      if (val === ADMIN_SECRET_CODE) {
-        isUnlocked = true;
-        err.classList.add('hidden');
-        closePinModal();
-        openAdminDrawer();
-      } else {
-        err.classList.remove('hidden');
-      }
-    });
-
-    document.getElementById('closeAdminBtn').addEventListener('click', closeAdminDrawer);
-    document.getElementById('adminBackdrop').addEventListener('click', closeAdminDrawer);
-    document.getElementById('lockAdminBtn').addEventListener('click', lockAdmin);
-
-    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
-      flavors = cloneDefaults();
-      saveFlavors();
+    document.addEventListener("DOMContentLoaded", () => {
+      loadFlavors();
+      updateManageButtonState();
       renderGrid();
-      renderAdminList();
-      showToast('Saveurs par défaut restaurées');
-    });
 
-    document.getElementById('addFlavorForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameEl = document.getElementById('newFlavorName');
-      const priceEl = document.getElementById('newFlavorPrice');
-      const imgEl = document.getElementById('newFlavorImage');
-      const stockEl = document.getElementById('newFlavorInStock');
+      const searchInput = document.getElementById("searchInput");
+      const inStockToggle = document.getElementById("inStockToggle");
+      const filterChips = document.querySelectorAll(".filter-chip");
+      const lockManageBtn = document.getElementById("lockManageBtn");
+      const closeAdminBtn = document.getElementById("closeAdminBtn");
+      const resetFlavorsBtn = document.getElementById("resetFlavorsBtn");
+      const addFlavorForm = document.getElementById("addFlavorForm");
+      const codeForm = document.getElementById("codeForm");
+      const cancelCodeBtn = document.getElementById("cancelCodeBtn");
+      const cancelCodeModalBtn = document.getElementById("cancelCodeModalBtn");
+      const flavorsGrid = document.getElementById("flavorsGrid");
 
-      const name = nameEl.value.trim().toUpperCase();
-      const price = parseFloat(priceEl.value);
-      if (!name || Number.isNaN(price) || price <= 0) return;
-
-      const slug = name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'saveur';
-
-      const image = imgEl.value.trim() || `./images/${slug}.jpg`;
-
-      flavors.push({
-        id: `${slug}-${Date.now()}`,
-        name,
-        price,
-        inStock: Boolean(stockEl.checked),
-        image
-      });
-
-      saveFlavors();
-      renderGrid();
-      renderAdminList();
-
-      nameEl.value = '';
-      imgEl.value = '';
-      stockEl.checked = true;
-      showToast(`${name} ajouté`);
-    });
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderGrid();
-    });
-
-    document.getElementById('inStockToggle').addEventListener('change', (e) => {
-      onlyInStock = Boolean(e.target.checked);
-      renderGrid();
-    });
-
-    document.querySelectorAll('.filter-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        currentFilter = pill.getAttribute('data-filter') || 'all';
-        document.querySelectorAll('.filter-pill').forEach((btn) => {
-          const active = btn.getAttribute('data-filter') === currentFilter;
-          btn.className = active
-            ? 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-violet-600/20 border-violet-500 text-white'
-            : 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-700';
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchTerm = e.target.value || "";
+          renderGrid();
         });
-        renderGrid();
-      });
-    });
+      }
 
-    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      currentFilter = 'all';
-      searchQuery = '';
-      onlyInStock = false;
-      document.getElementById('searchInput').value = '';
-      document.getElementById('inStockToggle').checked = false;
-      document.querySelectorAll('.filter-pill').forEach((btn) => {
-        const active = btn.getAttribute('data-filter') === 'all';
-        btn.className = active
-          ? 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-violet-600/20 border-violet-500 text-white'
-          : 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-700';
-      });
-      renderGrid();
-    });
+      if (inStockToggle) {
+        inStockToggle.addEventListener("change", (e) => {
+          onlyInStock = Boolean(e.target.checked);
+          renderGrid();
+        });
+      }
 
-    renderGrid();
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeFilter = chip.getAttribute("data-filter") || "all";
+          filterChips.forEach((btn) => {
+            btn.className = "filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20";
+          });
+          chip.className = "filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-purple-600/35 to-orange-500/35 text-white border border-purple-400/70 shadow-violetGlow";
+          renderGrid();
+        });
+      });
+
+      if (lockManageBtn) {
+        lockManageBtn.addEventListener("click", () => {
+          if (isAdminUnlocked) {
+            const drawer = document.getElementById("adminDrawer");
+            if (drawer && drawer.classList.contains("hidden")) {
+              openAdminDrawer();
+            } else {
+              closeAdminDrawer();
+            }
+          } else {
+            openCodeModal();
+          }
+        });
+      }
+
+      if (cancelCodeBtn) {
+        cancelCodeBtn.addEventListener("click", closeCodeModal);
+      }
+
+      if (cancelCodeModalBtn) {
+        cancelCodeModalBtn.addEventListener("click", closeCodeModal);
+      }
+
+      if (codeForm) {
+        codeForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("secretCodeInput");
+          const errorMsg = document.getElementById("codeErrorMsg");
+          const enteredCode = (input ? input.value : "").trim();
+
+          if (enteredCode === ADMIN_SECRET_CODE) {
+            closeCodeModal();
+            openAdminDrawer();
+            triggerToast("Accès Gérer déverrouillé.");
+          } else if (errorMsg) {
+            errorMsg.classList.remove("hidden");
+          }
+        });
+      }
+
+      if (closeAdminBtn) {
+        closeAdminBtn.addEventListener("click", closeAdminDrawer);
+      }
+
+      if (resetFlavorsBtn) {
+        resetFlavorsBtn.addEventListener("click", () => {
+          flavorsList = cloneDefaultFlavors();
+          persistFlavors();
+          renderGrid();
+          triggerToast("Les 8 saveurs JNR FALCON 18K ont été réinitialisées.");
+        });
+      }
+
+      if (addFlavorForm) {
+        addFlavorForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById("newFlavorName");
+          const priceInput = document.getElementById("newFlavorPrice");
+          const imageInput = document.getElementById("newFlavorImage");
+
+          const cleanName = (nameInput ? nameInput.value : "").trim().toUpperCase();
+          if (!cleanName) return;
+
+          const priceVal = Math.max(1, Number(priceInput ? priceInput.value : 15) || 15);
+          const imgVal = (imageInput ? imageInput.value : "").trim();
+          const paletteKeys = Object.keys(ARTWORK_PALETTES);
+          const randomPalette = paletteKeys[flavorsList.length % paletteKeys.length];
+
+          flavorsList.push({
+            id: `${cleanName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`,
+            name: cleanName,
+            inStock: true,
+            price: priceVal,
+            palette: randomPalette,
+            imageUrl: imgVal
+          });
+
+          persistFlavors();
+          renderGrid();
+
+          if (nameInput) nameInput.value = "";
+          if (imageInput) imageInput.value = "";
+          triggerToast(`Saveur ${cleanName} ajoutée.`);
+        });
+      }
+
+      if (flavorsGrid) {
+        flavorsGrid.addEventListener("click", (e) => {
+          const orderLink = e.target.closest(".order-cta-btn");
+          if (orderLink) {
+            const msg = orderLink.getAttribute("data-order-msg") || "";
+            const label = orderLink.getAttribute("data-flavor-label") || "";
+            copyOrderMessage(msg);
+            triggerToast(`Copié : ${label} -> @${INSTAGRAM_HANDLE}`);
+            return;
+          }
+
+          if (!isAdminUnlocked) return;
+
+          const stockBtn = e.target.closest(".admin-toggle-stock");
+          if (stockBtn) {
+            const id = stockBtn.getAttribute("data-toggle-stock");
+            const item = flavorsList.find((f) => f.id === id);
+            if (item) {
+              item.inStock = !item.inStock;
+              persistFlavors();
+              renderGrid();
+              triggerToast(`${item.name} : ${item.inStock ? "En Stock" : "Rupture"}`);
+            }
+            return;
+          }
+
+          const priceBtn = e.target.closest(".admin-edit-price");
+          if (priceBtn) {
+            const id = priceBtn.getAttribute("data-edit-price");
+            const item = flavorsList.find((f) => f.id === id);
+            if (item) {
+              const presets = [10, 12, 15, 18, 20];
+              const current = Number(item.price) || 15;
+              const idx = presets.indexOf(current);
+              item.price = presets[(idx + 1) % presets.length];
+              persistFlavors();
+              renderGrid();
+              triggerToast(`Prix de ${item.name} : ${item.price}€`);
+            }
+            return;
+          }
+
+          const imageBtn = e.target.closest(".admin-edit-image");
+          if (imageBtn) {
+            const id = imageBtn.getAttribute("data-edit-image");
+            const item = flavorsList.find((f) => f.id === id);
+            if (item) {
+              const paletteKeys = Object.keys(ARTWORK_PALETTES);
+              const nextPalette = paletteKeys[(paletteKeys.indexOf(item.palette) + 1) % paletteKeys.length];
+              item.palette = nextPalette;
+              item.imageUrl = "";
+              persistFlavors();
+              renderGrid();
+              triggerToast(`Visuel de ${item.name} mis à jour.`);
+            }
+          }
+        });
+      }
+    });
   </script>
 </body>
 </html>
