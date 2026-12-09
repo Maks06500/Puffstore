@@ -53,7 +53,7 @@
             JNR FALCON 18K
           </h1>
           <p class="text-[11px] sm:text-xs text-slate-400 truncate">
-            18000 Puffs • Commandes directes sur <span class="text-orange-400 font-semibold">@puff.06k5</span>
+            18000 Puffs • Livraison Menton, Monaco &amp; Carnolès • <span class="text-orange-400 font-semibold">@puff.06k5</span>
           </p>
         </div>
       </div>
@@ -90,6 +90,18 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+
+    <!-- Delivery Banner -->
+    <section class="rounded-2xl bg-surfaceCard/90 border border-purple-500/35 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-violetGlow">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-purple-600/30 to-orange-500/30 border border-orange-400/40 text-orange-300 text-xs font-extrabold shrink-0">
+          LIVRAISON
+        </span>
+        <p class="text-xs sm:text-sm font-semibold text-slate-200">
+          Livraison disponible à <strong class="text-white">Menton</strong>, <strong class="text-white">Monaco</strong> et <strong class="text-white">Carnolès</strong> — commandes directes sur <span class="text-orange-400 font-bold">@puff.06k5</span>.
+        </p>
+      </div>
+    </section>
 
     <!-- Admin Drawer (hidden until unlocked via code '1403') -->
     <section id="adminDrawer" class="hidden rounded-2xl bg-surfaceCard border border-purple-500/45 p-4 sm:p-6 shadow-violetGlow space-y-5">
@@ -282,7 +294,7 @@
           18+
         </span>
         <p class="text-xs text-slate-400 leading-relaxed">
-          JNR FALCON 18K • Commandes directes sur <strong class="text-white">@puff.06k5</strong>. Vente réservée aux personnes majeures.
+          JNR FALCON 18K • Livraison Menton, Monaco &amp; Carnolès • Commandes directes sur <strong class="text-white">@puff.06k5</strong>. Vente réservée aux personnes majeures.
         </p>
       </div>
 
@@ -583,7 +595,7 @@
       filtered.forEach((flavor) => {
         const priceNum = Number(flavor.price) || 15;
         const flavorTitle = String(flavor.name || "").toUpperCase();
-        const orderMsg = `Bonjour @${INSTAGRAM_HANDLE}, je souhaite commander JNR FALCON 18K - ${flavorTitle} (${priceNum}€).`;
+        const orderMsg = `Bonjour @${INSTAGRAM_HANDLE}, je souhaite commander JNR FALCON 18K - ${flavorTitle} (${priceNum}€) • Livraison Menton, Monaco & Carnolès.`;
         const primaryImg = getFlavorImageSrc(flavor);
         const fallbackImg = buildPuffArtwork(flavorTitle, flavor.palette);
 
@@ -666,7 +678,7 @@
               </div>
 
               <p class="text-xs font-semibold text-slate-300">
-                18K Puffs (18000)
+                18K Puffs (18000) • Menton, Monaco, Carnolès
               </p>
 
               ${actionControl}
