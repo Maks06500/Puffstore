@@ -40,26 +40,35 @@
         transform: translate3d(0, -10vh, 0) rotate(0deg);
         opacity: 0;
       }
-      12% {
-        opacity: var(--flake-opacity, 0.75);
+      10% {
+        opacity: var(--flake-opacity, 0.85);
       }
-      88% {
-        opacity: var(--flake-opacity, 0.75);
+      90% {
+        opacity: var(--flake-opacity, 0.85);
       }
       100% {
-        transform: translate3d(var(--drift-x, 24px), 108vh, 0) rotate(360deg);
+        transform: translate3d(var(--drift-x, 28px), 108vh, 0) rotate(360deg);
         opacity: 0;
       }
     }
 
-    @keyframes gentlePulseGlow {
+    @keyframes twinkleStar {
       0%, 100% {
-        opacity: 0.55;
-        transform: scale(1);
+        opacity: 0.35;
+        transform: scale(0.85);
       }
       50% {
-        opacity: 0.9;
-        transform: scale(1.05);
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+
+    @keyframes garlandLights {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
+      }
+      50% {
+        filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.65));
       }
     }
 
@@ -68,7 +77,12 @@
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 20;
+      z-index: 25;
+      display: none;
+    }
+
+    body.christmas-theme .christmas-floating-layer {
+      display: block;
     }
 
     .floating-holiday-item {
@@ -76,35 +90,121 @@
       top: -8vh;
       user-select: none;
       will-change: transform, opacity;
-      animation: floatSnowfall var(--fall-duration, 11s) linear var(--fall-delay, 0s) infinite;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+      animation: floatSnowfall var(--fall-duration, 10s) linear var(--fall-delay, 0s) infinite;
     }
 
-    body.christmas-theme-active .holiday-ambient-glow {
-      animation: gentlePulseGlow 5s ease-in-out infinite;
+    body.christmas-theme {
+      background-color: #070d14;
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(220, 38, 38, 0.22), transparent 36%),
+        radial-gradient(circle at 85% 14%, rgba(16, 185, 129, 0.20), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.14), transparent 45%);
+    }
+
+    body.christmas-theme .xmas-header {
+      background-color: rgba(8, 15, 24, 0.9);
+      border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 8px 28px -10px rgba(220, 38, 38, 0.45);
+    }
+
+    body.christmas-theme .xmas-garland {
+      display: flex;
+      animation: garlandLights 3.2s ease-in-out infinite;
+    }
+
+    .xmas-garland {
+      display: none;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 12px;
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.45), rgba(6, 95, 70, 0.45), rgba(180, 83, 9, 0.45), rgba(153, 27, 27, 0.45));
+      border-bottom: 1px solid rgba(254, 240, 138, 0.22);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: #fef08a;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    body.christmas-theme .xmas-badge {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 48%, #059669 100%);
+      box-shadow: 0 0 24px -4px rgba(239, 68, 68, 0.55);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+    }
+
+    body.christmas-theme .xmas-panel {
+      background: linear-gradient(160deg, rgba(15, 28, 38, 0.94) 0%, rgba(24, 16, 28, 0.94) 100%);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    body.christmas-theme .xmas-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(15, 26, 36, 0.95) 0%, rgba(22, 16, 28, 0.95) 100%);
+      border-color: rgba(110, 231, 183, 0.24);
+      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.75);
+    }
+
+    body.christmas-theme .xmas-card:hover {
+      border-color: rgba(251, 191, 36, 0.7);
+      box-shadow: 0 0 28px -6px rgba(239, 68, 68, 0.35), 0 0 20px -8px rgba(16, 185, 129, 0.35);
+    }
+
+    body.christmas-theme .xmas-card::before {
+      content: "❄";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 14px;
+      color: rgba(254, 240, 138, 0.75);
+      animation: twinkleStar 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    body.christmas-theme .xmas-price {
+      background-image: linear-gradient(90deg, #fde047 0%, #fb7185 52%, #34d399 100%);
+    }
+
+    body.christmas-theme .xmas-cta {
+      background-image: linear-gradient(90deg, #dc2626 0%, #ea580c 50%, #059669 100%);
+      border-color: rgba(254, 240, 138, 0.5);
+      box-shadow: 0 8px 20px -8px rgba(220, 38, 38, 0.65);
+    }
+
+    body.christmas-theme .xmas-cta:hover {
+      filter: brightness(1.08);
+    }
+
+    body.christmas-theme .xmas-chip-active {
+      background-image: linear-gradient(90deg, rgba(220, 38, 38, 0.45), rgba(5, 150, 105, 0.45));
+      border-color: rgba(251, 191, 36, 0.75);
+      color: #fef9c3;
+    }
+
+    body.christmas-theme .xmas-footer {
+      background-color: rgba(7, 13, 20, 0.96);
+      border-top: 2px solid rgba(52, 211, 153, 0.3);
     }
   </style>
 </head>
-<body class="bg-voidBg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden">
+<body class="christmas-theme bg-voidBg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-100 overflow-x-hidden">
 
-  <!-- Ambient violet, orange & festive Christmas glow -->
+  <!-- Floating Christmas elements -->
+  <div id="christmasFloatingLayer" class="christmas-floating-layer" aria-hidden="true"></div>
+
+  <!-- Ambient violet & orange glow -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
     <div class="absolute -top-28 -left-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-purple-600/20 rounded-full blur-3xl"></div>
     <div class="absolute top-1/3 -right-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-orange-500/15 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-1/4 w-72 h-72 bg-fuchsia-600/10 rounded-full blur-3xl"></div>
-    <div class="holiday-ambient-glow absolute -top-20 right-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
-    <div class="holiday-ambient-glow absolute bottom-12 right-10 w-64 h-64 sm:w-80 sm:h-80 bg-rose-600/15 rounded-full blur-3xl"></div>
   </div>
 
-  <!-- Floating Christmas elements layer -->
-  <div id="christmasFloatingLayer" class="christmas-floating-layer" aria-hidden="true"></div>
-
   <!-- Header -->
-  <header class="sticky top-0 z-30 backdrop-blur-xl bg-voidBg/85 border-b border-white/10">
+  <header class="xmas-header sticky top-0 z-30 backdrop-blur-xl bg-voidBg/85 border-b border-white/10">
+    <div class="xmas-garland" aria-hidden="true"><span>✦ 🎄 ❄ 🎁 ❄ 🎄 ✦</span><span class="hidden sm:inline">✦ 🎁 ❄ 🎄 ❄ 🎁 ✦</span></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <!-- JNR FALCON Badge -->
-        <div class="px-2.5 py-1.5 rounded-xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-orange-500 flex flex-col items-center justify-center shadow-violetGlow shrink-0">
+        <div class="xmas-badge px-2.5 py-1.5 rounded-xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-orange-500 flex flex-col items-center justify-center shadow-violetGlow shrink-0">
           <span class="text-sm sm:text-base font-black tracking-tighter text-white leading-none">JNR</span>
           <span class="text-[8px] font-extrabold tracking-widest text-orange-100 uppercase mt-0.5">FALCON</span>
         </div>
@@ -113,7 +213,7 @@
             JNR FALCON 18K
           </h1>
           <p class="text-[11px] sm:text-xs text-slate-400 truncate">
-            18000 Puffs • <span class="text-emerald-300 font-semibold">Édition Noël</span> • Commandes directes sur <span class="text-orange-400 font-semibold">@puff.06k5</span>
+            18000 Puffs • <span class="text-amber-300 font-bold">🎄 Spécial Noël</span> • Commandes sur <span class="text-emerald-300 font-semibold">@puff.06k5</span>
           </p>
         </div>
       </div>
@@ -168,11 +268,18 @@
 
         <div class="flex items-center gap-2 self-start sm:self-auto">
           <button
-            id="toggleChristmasBtn"
+            id="toggleChristmasThemeBtn"
             type="button"
-            class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-semibold text-emerald-200 transition active:scale-95"
+            class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition active:scale-95"
           >
-            Thème Noël : ON
+            🎄 Noël : ON
+          </button>
+          <button
+            id="cycleSnowDensityBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-xs font-semibold text-amber-200 transition active:scale-95"
+          >
+            ❄ Neige : Normale
           </button>
           <button
             id="resetFlavorsBtn"
@@ -249,12 +356,12 @@
             id="searchInput"
             type="search"
             placeholder="Rechercher une saveur (ex: Lady Killa, Mi Amor...)"
-            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-surfaceCard border border-surfaceBorder text-sm text-white placeholder-slate-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition"
+            class="xmas-panel w-full pl-11 pr-4 py-3 rounded-2xl bg-surfaceCard border border-surfaceBorder text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-emerald-400/25 transition"
           />
         </div>
 
         <!-- Toggle switch for "En Stock uniquement" -->
-        <label class="flex items-center justify-between md:justify-start gap-3 px-4 py-3 rounded-2xl bg-surfaceCard border border-surfaceBorder cursor-pointer select-none hover:border-white/20 transition">
+        <label class="xmas-panel flex items-center justify-between md:justify-start gap-3 px-4 py-3 rounded-2xl bg-surfaceCard border border-surfaceBorder cursor-pointer select-none hover:border-amber-300/40 transition">
           <span class="text-sm font-medium text-slate-200">En Stock uniquement</span>
           <div class="relative inline-flex items-center">
             <input id="inStockToggle" type="checkbox" class="sr-only peer" />
@@ -266,7 +373,7 @@
 
       <!-- Filter chips -->
       <div id="filterChips" class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button data-filter="all" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-purple-600/35 to-orange-500/35 text-white border border-purple-400/70 shadow-violetGlow">
+        <button data-filter="all" type="button" class="filter-chip xmas-chip-active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-purple-600/35 to-orange-500/35 text-white border border-purple-400/70 shadow-violetGlow">
           Tous (<span id="allCountChip">8</span>)
         </button>
         <button data-filter="instock" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20">
@@ -342,7 +449,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-white/10 bg-voidBg/95 mt-12">
+  <footer class="xmas-footer border-t border-white/10 bg-voidBg/95 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3 text-center sm:text-left">
         <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/35 text-orange-300 text-xs font-extrabold shrink-0">
@@ -665,7 +772,7 @@
               rel="noopener noreferrer"
               data-order-msg="${orderMsg.replace(/"/g, "&quot;")}"
               data-flavor-label="${flavorTitle.replace(/"/g, "&quot;")}"
-              class="order-cta-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600/40 to-orange-500/40 hover:from-purple-600 hover:to-orange-500 border border-purple-400/50 hover:border-orange-300 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
+              class="xmas-cta order-cta-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600/40 to-orange-500/40 hover:from-purple-600 hover:to-orange-500 border border-purple-400/50 hover:border-orange-300 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
             >
               <span>Commander</span>
               <span aria-hidden="true">-&gt;</span>
@@ -705,7 +812,7 @@
           : "";
 
         const card = document.createElement("article");
-        card.className = `rounded-2xl bg-surfaceCard border border-surfaceBorder hover:border-purple-400/50 p-4 transition-all duration-200 flex flex-col justify-between ${
+        card.className = `xmas-card rounded-2xl bg-surfaceCard border border-surfaceBorder hover:border-purple-400/50 p-4 transition-all duration-200 flex flex-col justify-between ${
           flavor.inStock ? "hover:shadow-violetGlow" : "opacity-70"
         }`;
 
@@ -728,7 +835,7 @@
                 <div>${stockBadge}</div>
               </div>
 
-              <div class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-orange-400 leading-none">
+              <div class="xmas-price text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-orange-400 leading-none">
                 ${priceNum}€
               </div>
 
@@ -791,62 +898,75 @@
       const inStockToggle = document.getElementById("inStockToggle");
       const filterChips = document.querySelectorAll(".filter-chip");
       const floatingLayer = document.getElementById("christmasFloatingLayer");
-      const toggleChristmasBtn = document.getElementById("toggleChristmasBtn");
-      let christmasEnabled = true;
+      const toggleChristmasThemeBtn = document.getElementById("toggleChristmasThemeBtn");
+      const cycleSnowDensityBtn = document.getElementById("cycleSnowDensityBtn");
+      let isChristmasActive = true;
+      const snowModes = [
+        { label: "❄ Neige : Normale", mobileCount: 22, desktopCount: 36 },
+        { label: "❄ Neige : Forte", mobileCount: 36, desktopCount: 58 },
+        { label: "❄ Neige : Légère", mobileCount: 12, desktopCount: 20 }
+      ];
+      let snowModeIndex = 0;
 
-      function renderFloatingChristmasElements() {
+      function renderChristmasSnow() {
         if (!floatingLayer) return;
         floatingLayer.innerHTML = "";
-        if (!christmasEnabled) return;
+        if (!isChristmasActive) return;
 
-        const motifs = ["❄", "✦", "🎄", "🎁", "✨", "❄", "❄"];
-        const count = window.innerWidth < 640 ? 18 : 28;
+        const mode = snowModes[snowModeIndex] || snowModes[0];
+        const total = window.innerWidth < 640 ? mode.mobileCount : mode.desktopCount;
+        const symbols = ["❄", "✦", "🎄", "🎁", "✨", "❄", "❄", "🎅"];
 
-        for (let i = 0; i < count; i++) {
-          const el = document.createElement("span");
-          const symbol = motifs[i % motifs.length];
-          const leftPct = ((i * 37) % 96) + 2;
-          const sizePx = symbol === "🎄" || symbol === "🎁" ? 15 + (i % 5) : 11 + (i % 7);
-          const durationSec = 9 + (i % 8) * 1.4;
-          const delaySec = -((i * 1.35) % durationSec);
-          const driftPx = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 10);
-          const opacityVal = symbol === "❄" || symbol === "✦" ? 0.55 + (i % 4) * 0.1 : 0.72;
+        for (let i = 0; i < total; i++) {
+          const item = document.createElement("span");
+          const glyph = symbols[i % symbols.length];
+          const leftPos = ((i * 29 + (i % 5) * 7) % 96) + 2;
+          const fontSize = (glyph === "🎄" || glyph === "🎁" || glyph === "🎅") ? 15 + (i % 5) : 11 + (i % 8);
+          const fallDuration = 8.5 + (i % 7) * 1.3;
+          const fallDelay = -((i * 1.45) % fallDuration);
+          const driftX = (i % 2 === 0 ? 1 : -1) * (18 + (i % 5) * 9);
+          const opacity = (glyph === "❄" || glyph === "✦") ? 0.65 + (i % 4) * 0.08 : 0.85;
 
-          el.className = "floating-holiday-item";
-          el.textContent = symbol;
-          el.style.left = `${leftPct}%`;
-          el.style.fontSize = `${sizePx}px`;
-          el.style.setProperty("--fall-duration", `${durationSec}s`);
-          el.style.setProperty("--fall-delay", `${delaySec}s`);
-          el.style.setProperty("--drift-x", `${driftPx}px`);
-          el.style.setProperty("--flake-opacity", String(opacityVal));
+          item.className = "floating-holiday-item";
+          item.textContent = glyph;
+          item.style.left = `${leftPos}%`;
+          item.style.fontSize = `${fontSize}px`;
+          item.style.setProperty("--fall-duration", `${fallDuration}s`);
+          item.style.setProperty("--fall-delay", `${fallDelay}s`);
+          item.style.setProperty("--drift-x", `${driftX}px`);
+          item.style.setProperty("--flake-opacity", String(opacity));
 
-          if (symbol === "❄") el.style.color = "#e2e8f0";
-          else if (symbol === "✦") el.style.color = "#fde68a";
-          else if (symbol === "✨") el.style.color = "#a7f3d0";
+          if (glyph === "❄") item.style.color = "#f8fafc";
+          else if (glyph === "✦") item.style.color = "#fde047";
+          else if (glyph === "✨") item.style.color = "#6ee7b7";
 
-          floatingLayer.appendChild(el);
+          floatingLayer.appendChild(item);
         }
       }
 
-      document.body.classList.add("christmas-theme-active");
-      renderFloatingChristmasElements();
+      document.body.classList.add("christmas-theme");
+      renderChristmasSnow();
 
       window.addEventListener("resize", () => {
-        renderFloatingChristmasElements();
+        renderChristmasSnow();
       });
 
-      if (toggleChristmasBtn) {
-        toggleChristmasBtn.addEventListener("click", () => {
-          christmasEnabled = !christmasEnabled;
-          document.body.classList.toggle("christmas-theme-active", christmasEnabled);
-          toggleChristmasBtn.textContent = christmasEnabled ? "Thème Noël : ON" : "Thème Noël : OFF";
-          renderFloatingChristmasElements();
-          triggerToast(
-            christmasEnabled
-              ? "Thème Noël et éléments flottants activés."
-              : "Thème Noël désactivé."
-          );
+      if (toggleChristmasThemeBtn) {
+        toggleChristmasThemeBtn.addEventListener("click", () => {
+          isChristmasActive = !isChristmasActive;
+          document.body.classList.toggle("christmas-theme", isChristmasActive);
+          toggleChristmasThemeBtn.textContent = isChristmasActive ? "🎄 Noël : ON" : "🎄 Noël : OFF";
+          renderChristmasSnow();
+          triggerToast(isChristmasActive ? "Thème Noël activé sur tout le site." : "Thème Noël désactivé.");
+        });
+      }
+
+      if (cycleSnowDensityBtn) {
+        cycleSnowDensityBtn.addEventListener("click", () => {
+          snowModeIndex = (snowModeIndex + 1) % snowModes.length;
+          cycleSnowDensityBtn.textContent = snowModes[snowModeIndex].label;
+          renderChristmasSnow();
+          triggerToast(snowModes[snowModeIndex].label);
         });
       }
 
@@ -879,7 +999,7 @@
           filterChips.forEach((btn) => {
             btn.className = "filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20";
           });
-          chip.className = "filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-purple-600/35 to-orange-500/35 text-white border border-purple-400/70 shadow-violetGlow";
+          chip.className = "filter-chip xmas-chip-active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-gradient-to-r from-purple-600/35 to-orange-500/35 text-white border border-purple-400/70 shadow-violetGlow";
           renderGrid();
         });
       });
