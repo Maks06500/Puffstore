@@ -362,14 +362,17 @@
 
     .christmas-floating-layer {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
       pointer-events: none;
       overflow: hidden;
-      z-index: 5;
+      z-index: 2;
       display: none;
-      contain: layout style paint;
     }
 
     body.christmas-theme .christmas-floating-layer {
@@ -378,10 +381,14 @@
 
     #snowCanvas {
       display: none;
+      width: 100%;
+      height: 100%;
     }
 
     body.christmas-theme #snowCanvas {
       display: block;
+      width: 100%;
+      height: 100%;
     }
 
     body.christmas-theme {
@@ -511,12 +518,16 @@
     /* Subtle starry night & aurora glow layer for Christmas/winter ambiance */
     .xmas-aurora-layer {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
       pointer-events: none;
       overflow: hidden;
-      z-index: -1;
+      z-index: 0;
       display: none;
     }
 
@@ -1358,6 +1369,9 @@
 
         grid.appendChild(card);
       });
+      if (typeof window.__refreshCardScrollMotion === "function") {
+        requestAnimationFrame(window.__refreshCardScrollMotion);
+      }
     }
 
     function openCodeModal() {
@@ -1422,9 +1436,11 @@
 
       function resizeSnowCanvas() {
         if (!snowCanvas || !snowCtx) return;
-        viewW = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 390);
+        const rawW = window.innerWidth || document.documentElement.clientWidth || 390;
         const vvH = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : 0;
-        viewH = Math.max(1, vvH || window.innerHeight || document.documentElement.clientHeight || 844);
+        const rawH = vvH || window.innerHeight || document.documentElement.clientHeight || 844;
+        viewW = rawW < 50 ? 390 : rawW;
+        viewH = rawH < 50 ? 844 : rawH;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         snowCanvas.width = Math.max(1, Math.floor(viewW * dpr));
         snowCanvas.height = Math.max(1, Math.floor(viewH * dpr));
@@ -1543,9 +1559,13 @@
 
       document.body.classList.add("christmas-theme");
       renderChristmasSnow();
-      // Draw immediate first frame so Instagram WebView shows snow on frame 0
       stepSnow(performance.now());
-      rafId = requestAnimationFrame(stepSnow);
+      if (!rafId) {
+        rafId = requestAnimationFrame(stepSnow);
+      }
+      setTimeout(() => {
+        renderChristmasSnow();
+      }, 250);
 
       window.addEventListener("resize", () => {
         renderChristmasSnow();
@@ -1789,6 +1809,50 @@
         }
         starsContainer.appendChild(frag);
       }
+
+            // Smooth scroll motion on cards as the page scrolls
+      const scrollCards = () => Array.from(document.querySelectorAll(".xmas-card"));
+      let cardScrollTicking = false;
+
+      function updateScrollCardMotion() {
+        cardScrollTicking = false;
+        const cards = scrollCards();
+        if (!cards.length) return;
+        const vh = window.innerHeight || 844;
+        const centerY = vh * 0.5;
+
+        for (let i = 0; i < cards.length; i++) {
+          const card = cards[i];
+          const rect = card.getBoundingClientRect();
+          const cardCenter = rect.top + rect.height * 0.5;
+          // Normalized distance from viewport center (-1 to +1)
+          const norm = Math.max(-1, Math.min(1, (cardCenter - centerY) / (vh * 0.65)));
+          const absNorm = Math.abs(norm);
+
+          // Subtle parallax vertical offset + gentle scale focus near center
+          const offsetY = (-norm * 8).toFixed(2);
+          const scaleVal = (1.02 - absNorm * 0.025).toFixed(4);
+          const sheenPos = `${(50 - norm * 28).toFixed(1)}%`;
+          const sheenAlpha = (0.22 - absNorm * 0.12).toFixed(3);
+
+          card.style.setProperty("--scroll-y", `${offsetY}px`);
+          card.style.setProperty("--scroll-scale", scaleVal);
+          card.style.setProperty("--sheen-pos", sheenPos);
+          card.style.setProperty("--sheen-alpha", sheenAlpha);
+        }
+      }
+
+      function onPageScrollMotion() {
+        if (!cardScrollTicking) {
+          cardScrollTicking = true;
+          requestAnimationFrame(updateScrollCardMotion);
+        }
+      }
+
+      window.addEventListener("scroll", onPageScrollMotion, { passive: true });
+      window.addEventListener("resize", onPageScrollMotion, { passive: true });
+      setTimeout(updateScrollCardMotion, 60);
+      window.__refreshCardScrollMotion = updateScrollCardMotion;
 
       // Clean, zero-lag scroll-to-top button & native Instagram WebView link handling
       const scrollToTopBtn = document.getElementById("scrollToTopBtn");
