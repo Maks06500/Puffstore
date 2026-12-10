@@ -730,7 +730,14 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2 self-start sm:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            id="toggleShopStatusBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition active:scale-95"
+          >
+            🟢 Statut : OUVERT
+          </button>
           <button
             id="toggleChristmasThemeBtn"
             type="button"
@@ -758,6 +765,32 @@
             class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition active:scale-95"
           >
             Fermer
+          </button>
+        </div>
+      </div>
+
+      <!-- Shop Open / Closed Status Bar inside Admin Panel -->
+      <div class="rounded-xl bg-voidBg/85 border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-white">Statut de la boutique (Ouvert / Fermé)</div>
+          <p id="adminShopStatusDesc" class="text-[11px] text-slate-400 mt-0.5">
+            Boutique ouverte : les commandes sur @puff.06k5 sont actives.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="setShopOpenBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-500/25 border-emerald-400/60 text-emerald-200"
+          >
+            🟢 Ouvert
+          </button>
+          <button
+            id="setShopClosedBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-white/5 border-white/15 text-slate-300 hover:bg-rose-500/15 hover:border-rose-400/40 hover:text-rose-200"
+          >
+            🔴 Fermé
           </button>
         </div>
       </div>
@@ -839,6 +872,23 @@
         </div>
       </div>
     </section>
+
+    <!-- Shop Open / Closed Banner -->
+    <div id="shopStatusBanner" class="xmas-panel rounded-2xl bg-surfaceCard/95 border border-emerald-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span id="shopStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <div>
+          <span id="shopStatusBadge" class="font-extrabold uppercase tracking-wider text-emerald-300">OUVERT</span>
+          <span class="text-slate-500 mx-1.5">•</span>
+          <span id="shopStatusMessage" class="text-slate-200 font-medium">
+            Commandes ouvertes en DM sur <strong class="text-white">@puff.06k5</strong> (Menton • Monaco • Carnolès).
+          </span>
+        </div>
+      </div>
+      <span id="shopStatusTag" class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-bold text-[11px]">
+        🟢 Disponible
+      </span>
+    </div>
 
     <!-- Delivery Zones & Cash Payment Banner -->
     <div id="deliveryBanner" class="xmas-panel xmas-delivery-snow rounded-2xl bg-surfaceCard/90 border border-surfaceBorder px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
@@ -1188,11 +1238,30 @@
       }
     ];
 
+    const SHOP_STATUS_STORAGE_KEY = "jnr_falcon_18k_shop_status_v1";
     let flavorsList = [];
+    let shopStatus = "open"; // "open" | "closed"
     let activeFilter = "all";
     let searchTerm = "";
     let onlyInStock = false;
     let isAdminUnlocked = false;
+
+    function loadShopStatus() {
+      try {
+        const saved = localStorage.getItem(SHOP_STATUS_STORAGE_KEY);
+        shopStatus = saved === "closed" ? "closed" : "open";
+      } catch (err) {
+        shopStatus = "open";
+      }
+    }
+
+    function persistShopStatus() {
+      try {
+        localStorage.setItem(SHOP_STATUS_STORAGE_KEY, shopStatus);
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
 
     function cloneDefaultFlavors() {
       return DEFAULT_FLAVORS.map((item) => ({
@@ -1280,6 +1349,77 @@
       }
     }
 
+    function isShopClosed() {
+      return shopStatus === "closed";
+    }
+
+    function syncShopStatusUI() {
+      const closed = isShopClosed();
+      const banner = document.getElementById("shopStatusBanner");
+      const dot = document.getElementById("shopStatusDot");
+      const badge = document.getElementById("shopStatusBadge");
+      const msg = document.getElementById("shopStatusMessage");
+      const tag = document.getElementById("shopStatusTag");
+      const topBtn = document.getElementById("toggleShopStatusBtn");
+      const openBtn = document.getElementById("setShopOpenBtn");
+      const closedBtn = document.getElementById("setShopClosedBtn");
+      const adminDesc = document.getElementById("adminShopStatusDesc");
+
+      if (banner) {
+        banner.classList.toggle("border-emerald-400/35", !closed);
+        banner.classList.toggle("border-rose-500/45", closed);
+      }
+      if (dot) {
+        dot.classList.toggle("bg-emerald-400", !closed);
+        dot.classList.toggle("bg-rose-500", closed);
+      }
+      if (badge) {
+        badge.textContent = closed ? "FERMÉ" : "OUVERT";
+        badge.classList.toggle("text-emerald-300", !closed);
+        badge.classList.toggle("text-rose-300", closed);
+      }
+      if (msg) {
+        msg.innerHTML = closed
+          ? 'La boutique est actuellement <strong class="text-rose-200">fermée</strong> : les nouvelles commandes sont temporairement suspendues.'
+          : 'Commandes ouvertes en DM sur <strong class="text-white">@puff.06k5</strong> (Menton • Monaco • Carnolès).';
+      }
+      if (tag) {
+        tag.textContent = closed ? "🔴 Fermé" : "🟢 Disponible";
+        tag.className = closed
+          ? "px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/40 text-rose-200 font-bold text-[11px]"
+          : "px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-bold text-[11px]";
+      }
+      if (topBtn) {
+        topBtn.textContent = closed ? "🔴 Statut : FERMÉ" : "🟢 Statut : OUVERT";
+        topBtn.className = closed
+          ? "px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-xs font-bold text-rose-200 transition active:scale-95"
+          : "px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition active:scale-95";
+      }
+      if (openBtn) {
+        openBtn.className = !closed
+          ? "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-500/25 border-emerald-400/60 text-emerald-200"
+          : "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-white/5 border-white/15 text-slate-300 hover:bg-emerald-500/15 hover:border-emerald-400/40 hover:text-emerald-200";
+      }
+      if (closedBtn) {
+        closedBtn.className = closed
+          ? "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-rose-500/25 border-rose-400/60 text-rose-200"
+          : "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-white/5 border-white/15 text-slate-300 hover:bg-rose-500/15 hover:border-rose-400/40 hover:text-rose-200";
+      }
+      if (adminDesc) {
+        adminDesc.textContent = closed
+          ? "Boutique fermée : les boutons Commander sont mis en pause côté visiteur."
+          : "Boutique ouverte : les commandes sur @puff.06k5 sont actives.";
+      }
+    }
+
+    function setShopStatus(nextStatus) {
+      shopStatus = nextStatus === "closed" ? "closed" : "open";
+      persistShopStatus();
+      syncShopStatusUI();
+      renderGrid();
+      triggerToast(shopStatus === "closed" ? "Statut mis sur FERMÉ." : "Statut mis sur OUVERT.");
+    }
+
     function renderGrid() {
       const grid = document.getElementById("flavorsGrid");
       const emptyState = document.getElementById("emptyState");
@@ -1320,24 +1460,33 @@
           ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">En Stock</span>`
           : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">Rupture</span>`;
 
-        const actionControl = flavor.inStock
-          ? `<a
-              href="${INSTAGRAM_URL}"
-              data-insta-link="true"
-              data-order-msg="${orderMsg.replace(/"/g, "&quot;")}"
-              data-flavor-label="${flavorTitle.replace(/"/g, "&quot;")}"
-              class="xmas-cta order-cta-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600/40 to-orange-500/40 hover:from-purple-600 hover:to-orange-500 border border-purple-400/50 hover:border-orange-300 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
-            >
-              <span>Commander</span>
-              <span aria-hidden="true">-&gt;</span>
-            </a>`
-          : `<button
+        const closedShop = isShopClosed();
+        const actionControl = closedShop
+          ? `<button
               type="button"
               disabled
-              class="mt-1 w-full py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-500 cursor-not-allowed"
+              class="mt-1 w-full py-2.5 px-3 rounded-xl bg-rose-500/10 border border-rose-400/30 text-xs font-bold text-rose-200/80 cursor-not-allowed"
             >
-              Rupture
-            </button>`;
+              Boutique fermée
+            </button>`
+          : flavor.inStock
+            ? `<a
+                href="${INSTAGRAM_URL}"
+                data-insta-link="true"
+                data-order-msg="${orderMsg.replace(/"/g, "&quot;")}"
+                data-flavor-label="${flavorTitle.replace(/"/g, "&quot;")}"
+                class="xmas-cta order-cta-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600/40 to-orange-500/40 hover:from-purple-600 hover:to-orange-500 border border-purple-400/50 hover:border-orange-300 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
+              >
+                <span>Commander</span>
+                <span aria-hidden="true">-&gt;</span>
+              </a>`
+            : `<button
+                type="button"
+                disabled
+                class="mt-1 w-full py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-500 cursor-not-allowed"
+              >
+                Rupture
+              </button>`;
 
         const adminControls = isAdminUnlocked
           ? `<div class="mt-3 pt-3 border-t border-dashed border-purple-500/35 flex flex-wrap items-center gap-2">
@@ -1453,8 +1602,10 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      loadShopStatus();
       loadFlavors();
       updateManageButtonState();
+      syncShopStatusUI();
       renderGrid();
 
       const searchInput = document.getElementById("searchInput");
@@ -1462,7 +1613,26 @@
       const filterChips = document.querySelectorAll(".filter-chip");
       const snowCanvas = document.getElementById("snowCanvas");
       const snowCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
+      const toggleShopStatusBtn = document.getElementById("toggleShopStatusBtn");
+      const setShopOpenBtn = document.getElementById("setShopOpenBtn");
+      const setShopClosedBtn = document.getElementById("setShopClosedBtn");
       const toggleChristmasThemeBtn = document.getElementById("toggleChristmasThemeBtn");
+
+      if (toggleShopStatusBtn) {
+        toggleShopStatusBtn.addEventListener("click", () => {
+          setShopStatus(isShopClosed() ? "open" : "closed");
+        });
+      }
+      if (setShopOpenBtn) {
+        setShopOpenBtn.addEventListener("click", () => {
+          setShopStatus("open");
+        });
+      }
+      if (setShopClosedBtn) {
+        setShopClosedBtn.addEventListener("click", () => {
+          setShopStatus("closed");
+        });
+      }
       const cycleSnowDensityBtn = document.getElementById("cycleSnowDensityBtn");
       let isChristmasActive = true;
       const snowModes = [
