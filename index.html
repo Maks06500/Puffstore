@@ -1332,60 +1332,91 @@
         starsContainer.appendChild(frag);
       }
 
-      // Continuous scroll-linked card motion so slow scrolling animates every card smoothly in both directions
-      let scrollTicking = false;
+      // Silky damped scroll-linked motion on cards (smooth in both slow & fast scroll, up & down)
+      const cardMotionState = new WeakMap();
+      let motionLoopId = null;
 
-      function updateCardsScrollMotion() {
-        scrollTicking = false;
-        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-        const cards = document.querySelectorAll("#flavorsGrid .xmas-card");
+      function computeTargetCardMotion(card, vh) {
+        const rect = card.getBoundingClientRect();
+        const centerY = rect.top + rect.height * 0.5;
+        const normPos = (centerY - vh * 0.5) / (vh * 0.55);
 
-        cards.forEach((card) => {
-          const rect = card.getBoundingClientRect();
-          // Distance of card center relative to viewport vertical center (-1 at top edge, 0 at center, +1 at bottom edge)
-          const centerY = rect.top + rect.height * 0.5;
-          const normPos = (centerY - vh * 0.5) / (vh * 0.52);
+        let targetY = 0;
+        let targetScale = 1;
+        let targetAlpha = 1;
 
-          // As card comes from bottom (normPos > 0.45): rises gently into place (scroll-down entrance)
-          // As card moves upward toward top (normPos < -0.55): eases slightly upward and fades gently (scroll-up exit)
-          let offsetY = 0;
-          let scale = 1;
-          let alpha = 1;
+        if (normPos > 0.22) {
+          const t = Math.min(1, (normPos - 0.22) / 0.92);
+          const smooth = t * t * (3 - 2 * t);
+          targetY = smooth * 22;
+          targetScale = 1 - smooth * 0.025;
+          targetAlpha = 1 - smooth * 0.42;
+        } else if (normPos < -0.25) {
+          const t = Math.min(1, (-0.25 - normPos) / 0.92);
+          const smooth = t * t * (3 - 2 * t);
+          targetY = -smooth * 20;
+          targetScale = 1 - smooth * 0.022;
+          targetAlpha = 1 - smooth * 0.38;
+        }
 
-          if (normPos > 0.48) {
-            const t = Math.min(1, (normPos - 0.48) / 0.62);
-            const eased = t * t * (3 - 2 * t);
-            offsetY = eased * 28;
-            scale = 1 - eased * 0.035;
-            alpha = 1 - eased * 0.68;
-          } else if (normPos < -0.55) {
-            const t = Math.min(1, (-0.55 - normPos) / 0.62);
-            const eased = t * t * (3 - 2 * t);
-            offsetY = -eased * 24;
-            scale = 1 - eased * 0.03;
-            alpha = 1 - eased * 0.62;
-          }
-
-          card.style.setProperty("--scroll-y", `${offsetY.toFixed(1)}px`);
-          card.style.setProperty("--scroll-scale", scale.toFixed(3));
-          card.style.setProperty("--scroll-opacity", Math.max(0.22, alpha).toFixed(2));
-        });
+        return { targetY, targetScale, targetAlpha };
       }
 
-      function scheduleCardsScrollMotion() {
-        if (!scrollTicking) {
-          scrollTicking = true;
-          requestAnimationFrame(updateCardsScrollMotion);
+      function tickCardMotionLoop() {
+        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const cards = document.querySelectorAll("#flavorsGrid .xmas-card");
+        let anyMoving = false;
+
+        cards.forEach((card) => {
+          const { targetY, targetScale, targetAlpha } = computeTargetCardMotion(card, vh);
+          let st = cardMotionState.get(card);
+          if (!st) {
+            st = { y: targetY, scale: targetScale, alpha: targetAlpha };
+            cardMotionState.set(card, st);
+          }
+
+          // Exponential smoothing factor (~0.16 per frame at 60fps for velvety glide)
+          const lerp = 0.16;
+          const dy = targetY - st.y;
+          const ds = targetScale - st.scale;
+          const da = targetAlpha - st.alpha;
+
+          if (Math.abs(dy) > 0.05 || Math.abs(ds) > 0.0005 || Math.abs(da) > 0.004) {
+            st.y += dy * lerp;
+            st.scale += ds * lerp;
+            st.alpha += da * lerp;
+            anyMoving = true;
+          } else {
+            st.y = targetY;
+            st.scale = targetScale;
+            st.alpha = targetAlpha;
+          }
+
+          card.style.setProperty("--scroll-y", `${st.y.toFixed(2)}px`);
+          card.style.setProperty("--scroll-scale", st.scale.toFixed(4));
+          card.style.setProperty("--scroll-opacity", Math.max(0.45, Math.min(1, st.alpha)).toFixed(3));
+        });
+
+        if (anyMoving) {
+          motionLoopId = requestAnimationFrame(tickCardMotionLoop);
+        } else {
+          motionLoopId = null;
         }
       }
 
-      window.addEventListener("scroll", scheduleCardsScrollMotion, { passive: true });
-      window.addEventListener("resize", scheduleCardsScrollMotion, { passive: true });
+      function wakeCardMotionLoop() {
+        if (!motionLoopId) {
+          motionLoopId = requestAnimationFrame(tickCardMotionLoop);
+        }
+      }
+
+      window.addEventListener("scroll", wakeCardMotionLoop, { passive: true });
+      window.addEventListener("resize", wakeCardMotionLoop, { passive: true });
 
       const originalRenderGrid = renderGrid;
       renderGrid = function () {
         originalRenderGrid();
-        scheduleCardsScrollMotion();
+        wakeCardMotionLoop();
       };
 
       renderGrid();
