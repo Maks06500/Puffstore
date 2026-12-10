@@ -35,22 +35,7 @@
     };
   </script>
   <style>
-    @keyframes floatSnowfall {
-      0% {
-        transform: translate3d(0, -10vh, 0) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: var(--flake-opacity, 0.85);
-      }
-      90% {
-        opacity: var(--flake-opacity, 0.85);
-      }
-      100% {
-        transform: translate3d(var(--drift-x, 28px), 108vh, 0) rotate(360deg);
-        opacity: 0;
-      }
-    }
+    /* Canvas handles smooth scroll-independent snowfall */
 
     @keyframes twinkleStar {
       0%, 100% {
@@ -88,12 +73,12 @@
       display: block;
     }
 
-    .floating-holiday-item {
-      position: absolute;
-      top: -8vh;
-      user-select: none;
-      will-change: transform, opacity;
-      animation: floatSnowfall var(--fall-duration, 10s) linear var(--fall-delay, 0s) infinite;
+    #snowCanvas {
+      display: none;
+    }
+
+    body.christmas-theme #snowCanvas {
+      display: block;
     }
 
     body.christmas-theme {
@@ -152,22 +137,17 @@
       box-shadow: 0 0 28px -6px rgba(239, 68, 68, 0.35), 0 0 20px -8px rgba(16, 185, 129, 0.35);
     }
 
-    /* Real soft snow puffs resting along the top border of each card (no straight bar) */
+    /* Realistic continuous snowbank resting naturally on the top border of each card */
     body.christmas-theme .xmas-card::before {
       content: "";
       position: absolute;
-      top: -5px;
-      left: 18px;
-      width: 110px;
-      height: 11px;
+      top: -6px;
+      left: 12px;
+      width: 196px;
+      height: 18px;
       pointer-events: none;
-      background-image:
-        radial-gradient(circle at 12px 7px, rgba(255, 255, 255, 0.95) 5px, transparent 5.5px),
-        radial-gradient(circle at 26px 6px, rgba(240, 249, 255, 0.92) 7px, transparent 7.5px),
-        radial-gradient(circle at 42px 7px, rgba(255, 255, 255, 0.88) 5.5px, transparent 6px),
-        radial-gradient(circle at 57px 8px, rgba(224, 242, 254, 0.78) 4px, transparent 4.5px),
-        radial-gradient(circle at 70px 8px, rgba(255, 255, 255, 0.65) 3px, transparent 3.5px);
-      filter: drop-shadow(0 2px 4px rgba(186, 230, 253, 0.35));
+      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 22'%3E%3Cdefs%3E%3ClinearGradient id='sn' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23eef8ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd' stop-opacity='0.88'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 17 C12 17, 15 11, 24 11 C31 11, 35 6, 46 6 C57 6, 62 12, 72 12 C80 12, 84 8, 94 8 C104 8, 109 13, 119 13 C127 13, 131 10, 139 10 C147 10, 151 14, 158 14 C165 14, 168 12, 174 13 C179 14, 182 17, 188 17 L188 20 L4 20 Z' fill='url(%23sn)'/%3E%3C/svg%3E") no-repeat left bottom / contain;
+      filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.35));
     }
 
     body.christmas-theme .xmas-card::after {
@@ -209,8 +189,8 @@
 </head>
 <body class="christmas-theme bg-voidBg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-100 overflow-x-clip">
 
-  <!-- Floating Christmas elements -->
-  <div id="christmasFloatingLayer" class="christmas-floating-layer" aria-hidden="true"></div>
+  <!-- Smooth 60fps Christmas background canvas (scroll-jitter free) -->
+  <canvas id="snowCanvas" class="christmas-floating-layer" aria-hidden="true"></canvas>
 
   <!-- Ambient violet & orange glow -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden -z-20">
@@ -918,55 +898,117 @@
       const searchInput = document.getElementById("searchInput");
       const inStockToggle = document.getElementById("inStockToggle");
       const filterChips = document.querySelectorAll(".filter-chip");
-      const floatingLayer = document.getElementById("christmasFloatingLayer");
+      const snowCanvas = document.getElementById("snowCanvas");
+      const snowCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
       const toggleChristmasThemeBtn = document.getElementById("toggleChristmasThemeBtn");
       const cycleSnowDensityBtn = document.getElementById("cycleSnowDensityBtn");
       let isChristmasActive = true;
       const snowModes = [
-        { label: "❄ Neige : Normale", mobileCount: 22, desktopCount: 36 },
-        { label: "❄ Neige : Forte", mobileCount: 36, desktopCount: 58 },
-        { label: "❄ Neige : Légère", mobileCount: 12, desktopCount: 20 }
+        { label: "❄ Neige : Normale", mobileCount: 34, desktopCount: 54 },
+        { label: "❄ Neige : Forte", mobileCount: 56, desktopCount: 86 },
+        { label: "❄ Neige : Légère", mobileCount: 18, desktopCount: 30 }
       ];
       let snowModeIndex = 0;
+      let particles = [];
+      let rafId = null;
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
 
-      function renderChristmasSnow() {
-        if (!floatingLayer) return;
-        floatingLayer.innerHTML = "";
+      function resizeSnowCanvas() {
+        if (!snowCanvas || !snowCtx) return;
+        viewW = window.innerWidth;
+        viewH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        snowCanvas.width = Math.max(1, Math.floor(viewW * dpr));
+        snowCanvas.height = Math.max(1, Math.floor(viewH * dpr));
+        snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticles() {
+        particles = [];
         if (!isChristmasActive) return;
-
         const mode = snowModes[snowModeIndex] || snowModes[0];
-        const total = window.innerWidth < 640 ? mode.mobileCount : mode.desktopCount;
-        const symbols = ["❄", "✦", "🎄", "🎁", "✨", "❄", "❄", "🎅"];
+        const total = viewW < 640 ? mode.mobileCount : mode.desktopCount;
+        const iconPool = ["🎄", "🎁", "🎅", "❄", "✨"];
 
         for (let i = 0; i < total; i++) {
-          const item = document.createElement("span");
-          const glyph = symbols[i % symbols.length];
-          const leftPos = ((i * 29 + (i % 5) * 7) % 96) + 2;
-          const fontSize = (glyph === "🎄" || glyph === "🎁" || glyph === "🎅") ? 15 + (i % 5) : 11 + (i % 8);
-          const fallDuration = 8.5 + (i % 7) * 1.3;
-          const fallDelay = -((i * 1.45) % fallDuration);
-          const driftX = (i % 2 === 0 ? 1 : -1) * (18 + (i % 5) * 9);
-          const opacity = (glyph === "❄" || glyph === "✦") ? 0.65 + (i % 4) * 0.08 : 0.85;
+          const isIcon = i % 6 === 2;
+          const icon = isIcon ? iconPool[i % iconPool.length] : null;
+          const radius = isIcon ? 0 : (1.5 + ((i * 7) % 32) / 10);
+          particles.push({
+            x: ((i * 73 + 19) % 100) * 0.01 * viewW,
+            y: ((i * 41) % 100) * 0.01 * viewH,
+            r: radius,
+            icon: icon,
+            size: isIcon ? 14 + (i % 4) * 2 : 0,
+            vy: isIcon ? 26 + (i % 4) * 6 : 22 + radius * 11,
+            swayAmp: 8 + (i % 5) * 4,
+            swayFreq: 0.9 + (i % 4) * 0.25,
+            phase: i * 0.75,
+            alpha: isIcon ? 0.78 : Math.min(0.92, 0.45 + radius * 0.14),
+            rot: (i % 2 === 0 ? 1 : -1) * 0.4,
+            angle: i * 0.5
+          });
+        }
+      }
 
-          item.className = "floating-holiday-item";
-          item.textContent = glyph;
-          item.style.left = `${leftPos}%`;
-          item.style.fontSize = `${fontSize}px`;
-          item.style.setProperty("--fall-duration", `${fallDuration}s`);
-          item.style.setProperty("--fall-delay", `${fallDelay}s`);
-          item.style.setProperty("--drift-x", `${driftX}px`);
-          item.style.setProperty("--flake-opacity", String(opacity));
+      let lastTime = performance.now();
+      function stepSnow(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
 
-          if (glyph === "❄") item.style.color = "#f8fafc";
-          else if (glyph === "✦") item.style.color = "#fde047";
-          else if (glyph === "✨") item.style.color = "#6ee7b7";
+        if (snowCtx && isChristmasActive) {
+          snowCtx.clearRect(0, 0, viewW, viewH);
+          const t = now * 0.001;
 
-          floatingLayer.appendChild(item);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y += p.vy * dt;
+            p.angle += p.rot * dt;
+            const drawX = p.x + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp;
+
+            if (p.y > viewH + 24) {
+              p.y = -20;
+              p.x = ((i * 53 + Math.floor(t * 17)) % 100) * 0.01 * viewW;
+            }
+
+            snowCtx.save();
+            snowCtx.globalAlpha = p.alpha;
+            if (p.icon) {
+              snowCtx.font = `${p.size}px Apple Color Emoji, Segoe UI Emoji, sans-serif`;
+              snowCtx.textAlign = "center";
+              snowCtx.textBaseline = "middle";
+              snowCtx.translate(drawX, p.y);
+              snowCtx.rotate(p.angle * 0.25);
+              snowCtx.fillText(p.icon, 0, 0);
+            } else {
+              const grad = snowCtx.createRadialGradient(drawX, p.y, 0.2, drawX, p.y, p.r * 1.4);
+              grad.addColorStop(0, "#ffffff");
+              grad.addColorStop(0.7, "rgba(224, 242, 254, 0.85)");
+              grad.addColorStop(1, "rgba(186, 230, 253, 0)");
+              snowCtx.fillStyle = grad;
+              snowCtx.beginPath();
+              snowCtx.arc(drawX, p.y, p.r * 1.4, 0, Math.PI * 2);
+              snowCtx.fill();
+            }
+            snowCtx.restore();
+          }
+        }
+
+        rafId = requestAnimationFrame(stepSnow);
+      }
+
+      function renderChristmasSnow() {
+        resizeSnowCanvas();
+        createParticles();
+        if (snowCtx && !isChristmasActive) {
+          snowCtx.clearRect(0, 0, viewW, viewH);
         }
       }
 
       document.body.classList.add("christmas-theme");
       renderChristmasSnow();
+      rafId = requestAnimationFrame(stepSnow);
 
       window.addEventListener("resize", () => {
         renderChristmasSnow();
