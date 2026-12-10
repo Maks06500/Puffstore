@@ -607,12 +607,13 @@
       animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
     }
 
-    /* Full-page progressive reveal & scroll sweep across the entire page */
+    /* Strong bidirectional full-page scroll reveal (both scrolling down & scrolling up) */
     .scroll-reveal-unit {
       --reveal-p: 1;
-      opacity: calc(0.18 + var(--reveal-p, 1) * 0.82);
-      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 22px), 0) scale(calc(0.985 + var(--reveal-p, 1) * 0.015));
-      transform-origin: center top;
+      --scroll-dir: 1;
+      opacity: calc(0.05 + var(--reveal-p, 1) * 0.95);
+      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 46px * var(--scroll-dir, 1)), 0) scale(calc(0.945 + var(--reveal-p, 1) * 0.055));
+      transform-origin: center center;
       touch-action: pan-y;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
@@ -622,15 +623,15 @@
       --scroll-y: 0px;
       --scroll-scale: 1;
       --sheen-pos: 50%;
-      --sheen-alpha: 0.14;
-      opacity: calc(0.16 + var(--reveal-p, 1) * 0.84);
-      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 20px + var(--scroll-y, 0px)), 0) scale(calc((0.985 + var(--reveal-p, 1) * 0.015) * var(--scroll-scale, 1)));
+      --sheen-alpha: 0.16;
+      opacity: calc(0.04 + var(--reveal-p, 1) * 0.96);
+      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 42px * var(--scroll-dir, 1) + var(--scroll-y, 0px)), 0) scale(calc((0.945 + var(--reveal-p, 1) * 0.055) * var(--scroll-scale, 1)));
       transform-origin: center center;
     }
 
     body.christmas-theme .xmas-card {
       background-image:
-        radial-gradient(circle at var(--sheen-pos, 50%) 22%, rgba(254, 240, 138, var(--sheen-alpha, 0.16)), rgba(52, 211, 153, calc(var(--sheen-alpha, 0.16) * 0.55)) 38%, transparent 62%),
+        radial-gradient(circle at var(--sheen-pos, 50%) 22%, rgba(254, 240, 138, var(--sheen-alpha, 0.2)), rgba(52, 211, 153, calc(var(--sheen-alpha, 0.2) * 0.65)) 40%, transparent 64%),
         linear-gradient(165deg, rgba(15, 26, 36, 0.95) 0%, rgba(22, 16, 28, 0.95) 100%);
     }
   </style>
@@ -1861,7 +1862,7 @@
         starsContainer.appendChild(frag);
       }
 
-      // Full-page progressive scroll reveal across the entire document as you scroll
+      // Strong bidirectional scroll reveal across the entire page (down & up)
       const fullPageTargets = () => {
         const selectors = [
           "main > section",
@@ -1884,6 +1885,8 @@
       };
 
       let pageRevealTicking = false;
+      let lastScrollYPos = window.scrollY || window.pageYOffset || 0;
+      let activeScrollDir = 1; // 1 = scrolling down, -1 = scrolling up
 
       function updateFullPageScrollReveal() {
         pageRevealTicking = false;
@@ -1892,34 +1895,47 @@
 
         const vh = window.innerHeight || 844;
         const scrollY = window.scrollY || window.pageYOffset || 0;
-        const revealStart = vh * 0.98;
-        const revealEnd = vh * 0.56;
+        const deltaY = scrollY - lastScrollYPos;
+        if (Math.abs(deltaY) > 1.5) {
+          activeScrollDir = deltaY > 0 ? 1 : -1;
+          lastScrollYPos = scrollY;
+        }
+
+        const revealStart = vh * 1.02;
+        const revealEnd = vh * 0.54;
 
         for (let i = 0; i < units.length; i++) {
           const el = units[i];
           const rect = el.getBoundingClientRect();
 
-          // Smooth progressive progress (0 -> 1) as each full-page block enters the viewport
           let p = 1;
-          if (scrollY > 4 || rect.top > vh * 0.72) {
-            const raw = (revealStart - rect.top) / Math.max(80, revealStart - revealEnd);
-            p = Math.max(0, Math.min(1, raw));
-            // Smooth cubic ease-out curve
-            p = 1 - Math.pow(1 - p, 2.2);
+          if (scrollY > 2) {
+            if (activeScrollDir >= 0) {
+              // Scrolling down: strong reveal as elements rise into view from bottom
+              const raw = (revealStart - rect.top) / Math.max(90, revealStart - revealEnd);
+              p = Math.max(0, Math.min(1, raw));
+            } else {
+              // Scrolling up: strong reveal as elements enter/settle while moving upward
+              const enterFromBottom = (revealStart - rect.top) / Math.max(90, revealStart - revealEnd);
+              const settleFromTop = rect.bottom > 0 ? Math.min(1, rect.bottom / (vh * 0.26)) : 0;
+              p = Math.max(0, Math.min(1, Math.min(enterFromBottom, settleFromTop)));
+            }
+            p = 1 - Math.pow(1 - p, 2.6);
           }
 
           el.style.setProperty("--reveal-p", p.toFixed(4));
+          el.style.setProperty("--scroll-dir", String(activeScrollDir));
 
           if (el.classList.contains("xmas-card")) {
             const centerY = vh * 0.5;
             const cardCenter = rect.top + rect.height * 0.5;
-            const norm = Math.max(-1, Math.min(1, (cardCenter - centerY) / (vh * 0.65)));
+            const norm = Math.max(-1, Math.min(1, (cardCenter - centerY) / (vh * 0.62)));
             const absNorm = Math.abs(norm);
 
-            const offsetY = (-norm * 7).toFixed(2);
-            const scaleVal = (1.015 - absNorm * 0.02).toFixed(4);
-            const sheenPos = `${(50 - norm * 28).toFixed(1)}%`;
-            const sheenAlpha = (0.22 - absNorm * 0.12).toFixed(3);
+            const offsetY = (-norm * 14).toFixed(2);
+            const scaleVal = (1.03 - absNorm * 0.04).toFixed(4);
+            const sheenPos = `${(50 - norm * 36).toFixed(1)}%`;
+            const sheenAlpha = (0.28 - absNorm * 0.16).toFixed(3);
 
             el.style.setProperty("--scroll-y", `${offsetY}px`);
             el.style.setProperty("--scroll-scale", scaleVal);
