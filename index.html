@@ -447,10 +447,24 @@
       box-shadow: 0 0 28px -6px rgba(239, 68, 68, 0.35), 0 0 20px -8px rgba(16, 185, 129, 0.35);
     }
 
-    /* Snow cap directly on top of the delivery border */
+    /* Realistic multi-layered powder snow caps on top borders (Hero, Delivery, Cards) */
+    body.christmas-theme .xmas-hero-snow,
     body.christmas-theme .xmas-delivery-snow {
       position: relative;
       overflow: visible;
+    }
+
+    body.christmas-theme .xmas-hero-snow::before {
+      content: "";
+      position: absolute;
+      top: -17px;
+      left: 16px;
+      right: 16px;
+      height: 24px;
+      pointer-events: none;
+      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 26' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowHeroMain' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='48%25' stop-color='%23f8fafc'/%3E%3Cstop offset='78%25' stop-color='%23e0f2fe'/%3E%3Cstop offset='100%25' stop-color='%2393c5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowHeroBack' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e0f2fe' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowHeroLip' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- Back soft drift layer --%3E%3Cpath d='M12 18 C36 18, 54 7, 92 7 C130 7, 154 14, 196 13 C238 12, 268 4, 316 4 C364 4, 394 13, 442 12 C490 11, 522 5, 568 5 C614 5, 646 13, 690 12 C728 11, 756 8, 788 18 Z' fill='url(%23snowHeroBack)'/%3E%3C!-- Main thick powder bank --%3E%3Cpath d='M0 18 C18 18, 32 9, 64 9 C94 9, 114 15, 148 14 C184 13, 208 5, 250 5 C292 5, 318 14, 360 14 C402 14, 428 6, 472 6 C516 6, 542 14, 586 13 C628 12, 654 6, 696 7 C734 8, 764 13, 800 18 C786 21, 762 20, 736 19 C704 18, 678 22, 642 21 C604 20, 578 18, 538 20 C496 22, 468 18, 426 20 C384 22, 354 18, 312 20 C270 22, 240 18, 198 20 C156 22, 128 18, 86 20 C52 21, 22 21, 0 18 Z' fill='url(%23snowHeroMain)'/%3E%3C!-- Subtle icy overhang lip beneath border --%3E%3Cpath d='M28 19 C64 21, 102 19, 142 21 C184 23, 224 19, 268 21 C312 23, 356 19, 400 21 C444 23, 488 19, 532 21 C576 23, 618 19, 662 21 C702 22, 740 20, 772 19 L772 18 L28 18 Z' fill='url(%23snowHeroLip)'/%3E%3C!-- Crisp sunlit top highlight --%3E%3Cpath d='M2 18 C18 18, 32 9, 64 9 C94 9, 114 15, 148 14 C184 13, 208 5, 250 5 C292 5, 318 14, 360 14 C402 14, 428 6, 472 6 C516 6, 542 14, 586 13 C628 12, 654 6, 696 7 C734 8, 764 13, 798 18' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center top / 100% 100%;
+      filter: drop-shadow(0 2px 6px rgba(186, 230, 253, 0.52)) drop-shadow(0 1px 2px rgba(2, 6, 23, 0.7));
+      z-index: 25;
     }
 
     body.christmas-theme .xmas-delivery-snow::before {
@@ -459,10 +473,10 @@
       top: -15px;
       left: 14px;
       right: 14px;
-      height: 17px;
+      height: 21px;
       pointer-events: none;
-      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdgeDeliv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='68%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 17 C16 17, 24 8, 46 8 C66 8, 80 13, 104 13 C130 13, 144 4, 174 4 C204 4, 222 12, 250 12 C276 12, 294 6, 322 6 C350 6, 368 13, 396 13 C422 13, 440 5, 468 5 C496 5, 514 12, 540 12 C562 12, 578 8, 600 17 L600 18 L0 18 Z' fill='url(%23snowEdgeDeliv)'/%3E%3Cpath d='M0 17 C16 17, 24 8, 46 8 C66 8, 80 13, 104 13 C130 13, 144 4, 174 4 C204 4, 222 12, 250 12 C276 12, 294 6, 322 6 C350 6, 368 13, 396 13 C422 13, 440 5, 468 5 C496 5, 514 12, 540 12 C562 12, 578 8, 600 17' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
-      filter: drop-shadow(0 1px 5px rgba(186, 230, 253, 0.55));
+      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdgeDeliv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='50%25' stop-color='%23f8fafc'/%3E%3Cstop offset='80%25' stop-color='%23e0f2fe'/%3E%3Cstop offset='100%25' stop-color='%2393c5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowDelivBack' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e0f2fe' stop-opacity='0.8'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 16 C28 16, 44 6, 74 6 C104 6, 124 12, 158 11 C192 10, 216 4, 254 4 C292 4, 316 12, 354 11 C392 10, 418 5, 456 5 C494 5, 520 12, 554 11 C574 10, 586 13, 592 16 Z' fill='url(%23snowDelivBack)'/%3E%3Cpath d='M0 16 C16 16, 26 8, 48 8 C70 8, 84 13, 108 13 C134 13, 148 4, 178 4 C208 4, 226 12, 254 12 C280 12, 298 6, 326 6 C354 6, 372 13, 400 13 C426 13, 444 5, 472 5 C500 5, 518 12, 544 12 C566 12, 580 8, 600 16 C586 19, 560 18, 534 18 C502 18, 474 20, 440 19 C404 18, 374 17, 336 19 C298 20, 268 17, 230 19 C192 20, 162 17, 124 19 C88 20, 54 18, 24 18 C12 18, 5 17, 0 16 Z' fill='url(%23snowEdgeDeliv)'/%3E%3Cpath d='M1 16 C16 16, 26 8, 48 8 C70 8, 84 13, 108 13 C134 13, 148 4, 178 4 C208 4, 226 12, 254 12 C280 12, 298 6, 326 6 C354 6, 372 13, 400 13 C426 13, 444 5, 472 5 C500 5, 518 12, 544 12 C566 12, 580 8, 599 16' fill='none' stroke='%23ffffff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center top / 100% 100%;
+      filter: drop-shadow(0 2px 5px rgba(186, 230, 253, 0.52)) drop-shadow(0 1px 2px rgba(2, 6, 23, 0.65));
       z-index: 25;
     }
 
@@ -473,10 +487,10 @@
       top: -15px;
       left: 16px;
       right: 16px;
-      height: 16px;
+      height: 20px;
       pointer-events: none;
-      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdge' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15 L600 16 L0 16 Z' fill='url(%23snowEdge)'/%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
-      filter: drop-shadow(0 1px 4px rgba(125, 211, 252, 0.35));
+      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 21' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdge' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='50%25' stop-color='%23f8fafc'/%3E%3Cstop offset='80%25' stop-color='%23e0f2fe'/%3E%3Cstop offset='100%25' stop-color='%2393c5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowCardBack' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e0f2fe' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 15 C32 15, 48 6, 80 6 C112 6, 134 11, 168 10 C204 9, 230 3, 270 3 C310 3, 336 11, 376 10 C416 9, 442 4, 482 4 C520 4, 546 11, 588 15 Z' fill='url(%23snowCardBack)'/%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15 C584 18, 556 17, 526 17 C492 17, 462 19, 426 18 C390 17, 360 16, 322 18 C284 19, 254 16, 216 18 C178 19, 148 16, 110 18 C74 19, 40 17, 14 17 C6 17, 2 16, 0 15 Z' fill='url(%23snowEdge)'/%3E%3Cpath d='M1 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 599 15' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center top / 100% 100%;
+      filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.42)) drop-shadow(0 1px 2px rgba(2, 6, 23, 0.6));
       z-index: 2;
     }
 
@@ -593,17 +607,25 @@
       animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
     }
 
-    /* Ultra-smooth, zero-jitter GPU glide, scale lift & luminous sweep on scroll */
-    .xmas-card {
+    /* Full-page progressive reveal & scroll sweep across the entire page */
+    .scroll-reveal-unit {
+      --reveal-p: 1;
+      opacity: calc(0.18 + var(--reveal-p, 1) * 0.82);
+      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 22px), 0) scale(calc(0.985 + var(--reveal-p, 1) * 0.015));
+      transform-origin: center top;
+      touch-action: pan-y;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .xmas-card.scroll-reveal-unit {
       --scroll-y: 0px;
       --scroll-scale: 1;
       --sheen-pos: 50%;
       --sheen-alpha: 0.14;
-      transform: translate3d(0, var(--scroll-y), 0) scale(var(--scroll-scale));
+      opacity: calc(0.16 + var(--reveal-p, 1) * 0.84);
+      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 20px + var(--scroll-y, 0px)), 0) scale(calc((0.985 + var(--reveal-p, 1) * 0.015) * var(--scroll-scale, 1)));
       transform-origin: center center;
-      touch-action: pan-y;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
 
     body.christmas-theme .xmas-card {
@@ -783,7 +805,7 @@
     </section>
 
         <!-- Hero & Quick Highlights -->
-    <section class="xmas-panel rounded-2xl bg-surfaceCard/95 border border-surfaceBorder p-4 sm:p-6 shadow-violetGlow space-y-4">
+    <section class="xmas-panel xmas-hero-snow rounded-2xl bg-surfaceCard/95 border border-surfaceBorder p-4 sm:p-6 shadow-violetGlow space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-[11px] font-bold">
@@ -1475,20 +1497,36 @@
         }
       }
 
-      // Pre-render soft snow sprite once for buttery 60/120fps rendering without per-frame gradient allocations
-      const snowSprite = document.createElement("canvas");
-      snowSprite.width = 32;
-      snowSprite.height = 32;
-      const snowSpriteCtx = snowSprite.getContext("2d");
-      if (snowSpriteCtx) {
-        const sGrad = snowSpriteCtx.createRadialGradient(16, 16, 1, 16, 16, 15);
-        sGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
-        sGrad.addColorStop(0.65, "rgba(240, 249, 255, 0.9)");
-        sGrad.addColorStop(1, "rgba(186, 230, 253, 0)");
-        snowSpriteCtx.fillStyle = sGrad;
-        snowSpriteCtx.beginPath();
-        snowSpriteCtx.arc(16, 16, 15, 0, Math.PI * 2);
-        snowSpriteCtx.fill();
+      // Pre-render 2 realistic snow sprites (sharp powdery core + soft atmospheric bokeh) for 60/120fps
+      const snowSpriteCrisp = document.createElement("canvas");
+      snowSpriteCrisp.width = 32;
+      snowSpriteCrisp.height = 32;
+      const crispCtx = snowSpriteCrisp.getContext("2d");
+      if (crispCtx) {
+        const g1 = crispCtx.createRadialGradient(14, 14, 0.5, 16, 16, 15);
+        g1.addColorStop(0, "rgba(255, 255, 255, 1)");
+        g1.addColorStop(0.45, "rgba(248, 250, 252, 0.95)");
+        g1.addColorStop(0.75, "rgba(224, 242, 254, 0.45)");
+        g1.addColorStop(1, "rgba(186, 230, 253, 0)");
+        crispCtx.fillStyle = g1;
+        crispCtx.beginPath();
+        crispCtx.arc(16, 16, 15, 0, Math.PI * 2);
+        crispCtx.fill();
+      }
+
+      const snowSpriteBokeh = document.createElement("canvas");
+      snowSpriteBokeh.width = 40;
+      snowSpriteBokeh.height = 40;
+      const bokehCtx = snowSpriteBokeh.getContext("2d");
+      if (bokehCtx) {
+        const g2 = bokehCtx.createRadialGradient(20, 20, 2, 20, 20, 19);
+        g2.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+        g2.addColorStop(0.55, "rgba(224, 242, 254, 0.35)");
+        g2.addColorStop(1, "rgba(186, 230, 253, 0)");
+        bokehCtx.fillStyle = g2;
+        bokehCtx.beginPath();
+        bokehCtx.arc(20, 20, 19, 0, Math.PI * 2);
+        bokehCtx.fill();
       }
 
       let isScrollingTouch = false;
@@ -1515,12 +1553,18 @@
         if (snowCtx && isChristmasActive) {
           snowCtx.clearRect(0, 0, viewW, viewH);
           const t = now * 0.001;
+          // Subtle natural winter breeze oscillation
+          const windX = Math.sin(t * 0.38) * 10 + Math.sin(t * 0.95) * 4;
 
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
-            p.y += p.vy * dt;
+            const depthFactor = p.icon ? 1 : (0.55 + (p.r / 4.7) * 0.75);
+            p.y += p.vy * depthFactor * dt;
+            p.x += windX * depthFactor * dt;
             p.angle += p.rot * dt;
-            const drawX = p.x + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp;
+
+            const flutter = Math.sin(t * p.swayFreq + p.phase) * p.swayAmp + Math.cos(t * (p.swayFreq * 1.7) + p.phase) * 2.2;
+            const drawX = ((p.x + flutter) % viewW + viewW) % viewW;
 
             if (p.y > viewH + 24) {
               p.y = -20;
@@ -1538,9 +1582,16 @@
               snowCtx.fillText(p.icon, 0, 0);
               snowCtx.restore();
             } else {
-              const diam = p.r * 3.2;
-              snowCtx.globalAlpha = p.alpha;
-              snowCtx.drawImage(snowSprite, drawX - diam * 0.5, p.y - diam * 0.5, diam, diam);
+              const isForeground = p.r > 3.6;
+              const diam = p.r * (isForeground ? 3.8 : 3.0);
+              snowCtx.globalAlpha = isForeground ? Math.min(0.88, p.alpha) : p.alpha * 0.92;
+              snowCtx.drawImage(
+                isForeground ? snowSpriteBokeh : snowSpriteCrisp,
+                drawX - diam * 0.5,
+                p.y - diam * 0.5,
+                diam,
+                diam
+              );
             }
           }
           snowCtx.globalAlpha = 1;
@@ -1810,49 +1861,85 @@
         starsContainer.appendChild(frag);
       }
 
-            // Smooth scroll motion on cards as the page scrolls
-      const scrollCards = () => Array.from(document.querySelectorAll(".xmas-card"));
-      let cardScrollTicking = false;
+      // Full-page progressive scroll reveal across the entire document as you scroll
+      const fullPageTargets = () => {
+        const selectors = [
+          "main > section",
+          "main > div#deliveryBanner",
+          "#flavorsGrid > .xmas-card",
+          "footer.xmas-footer > div"
+        ];
+        const found = [];
+        const seen = new Set();
+        selectors.forEach((sel) => {
+          document.querySelectorAll(sel).forEach((el) => {
+            if (!el.classList.contains("hidden") && !seen.has(el)) {
+              seen.add(el);
+              el.classList.add("scroll-reveal-unit");
+              found.push(el);
+            }
+          });
+        });
+        return found;
+      };
 
-      function updateScrollCardMotion() {
-        cardScrollTicking = false;
-        const cards = scrollCards();
-        if (!cards.length) return;
+      let pageRevealTicking = false;
+
+      function updateFullPageScrollReveal() {
+        pageRevealTicking = false;
+        const units = fullPageTargets();
+        if (!units.length) return;
+
         const vh = window.innerHeight || 844;
-        const centerY = vh * 0.5;
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const revealStart = vh * 0.98;
+        const revealEnd = vh * 0.56;
 
-        for (let i = 0; i < cards.length; i++) {
-          const card = cards[i];
-          const rect = card.getBoundingClientRect();
-          const cardCenter = rect.top + rect.height * 0.5;
-          // Normalized distance from viewport center (-1 to +1)
-          const norm = Math.max(-1, Math.min(1, (cardCenter - centerY) / (vh * 0.65)));
-          const absNorm = Math.abs(norm);
+        for (let i = 0; i < units.length; i++) {
+          const el = units[i];
+          const rect = el.getBoundingClientRect();
 
-          // Subtle parallax vertical offset + gentle scale focus near center
-          const offsetY = (-norm * 8).toFixed(2);
-          const scaleVal = (1.02 - absNorm * 0.025).toFixed(4);
-          const sheenPos = `${(50 - norm * 28).toFixed(1)}%`;
-          const sheenAlpha = (0.22 - absNorm * 0.12).toFixed(3);
+          // Smooth progressive progress (0 -> 1) as each full-page block enters the viewport
+          let p = 1;
+          if (scrollY > 4 || rect.top > vh * 0.72) {
+            const raw = (revealStart - rect.top) / Math.max(80, revealStart - revealEnd);
+            p = Math.max(0, Math.min(1, raw));
+            // Smooth cubic ease-out curve
+            p = 1 - Math.pow(1 - p, 2.2);
+          }
 
-          card.style.setProperty("--scroll-y", `${offsetY}px`);
-          card.style.setProperty("--scroll-scale", scaleVal);
-          card.style.setProperty("--sheen-pos", sheenPos);
-          card.style.setProperty("--sheen-alpha", sheenAlpha);
+          el.style.setProperty("--reveal-p", p.toFixed(4));
+
+          if (el.classList.contains("xmas-card")) {
+            const centerY = vh * 0.5;
+            const cardCenter = rect.top + rect.height * 0.5;
+            const norm = Math.max(-1, Math.min(1, (cardCenter - centerY) / (vh * 0.65)));
+            const absNorm = Math.abs(norm);
+
+            const offsetY = (-norm * 7).toFixed(2);
+            const scaleVal = (1.015 - absNorm * 0.02).toFixed(4);
+            const sheenPos = `${(50 - norm * 28).toFixed(1)}%`;
+            const sheenAlpha = (0.22 - absNorm * 0.12).toFixed(3);
+
+            el.style.setProperty("--scroll-y", `${offsetY}px`);
+            el.style.setProperty("--scroll-scale", scaleVal);
+            el.style.setProperty("--sheen-pos", sheenPos);
+            el.style.setProperty("--sheen-alpha", sheenAlpha);
+          }
         }
       }
 
-      function onPageScrollMotion() {
-        if (!cardScrollTicking) {
-          cardScrollTicking = true;
-          requestAnimationFrame(updateScrollCardMotion);
+      function onFullPageScroll() {
+        if (!pageRevealTicking) {
+          pageRevealTicking = true;
+          requestAnimationFrame(updateFullPageScrollReveal);
         }
       }
 
-      window.addEventListener("scroll", onPageScrollMotion, { passive: true });
-      window.addEventListener("resize", onPageScrollMotion, { passive: true });
-      setTimeout(updateScrollCardMotion, 60);
-      window.__refreshCardScrollMotion = updateScrollCardMotion;
+      window.addEventListener("scroll", onFullPageScroll, { passive: true });
+      window.addEventListener("resize", onFullPageScroll, { passive: true });
+      setTimeout(updateFullPageScrollReveal, 40);
+      window.__refreshCardScrollMotion = updateFullPageScrollReveal;
 
       // Clean, zero-lag scroll-to-top button & native Instagram WebView link handling
       const scrollToTopBtn = document.getElementById("scrollToTopBtn");
