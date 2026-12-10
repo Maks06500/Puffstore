@@ -162,35 +162,6 @@
       pointer-events: none;
     }
 
-    /* Matching snow cap and flake on the delivery zones border */
-    body.christmas-theme .xmas-banner-snow {
-      position: relative;
-    }
-
-    body.christmas-theme .xmas-banner-snow::before {
-      content: "";
-      position: absolute;
-      top: -15px;
-      left: 16px;
-      right: 16px;
-      height: 16px;
-      pointer-events: none;
-      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdgeBanner' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15 L600 16 L0 16 Z' fill='url(%23snowEdgeBanner)'/%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
-      filter: drop-shadow(0 1px 4px rgba(125, 211, 252, 0.35));
-      z-index: 2;
-    }
-
-    body.christmas-theme .xmas-banner-snow::after {
-      content: "❄";
-      position: absolute;
-      top: 5px;
-      right: 12px;
-      font-size: 13px;
-      color: rgba(224, 242, 254, 0.82);
-      animation: twinkleStar 3s ease-in-out infinite;
-      pointer-events: none;
-    }
-
     body.christmas-theme .xmas-price {
       background-image: linear-gradient(90deg, #fde047 0%, #fb7185 52%, #34d399 100%);
     }
@@ -473,7 +444,7 @@
     </section>
 
     <!-- Delivery Zones Banner -->
-    <div class="xmas-panel xmas-banner-snow rounded-2xl bg-surfaceCard/90 border border-surfaceBorder px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+    <div class="xmas-panel rounded-2xl bg-surfaceCard/90 border border-surfaceBorder px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
       <div class="flex items-center gap-2">
         <span class="text-emerald-300 font-bold">📍 Livraison locale :</span>
         <span class="font-semibold text-white">Menton • Monaco • Carnolès</span>
@@ -1055,8 +1026,9 @@
 
       function resizeSnowCanvas() {
         if (!snowCanvas || !snowCtx) return;
-        viewW = window.innerWidth;
-        viewH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        viewW = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 390);
+        const vvH = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : 0;
+        viewH = Math.max(1, vvH || window.innerHeight || document.documentElement.clientHeight || 844);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         snowCanvas.width = Math.max(1, Math.floor(viewW * dpr));
         snowCanvas.height = Math.max(1, Math.floor(viewH * dpr));
@@ -1147,10 +1119,21 @@
 
       document.body.classList.add("christmas-theme");
       renderChristmasSnow();
+      // Draw immediate first frame so Instagram WebView shows snow on frame 0
+      stepSnow(performance.now());
       rafId = requestAnimationFrame(stepSnow);
 
       window.addEventListener("resize", () => {
         renderChristmasSnow();
+      });
+      window.addEventListener("pageshow", () => {
+        renderChristmasSnow();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          lastTime = performance.now();
+          renderChristmasSnow();
+        }
       });
 
       if (toggleChristmasThemeBtn) {
