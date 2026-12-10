@@ -607,14 +607,15 @@
       animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
     }
 
-    /* Strong bidirectional full-page scroll reveal (both scrolling down & scrolling up) */
+    /* Ultra-smooth continuous scroll animation (exponentially damped, zero step jitter) */
     .scroll-reveal-unit {
       --reveal-p: 1;
       --scroll-dir: 1;
-      opacity: calc(0.05 + var(--reveal-p, 1) * 0.95);
-      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 46px * var(--scroll-dir, 1)), 0) scale(calc(0.945 + var(--reveal-p, 1) * 0.055));
+      opacity: calc(0.08 + var(--reveal-p, 1) * 0.92);
+      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 34px * var(--scroll-dir, 1)), 0) scale(calc(0.962 + var(--reveal-p, 1) * 0.038));
       transform-origin: center center;
       touch-action: pan-y;
+      will-change: transform, opacity;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
@@ -624,14 +625,14 @@
       --scroll-scale: 1;
       --sheen-pos: 50%;
       --sheen-alpha: 0.16;
-      opacity: calc(0.04 + var(--reveal-p, 1) * 0.96);
-      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 42px * var(--scroll-dir, 1) + var(--scroll-y, 0px)), 0) scale(calc((0.945 + var(--reveal-p, 1) * 0.055) * var(--scroll-scale, 1)));
+      opacity: calc(0.07 + var(--reveal-p, 1) * 0.93);
+      transform: translate3d(0, calc((1 - var(--reveal-p, 1)) * 32px * var(--scroll-dir, 1) + var(--scroll-y, 0px)), 0) scale(calc((0.962 + var(--reveal-p, 1) * 0.038) * var(--scroll-scale, 1)));
       transform-origin: center center;
     }
 
     body.christmas-theme .xmas-card {
       background-image:
-        radial-gradient(circle at var(--sheen-pos, 50%) 22%, rgba(254, 240, 138, var(--sheen-alpha, 0.2)), rgba(52, 211, 153, calc(var(--sheen-alpha, 0.2) * 0.65)) 40%, transparent 64%),
+        radial-gradient(circle at var(--sheen-pos, 50%) 22%, rgba(254, 240, 138, var(--sheen-alpha, 0.18)), rgba(186, 230, 253, calc(var(--sheen-alpha, 0.18) * 0.55)) 38%, rgba(52, 211, 153, calc(var(--sheen-alpha, 0.18) * 0.35)) 56%, transparent 72%),
         linear-gradient(165deg, rgba(15, 26, 36, 0.95) 0%, rgba(22, 16, 28, 0.95) 100%);
     }
   </style>
@@ -1498,101 +1499,213 @@
         }
       }
 
-      // Pre-render 2 realistic snow sprites (sharp powdery core + soft atmospheric bokeh) for 60/120fps
-      const snowSpriteCrisp = document.createElement("canvas");
-      snowSpriteCrisp.width = 32;
-      snowSpriteCrisp.height = 32;
-      const crispCtx = snowSpriteCrisp.getContext("2d");
-      if (crispCtx) {
-        const g1 = crispCtx.createRadialGradient(14, 14, 0.5, 16, 16, 15);
-        g1.addColorStop(0, "rgba(255, 255, 255, 1)");
-        g1.addColorStop(0.45, "rgba(248, 250, 252, 0.95)");
-        g1.addColorStop(0.75, "rgba(224, 242, 254, 0.45)");
-        g1.addColorStop(1, "rgba(186, 230, 253, 0)");
-        crispCtx.fillStyle = g1;
-        crispCtx.beginPath();
-        crispCtx.arc(16, 16, 15, 0, Math.PI * 2);
-        crispCtx.fill();
+      // Multi-sprite realistic snow bank (fine powder, soft bokeh, and delicate 6-branch ice crystals)
+      function makeSnowSprite(size, innerStop, midStop, outerStop, offsetRatio) {
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+        if (!ctx) return c;
+        const cx = size * 0.5;
+        const cy = size * 0.5;
+        const r = size * 0.48;
+        const g = ctx.createRadialGradient(
+          cx - r * offsetRatio,
+          cy - r * offsetRatio,
+          r * 0.04,
+          cx,
+          cy,
+          r
+        );
+        g.addColorStop(0, innerStop);
+        g.addColorStop(0.48, midStop);
+        g.addColorStop(0.82, outerStop);
+        g.addColorStop(1, "rgba(186, 230, 253, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        return c;
       }
 
-      const snowSpriteBokeh = document.createElement("canvas");
-      snowSpriteBokeh.width = 40;
-      snowSpriteBokeh.height = 40;
-      const bokehCtx = snowSpriteBokeh.getContext("2d");
-      if (bokehCtx) {
-        const g2 = bokehCtx.createRadialGradient(20, 20, 2, 20, 20, 19);
-        g2.addColorStop(0, "rgba(255, 255, 255, 0.85)");
-        g2.addColorStop(0.55, "rgba(224, 242, 254, 0.35)");
-        g2.addColorStop(1, "rgba(186, 230, 253, 0)");
-        bokehCtx.fillStyle = g2;
-        bokehCtx.beginPath();
-        bokehCtx.arc(20, 20, 19, 0, Math.PI * 2);
-        bokehCtx.fill();
+      const snowSpriteFine = makeSnowSprite(
+        24,
+        "rgba(255, 255, 255, 1)",
+        "rgba(248, 250, 252, 0.88)",
+        "rgba(224, 242, 254, 0.25)",
+        0.12
+      );
+      const snowSpritePowder = makeSnowSprite(
+        34,
+        "rgba(255, 255, 255, 0.98)",
+        "rgba(240, 249, 255, 0.65)",
+        "rgba(186, 230, 253, 0.18)",
+        0.18
+      );
+      const snowSpriteBokeh = makeSnowSprite(
+        48,
+        "rgba(255, 255, 255, 0.68)",
+        "rgba(224, 242, 254, 0.28)",
+        "rgba(147, 197, 253, 0.08)",
+        0.22
+      );
+
+      // Delicate 6-rayed ice crystal sprite for occasional hero flakes
+      const crystalSprite = document.createElement("canvas");
+      crystalSprite.width = 36;
+      crystalSprite.height = 36;
+      const crysCtx = crystalSprite.getContext("2d");
+      if (crysCtx) {
+        crysCtx.save();
+        crysCtx.translate(18, 18);
+        crysCtx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+        crysCtx.lineWidth = 1.25;
+        crysCtx.lineCap = "round";
+        for (let b = 0; b < 6; b++) {
+          crysCtx.save();
+          crysCtx.rotate((b * Math.PI) / 3);
+          crysCtx.beginPath();
+          crysCtx.moveTo(0, 0);
+          crysCtx.lineTo(0, -14);
+          // Subtle twin dendritic branches
+          crysCtx.moveTo(0, -6);
+          crysCtx.lineTo(-3.4, -9.2);
+          crysCtx.moveTo(0, -6);
+          crysCtx.lineTo(3.4, -9.2);
+          crysCtx.moveTo(0, -10);
+          crysCtx.lineTo(-2.4, -12.3);
+          crysCtx.moveTo(0, -10);
+          crysCtx.lineTo(2.4, -12.3);
+          crysCtx.stroke();
+          crysCtx.restore();
+        }
+        const coreGrad = crysCtx.createRadialGradient(0, 0, 0.2, 0, 0, 5);
+        coreGrad.addColorStop(0, "rgba(255,255,255,0.95)");
+        coreGrad.addColorStop(1, "rgba(224,242,254,0)");
+        crysCtx.fillStyle = coreGrad;
+        crysCtx.beginPath();
+        crysCtx.arc(0, 0, 5, 0, Math.PI * 2);
+        crysCtx.fill();
+        crysCtx.restore();
       }
 
-      let isScrollingTouch = false;
-      let scrollResumeTimer = null;
-      window.addEventListener("touchmove", () => {
-        isScrollingTouch = true;
-        clearTimeout(scrollResumeTimer);
-        scrollResumeTimer = setTimeout(() => {
-          isScrollingTouch = false;
-          lastTime = performance.now();
-        }, 140);
-      }, { passive: true });
+      function createParticles() {
+        particles = [];
+        if (!isChristmasActive) return;
+        const mode = snowModes[snowModeIndex] || snowModes[0];
+        const baseCount = viewW < 640 ? mode.mobileCount : mode.desktopCount;
+        // Add extra fine background powder flakes for realistic volumetric depth
+        const total = Math.round(baseCount * 1.45);
+        const iconPool = ["🎄", "🎁", "🎅", "❄", "✨"];
+
+        for (let i = 0; i < total; i++) {
+          const isIcon = i % 11 === 5;
+          const isCrystal = !isIcon && (i % 9 === 3);
+          const layerRoll = (i * 13) % 10;
+          const plane = layerRoll < 4 ? "far" : layerRoll < 8 ? "mid" : "near";
+
+          const radius = isIcon
+            ? 0
+            : plane === "far"
+              ? 1.1 + ((i * 7) % 14) / 10
+              : plane === "mid"
+                ? 2.1 + ((i * 11) % 18) / 10
+                : 3.4 + ((i * 17) % 18) / 10;
+
+          const baseFall = isIcon
+            ? 24 + (i % 4) * 5
+            : plane === "far"
+              ? 14 + radius * 6
+              : plane === "mid"
+                ? 24 + radius * 9
+                : 36 + radius * 11;
+
+          particles.push({
+            x: ((i * 73 + 19) % 100) * 0.01 * viewW,
+            y: ((i * 41) % 100) * 0.01 * viewH,
+            r: radius,
+            plane: plane,
+            isCrystal: isCrystal,
+            icon: isIcon ? iconPool[i % iconPool.length] : null,
+            size: isIcon ? 14 + (i % 4) * 2 : 0,
+            vy: baseFall,
+            swayAmp: plane === "near" ? 13 + (i % 5) * 4 : plane === "mid" ? 8 + (i % 4) * 3 : 4 + (i % 3) * 2,
+            swayFreq: 0.65 + (i % 5) * 0.22,
+            phase: i * 0.83,
+            alpha: isIcon
+              ? 0.11
+              : plane === "far"
+                ? 0.36 + ((i % 4) * 0.08)
+                : plane === "mid"
+                  ? 0.62 + ((i % 4) * 0.07)
+                  : 0.76 + ((i % 3) * 0.06),
+            rot: (i % 2 === 0 ? 1 : -1) * (0.25 + (i % 4) * 0.14),
+            angle: i * 0.6
+          });
+        }
+      }
 
       let lastTime = performance.now();
       function stepSnow(now) {
-        if (isScrollingTouch) {
-          lastTime = now;
-          rafId = requestAnimationFrame(stepSnow);
-          return;
-        }
-        const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
+        const rawDt = (now - lastTime) / 1000;
         lastTime = now;
+        // Clamp dt smoothly to prevent jumps after tab switch while staying responsive
+        const dt = Math.min(0.032, Math.max(0.002, rawDt));
 
         if (snowCtx && isChristmasActive) {
           snowCtx.clearRect(0, 0, viewW, viewH);
           const t = now * 0.001;
-          // Subtle natural winter breeze oscillation
-          const windX = Math.sin(t * 0.38) * 10 + Math.sin(t * 0.95) * 4;
+          // Multi-frequency gentle breeze + soft gust envelope
+          const gust = 0.65 + 0.35 * Math.sin(t * 0.22);
+          const windX = (Math.sin(t * 0.34) * 11 + Math.cos(t * 0.78) * 5) * gust;
 
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
-            const depthFactor = p.icon ? 1 : (0.55 + (p.r / 4.7) * 0.75);
-            p.y += p.vy * depthFactor * dt;
-            p.x += windX * depthFactor * dt;
+            const planeMult = p.plane === "far" ? 0.62 : p.plane === "mid" ? 1.0 : 1.38;
+            p.y += p.vy * planeMult * dt;
+            p.x += windX * planeMult * dt;
             p.angle += p.rot * dt;
 
-            const flutter = Math.sin(t * p.swayFreq + p.phase) * p.swayAmp + Math.cos(t * (p.swayFreq * 1.7) + p.phase) * 2.2;
-            const drawX = ((p.x + flutter) % viewW + viewW) % viewW;
+            const sway =
+              Math.sin(t * p.swayFreq + p.phase) * p.swayAmp +
+              Math.sin(t * (p.swayFreq * 1.85) + p.phase * 1.3) * (p.swayAmp * 0.22);
+            const drawX = ((p.x + sway) % viewW + viewW) % viewW;
 
-            if (p.y > viewH + 24) {
-              p.y = -20;
-              p.x = ((i * 53 + Math.floor(t * 17)) % 100) * 0.01 * viewW;
+            if (p.y > viewH + 28) {
+              p.y = -24;
+              p.x = ((i * 53 + Math.floor(t * 19)) % 100) * 0.01 * viewW;
             }
 
             if (p.icon) {
               snowCtx.save();
-              snowCtx.globalAlpha = 0.10;
+              snowCtx.globalAlpha = 0.09;
               snowCtx.font = `${Math.max(12, p.size - 2)}px Apple Color Emoji, Segoe UI Emoji, sans-serif`;
               snowCtx.textAlign = "center";
               snowCtx.textBaseline = "middle";
               snowCtx.translate(drawX, p.y);
-              snowCtx.rotate(p.angle * 0.25);
+              snowCtx.rotate(Math.sin(p.angle) * 0.22);
               snowCtx.fillText(p.icon, 0, 0);
               snowCtx.restore();
+            } else if (p.isCrystal && p.plane !== "far") {
+              const diam = Math.max(12, p.r * 4.4);
+              snowCtx.save();
+              snowCtx.globalAlpha = Math.min(0.92, p.alpha);
+              snowCtx.translate(drawX, p.y);
+              snowCtx.rotate(p.angle * 0.65);
+              snowCtx.drawImage(crystalSprite, -diam * 0.5, -diam * 0.5, diam, diam);
+              snowCtx.restore();
+            } else if (p.plane === "near") {
+              const diam = p.r * 4.2;
+              snowCtx.globalAlpha = Math.min(0.84, p.alpha);
+              snowCtx.drawImage(snowSpriteBokeh, drawX - diam * 0.5, p.y - diam * 0.5, diam, diam);
+            } else if (p.plane === "mid") {
+              const diam = p.r * 3.4;
+              snowCtx.globalAlpha = Math.min(0.94, p.alpha);
+              snowCtx.drawImage(snowSpritePowder, drawX - diam * 0.5, p.y - diam * 0.5, diam, diam);
             } else {
-              const isForeground = p.r > 3.6;
-              const diam = p.r * (isForeground ? 3.8 : 3.0);
-              snowCtx.globalAlpha = isForeground ? Math.min(0.88, p.alpha) : p.alpha * 0.92;
-              snowCtx.drawImage(
-                isForeground ? snowSpriteBokeh : snowSpriteCrisp,
-                drawX - diam * 0.5,
-                p.y - diam * 0.5,
-                diam,
-                diam
-              );
+              const diam = p.r * 3.0;
+              snowCtx.globalAlpha = Math.min(0.75, p.alpha);
+              snowCtx.drawImage(snowSpriteFine, drawX - diam * 0.5, p.y - diam * 0.5, diam, diam);
             }
           }
           snowCtx.globalAlpha = 1;
@@ -1862,8 +1975,11 @@
         starsContainer.appendChild(frag);
       }
 
-      // Strong bidirectional scroll reveal across the entire page (down & up)
-      const fullPageTargets = () => {
+      // Continuous frame-damped bidirectional scroll animation across the entire page
+      let cachedRevealUnits = [];
+      const unitAnimState = new WeakMap();
+
+      function refreshRevealTargets() {
         const selectors = [
           "main > section",
           "main > div#deliveryBanner",
@@ -1877,85 +1993,176 @@
             if (!el.classList.contains("hidden") && !seen.has(el)) {
               seen.add(el);
               el.classList.add("scroll-reveal-unit");
+              if (!unitAnimState.has(el)) {
+                unitAnimState.set(el, {
+                  p: 1,
+                  dir: 1,
+                  y: 0,
+                  scale: 1,
+                  sheenPos: 50,
+                  sheenAlpha: 0.16
+                });
+              }
               found.push(el);
             }
           });
         });
-        return found;
-      };
+        cachedRevealUnits = found;
+      }
 
-      let pageRevealTicking = false;
+      let lastRevealTime = performance.now();
       let lastScrollYPos = window.scrollY || window.pageYOffset || 0;
-      let activeScrollDir = 1; // 1 = scrolling down, -1 = scrolling up
+      let targetScrollDir = 1;
+      let revealLoopRunning = false;
+      let revealIdleFrames = 0;
 
-      function updateFullPageScrollReveal() {
-        pageRevealTicking = false;
-        const units = fullPageTargets();
-        if (!units.length) return;
+      function computeTargetMetrics(el, vh, scrollY) {
+        const rect = el.getBoundingClientRect();
+        const revealStart = vh * 1.03;
+        const revealEnd = vh * 0.52;
 
-        const vh = window.innerHeight || 844;
+        let targetP = 1;
+        if (scrollY > 2) {
+          if (targetScrollDir >= 0) {
+            const raw = (revealStart - rect.top) / Math.max(100, revealStart - revealEnd);
+            targetP = Math.max(0, Math.min(1, raw));
+          } else {
+            const enterFromBottom = (revealStart - rect.top) / Math.max(100, revealStart - revealEnd);
+            const settleFromTop = rect.bottom > 0 ? Math.min(1, rect.bottom / (vh * 0.28)) : 0;
+            targetP = Math.max(0, Math.min(1, Math.min(enterFromBottom, settleFromTop)));
+          }
+          // Smooth quintic ease-out for silky deceleration
+          targetP = 1 - Math.pow(1 - targetP, 3.2);
+        }
+
+        let targetY = 0;
+        let targetScale = 1;
+        let targetSheenPos = 50;
+        let targetSheenAlpha = 0.16;
+
+        if (el.classList.contains("xmas-card")) {
+          const centerY = vh * 0.5;
+          const cardCenter = rect.top + rect.height * 0.5;
+          const norm = Math.max(-1, Math.min(1, (cardCenter - centerY) / (vh * 0.65)));
+          const absNorm = Math.abs(norm);
+
+          targetY = -norm * 10;
+          targetScale = 1.022 - absNorm * 0.028;
+          targetSheenPos = 50 - norm * 32;
+          targetSheenAlpha = 0.24 - absNorm * 0.12;
+        }
+
+        return {
+          p: targetP,
+          dir: targetScrollDir,
+          y: targetY,
+          scale: targetScale,
+          sheenPos: targetSheenPos,
+          sheenAlpha: targetSheenAlpha
+        };
+      }
+
+      function tickSmoothScrollReveal(now) {
+        const dt = Math.min(0.032, Math.max(0.002, (now - lastRevealTime) / 1000));
+        lastRevealTime = now;
+
         const scrollY = window.scrollY || window.pageYOffset || 0;
         const deltaY = scrollY - lastScrollYPos;
-        if (Math.abs(deltaY) > 1.5) {
-          activeScrollDir = deltaY > 0 ? 1 : -1;
+        if (Math.abs(deltaY) > 1.2) {
+          targetScrollDir = deltaY > 0 ? 1 : -1;
           lastScrollYPos = scrollY;
+          revealIdleFrames = 0;
         }
 
-        const revealStart = vh * 1.02;
-        const revealEnd = vh * 0.54;
+        if (!cachedRevealUnits.length) {
+          refreshRevealTargets();
+        }
 
-        for (let i = 0; i < units.length; i++) {
-          const el = units[i];
-          const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 844;
+        // Frame-rate independent exponential smoothing factor
+        const alphaP = 1 - Math.exp(-11.5 * dt);
+        const alphaMotion = 1 - Math.exp(-14.0 * dt);
+        let maxDelta = 0;
 
-          let p = 1;
-          if (scrollY > 2) {
-            if (activeScrollDir >= 0) {
-              // Scrolling down: strong reveal as elements rise into view from bottom
-              const raw = (revealStart - rect.top) / Math.max(90, revealStart - revealEnd);
-              p = Math.max(0, Math.min(1, raw));
-            } else {
-              // Scrolling up: strong reveal as elements enter/settle while moving upward
-              const enterFromBottom = (revealStart - rect.top) / Math.max(90, revealStart - revealEnd);
-              const settleFromTop = rect.bottom > 0 ? Math.min(1, rect.bottom / (vh * 0.26)) : 0;
-              p = Math.max(0, Math.min(1, Math.min(enterFromBottom, settleFromTop)));
-            }
-            p = 1 - Math.pow(1 - p, 2.6);
-          }
+        for (let i = 0; i < cachedRevealUnits.length; i++) {
+          const el = cachedRevealUnits[i];
+          const st = unitAnimState.get(el);
+          if (!st) continue;
 
-          el.style.setProperty("--reveal-p", p.toFixed(4));
-          el.style.setProperty("--scroll-dir", String(activeScrollDir));
+          const tgt = computeTargetMetrics(el, vh, scrollY);
+
+          const nextP = st.p + (tgt.p - st.p) * alphaP;
+          const nextDir = st.dir + (tgt.dir - st.dir) * alphaMotion;
+          const nextY = st.y + (tgt.y - st.y) * alphaMotion;
+          const nextScale = st.scale + (tgt.scale - st.scale) * alphaMotion;
+          const nextSheenPos = st.sheenPos + (tgt.sheenPos - st.sheenPos) * alphaP;
+          const nextSheenAlpha = st.sheenAlpha + (tgt.sheenAlpha - st.sheenAlpha) * alphaP;
+
+          maxDelta = Math.max(
+            maxDelta,
+            Math.abs(tgt.p - nextP),
+            Math.abs(tgt.y - nextY),
+            Math.abs(tgt.scale - nextScale)
+          );
+
+          st.p = nextP;
+          st.dir = nextDir;
+          st.y = nextY;
+          st.scale = nextScale;
+          st.sheenPos = nextSheenPos;
+          st.sheenAlpha = nextSheenAlpha;
+
+          const signedDir = nextDir >= 0 ? 1 : -1;
+          el.style.setProperty("--reveal-p", nextP.toFixed(4));
+          el.style.setProperty("--scroll-dir", String(signedDir));
 
           if (el.classList.contains("xmas-card")) {
-            const centerY = vh * 0.5;
-            const cardCenter = rect.top + rect.height * 0.5;
-            const norm = Math.max(-1, Math.min(1, (cardCenter - centerY) / (vh * 0.62)));
-            const absNorm = Math.abs(norm);
-
-            const offsetY = (-norm * 14).toFixed(2);
-            const scaleVal = (1.03 - absNorm * 0.04).toFixed(4);
-            const sheenPos = `${(50 - norm * 36).toFixed(1)}%`;
-            const sheenAlpha = (0.28 - absNorm * 0.16).toFixed(3);
-
-            el.style.setProperty("--scroll-y", `${offsetY}px`);
-            el.style.setProperty("--scroll-scale", scaleVal);
-            el.style.setProperty("--sheen-pos", sheenPos);
-            el.style.setProperty("--sheen-alpha", sheenAlpha);
+            el.style.setProperty("--scroll-y", `${nextY.toFixed(2)}px`);
+            el.style.setProperty("--scroll-scale", nextScale.toFixed(4));
+            el.style.setProperty("--sheen-pos", `${nextSheenPos.toFixed(1)}%`);
+            el.style.setProperty("--sheen-alpha", nextSheenAlpha.toFixed(3));
           }
         }
-      }
 
-      function onFullPageScroll() {
-        if (!pageRevealTicking) {
-          pageRevealTicking = true;
-          requestAnimationFrame(updateFullPageScrollReveal);
+        if (maxDelta < 0.0006 && Math.abs(deltaY) < 0.2) {
+          revealIdleFrames++;
+        } else {
+          revealIdleFrames = 0;
+        }
+
+        if (revealIdleFrames < 18) {
+          requestAnimationFrame(tickSmoothScrollReveal);
+        } else {
+          revealLoopRunning = false;
         }
       }
 
-      window.addEventListener("scroll", onFullPageScroll, { passive: true });
-      window.addEventListener("resize", onFullPageScroll, { passive: true });
-      setTimeout(updateFullPageScrollReveal, 40);
-      window.__refreshCardScrollMotion = updateFullPageScrollReveal;
+      function ensureSmoothRevealLoop() {
+        if (!revealLoopRunning) {
+          revealLoopRunning = true;
+          revealIdleFrames = 0;
+          lastRevealTime = performance.now();
+          requestAnimationFrame(tickSmoothScrollReveal);
+        }
+      }
+
+      function onSmoothScrollOrResize() {
+        ensureSmoothRevealLoop();
+      }
+
+      window.addEventListener("scroll", onSmoothScrollOrResize, { passive: true });
+      window.addEventListener("resize", () => {
+        refreshRevealTargets();
+        ensureSmoothRevealLoop();
+      }, { passive: true });
+
+      refreshRevealTargets();
+      ensureSmoothRevealLoop();
+
+      window.__refreshCardScrollMotion = function () {
+        refreshRevealTargets();
+        ensureSmoothRevealLoop();
+      };
 
       // Clean, zero-lag scroll-to-top button & native Instagram WebView link handling
       const scrollToTopBtn = document.getElementById("scrollToTopBtn");
