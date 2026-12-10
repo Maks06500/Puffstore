@@ -34,15 +34,70 @@
       }
     };
   </script>
+  <style>
+    @keyframes floatSnowfall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--flake-opacity, 0.75);
+      }
+      88% {
+        opacity: var(--flake-opacity, 0.75);
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 24px), 108vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes gentlePulseGlow {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+      }
+    }
+
+    .christmas-floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .floating-holiday-item {
+      position: absolute;
+      top: -8vh;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatSnowfall var(--fall-duration, 11s) linear var(--fall-delay, 0s) infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+    }
+
+    body.christmas-theme-active .holiday-ambient-glow {
+      animation: gentlePulseGlow 5s ease-in-out infinite;
+    }
+  </style>
 </head>
 <body class="bg-voidBg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden">
 
-  <!-- Ambient violet & orange glow -->
+  <!-- Ambient violet, orange & festive Christmas glow -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
     <div class="absolute -top-28 -left-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-purple-600/20 rounded-full blur-3xl"></div>
     <div class="absolute top-1/3 -right-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] bg-orange-500/15 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-1/4 w-72 h-72 bg-fuchsia-600/10 rounded-full blur-3xl"></div>
+    <div class="holiday-ambient-glow absolute -top-20 right-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
+    <div class="holiday-ambient-glow absolute bottom-12 right-10 w-64 h-64 sm:w-80 sm:h-80 bg-rose-600/15 rounded-full blur-3xl"></div>
   </div>
+
+  <!-- Floating Christmas elements layer -->
+  <div id="christmasFloatingLayer" class="christmas-floating-layer" aria-hidden="true"></div>
 
   <!-- Header -->
   <header class="sticky top-0 z-30 backdrop-blur-xl bg-voidBg/85 border-b border-white/10">
@@ -58,7 +113,7 @@
             JNR FALCON 18K
           </h1>
           <p class="text-[11px] sm:text-xs text-slate-400 truncate">
-            18000 Puffs • Commandes directes sur <span class="text-orange-400 font-semibold">@puff.06k5</span>
+            18000 Puffs • <span class="text-emerald-300 font-semibold">Édition Noël</span> • Commandes directes sur <span class="text-orange-400 font-semibold">@puff.06k5</span>
           </p>
         </div>
       </div>
@@ -112,6 +167,13 @@
         </div>
 
         <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            id="toggleChristmasBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-semibold text-emerald-200 transition active:scale-95"
+          >
+            Thème Noël : ON
+          </button>
           <button
             id="resetFlavorsBtn"
             type="button"
@@ -728,6 +790,66 @@
       const searchInput = document.getElementById("searchInput");
       const inStockToggle = document.getElementById("inStockToggle");
       const filterChips = document.querySelectorAll(".filter-chip");
+      const floatingLayer = document.getElementById("christmasFloatingLayer");
+      const toggleChristmasBtn = document.getElementById("toggleChristmasBtn");
+      let christmasEnabled = true;
+
+      function renderFloatingChristmasElements() {
+        if (!floatingLayer) return;
+        floatingLayer.innerHTML = "";
+        if (!christmasEnabled) return;
+
+        const motifs = ["❄", "✦", "🎄", "🎁", "✨", "❄", "❄"];
+        const count = window.innerWidth < 640 ? 18 : 28;
+
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          const symbol = motifs[i % motifs.length];
+          const leftPct = ((i * 37) % 96) + 2;
+          const sizePx = symbol === "🎄" || symbol === "🎁" ? 15 + (i % 5) : 11 + (i % 7);
+          const durationSec = 9 + (i % 8) * 1.4;
+          const delaySec = -((i * 1.35) % durationSec);
+          const driftPx = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 10);
+          const opacityVal = symbol === "❄" || symbol === "✦" ? 0.55 + (i % 4) * 0.1 : 0.72;
+
+          el.className = "floating-holiday-item";
+          el.textContent = symbol;
+          el.style.left = `${leftPct}%`;
+          el.style.fontSize = `${sizePx}px`;
+          el.style.setProperty("--fall-duration", `${durationSec}s`);
+          el.style.setProperty("--fall-delay", `${delaySec}s`);
+          el.style.setProperty("--drift-x", `${driftPx}px`);
+          el.style.setProperty("--flake-opacity", String(opacityVal));
+
+          if (symbol === "❄") el.style.color = "#e2e8f0";
+          else if (symbol === "✦") el.style.color = "#fde68a";
+          else if (symbol === "✨") el.style.color = "#a7f3d0";
+
+          floatingLayer.appendChild(el);
+        }
+      }
+
+      document.body.classList.add("christmas-theme-active");
+      renderFloatingChristmasElements();
+
+      window.addEventListener("resize", () => {
+        renderFloatingChristmasElements();
+      });
+
+      if (toggleChristmasBtn) {
+        toggleChristmasBtn.addEventListener("click", () => {
+          christmasEnabled = !christmasEnabled;
+          document.body.classList.toggle("christmas-theme-active", christmasEnabled);
+          toggleChristmasBtn.textContent = christmasEnabled ? "Thème Noël : ON" : "Thème Noël : OFF";
+          renderFloatingChristmasElements();
+          triggerToast(
+            christmasEnabled
+              ? "Thème Noël et éléments flottants activés."
+              : "Thème Noël désactivé."
+          );
+        });
+      }
+
       const lockManageBtn = document.getElementById("lockManageBtn");
       const closeAdminBtn = document.getElementById("closeAdminBtn");
       const resetFlavorsBtn = document.getElementById("resetFlavorsBtn");
