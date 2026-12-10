@@ -64,7 +64,7 @@
       height: 100dvh;
       pointer-events: none;
       overflow: hidden;
-      z-index: 15;
+      z-index: 5;
       display: none;
       contain: layout style paint;
     }
@@ -140,19 +140,20 @@
     /* Snow cap directly on top of the delivery border */
     body.christmas-theme .xmas-delivery-snow {
       position: relative;
+      overflow: visible;
     }
 
     body.christmas-theme .xmas-delivery-snow::before {
       content: "";
       position: absolute;
-      top: -14px;
-      left: 16px;
-      right: 16px;
-      height: 15px;
+      top: -15px;
+      left: 14px;
+      right: 14px;
+      height: 17px;
       pointer-events: none;
-      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdge' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15 L600 16 L0 16 Z' fill='url(%23snowEdge)'/%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
-      filter: drop-shadow(0 1px 4px rgba(125, 211, 252, 0.4));
-      z-index: 3;
+      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdgeDeliv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='68%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 17 C16 17, 24 8, 46 8 C66 8, 80 13, 104 13 C130 13, 144 4, 174 4 C204 4, 222 12, 250 12 C276 12, 294 6, 322 6 C350 6, 368 13, 396 13 C422 13, 440 5, 468 5 C496 5, 514 12, 540 12 C562 12, 578 8, 600 17 L600 18 L0 18 Z' fill='url(%23snowEdgeDeliv)'/%3E%3Cpath d='M0 17 C16 17, 24 8, 46 8 C66 8, 80 13, 104 13 C130 13, 144 4, 174 4 C204 4, 222 12, 250 12 C276 12, 294 6, 322 6 C350 6, 368 13, 396 13 C422 13, 440 5, 468 5 C496 5, 514 12, 540 12 C562 12, 578 8, 600 17' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+      filter: drop-shadow(0 1px 5px rgba(186, 230, 253, 0.55));
+      z-index: 25;
     }
 
     /* Snow cap positioned directly on top of the card's upper border between the rounded corners */
@@ -1103,7 +1104,7 @@
 
             snowCtx.save();
             if (p.icon) {
-              snowCtx.globalAlpha = Math.min(0.22, p.alpha * 0.28);
+              snowCtx.globalAlpha = 0.10;
               snowCtx.font = `${Math.max(12, p.size - 2)}px Apple Color Emoji, Segoe UI Emoji, sans-serif`;
               snowCtx.textAlign = "center";
               snowCtx.textBaseline = "middle";
