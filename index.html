@@ -270,15 +270,25 @@
       animation: auroraDriftB 14s ease-in-out infinite;
     }
 
+    .aurora-ribbon-emerald,
+    .aurora-ribbon-violet {
+      transform: translateZ(0);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
     .star-dot {
       position: absolute;
       border-radius: 9999px;
       background: #ffffff;
       box-shadow: 0 0 6px rgba(224, 242, 254, 0.85);
+      transform: translateZ(0);
+      will-change: opacity, transform;
+      backface-visibility: hidden;
       animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
     }
 
-    /* Continuous & directional scroll motion on puff cards (visible even on slow scroll) */
+    /* Continuous & directional scroll motion on puff cards (frame-rate independent ultra-smooth glide) */
     .xmas-card {
       --scroll-y: 0px;
       --scroll-scale: 1;
@@ -286,9 +296,10 @@
       transform: translate3d(0, var(--scroll-y), 0) scale(var(--scroll-scale));
       opacity: var(--scroll-opacity);
       will-change: transform, opacity;
+      backface-visibility: hidden;
       transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 </head>
@@ -1087,9 +1098,25 @@
         }
       }
 
+      // Pre-render soft snow sprite once for buttery 60/120fps rendering without per-frame gradient allocations
+      const snowSprite = document.createElement("canvas");
+      snowSprite.width = 32;
+      snowSprite.height = 32;
+      const snowSpriteCtx = snowSprite.getContext("2d");
+      if (snowSpriteCtx) {
+        const sGrad = snowSpriteCtx.createRadialGradient(16, 16, 1, 16, 16, 15);
+        sGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+        sGrad.addColorStop(0.65, "rgba(240, 249, 255, 0.9)");
+        sGrad.addColorStop(1, "rgba(186, 230, 253, 0)");
+        snowSpriteCtx.fillStyle = sGrad;
+        snowSpriteCtx.beginPath();
+        snowSpriteCtx.arc(16, 16, 15, 0, Math.PI * 2);
+        snowSpriteCtx.fill();
+      }
+
       let lastTime = performance.now();
       function stepSnow(now) {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
 
         if (snowCtx && isChristmasActive) {
@@ -1107,8 +1134,8 @@
               p.x = ((i * 53 + Math.floor(t * 17)) % 100) * 0.01 * viewW;
             }
 
-            snowCtx.save();
             if (p.icon) {
+              snowCtx.save();
               snowCtx.globalAlpha = 0.10;
               snowCtx.font = `${Math.max(12, p.size - 2)}px Apple Color Emoji, Segoe UI Emoji, sans-serif`;
               snowCtx.textAlign = "center";
@@ -1116,19 +1143,14 @@
               snowCtx.translate(drawX, p.y);
               snowCtx.rotate(p.angle * 0.25);
               snowCtx.fillText(p.icon, 0, 0);
+              snowCtx.restore();
             } else {
+              const diam = p.r * 3.2;
               snowCtx.globalAlpha = p.alpha;
-              const grad = snowCtx.createRadialGradient(drawX, p.y, 0.2, drawX, p.y, p.r * 1.5);
-              grad.addColorStop(0, "#ffffff");
-              grad.addColorStop(0.65, "rgba(240, 249, 255, 0.92)");
-              grad.addColorStop(1, "rgba(186, 230, 253, 0)");
-              snowCtx.fillStyle = grad;
-              snowCtx.beginPath();
-              snowCtx.arc(drawX, p.y, p.r * 1.5, 0, Math.PI * 2);
-              snowCtx.fill();
+              snowCtx.drawImage(snowSprite, drawX - diam * 0.5, p.y - diam * 0.5, diam, diam);
             }
-            snowCtx.restore();
           }
+          snowCtx.globalAlpha = 1;
         }
 
         rafId = requestAnimationFrame(stepSnow);
@@ -1391,42 +1413,52 @@
         starsContainer.appendChild(frag);
       }
 
-      // Silky damped scroll-linked motion on cards (smooth in both slow & fast scroll, up & down)
+      // Frame-rate independent damped scroll-linked motion on cards (60Hz & 120Hz ultra-smooth)
       const cardMotionState = new WeakMap();
+      let cachedCards = [];
       let motionLoopId = null;
+      let lastMotionNow = performance.now();
+
+      function refreshCachedCards() {
+        cachedCards = Array.from(document.querySelectorAll("#flavorsGrid .xmas-card"));
+      }
 
       function computeTargetCardMotion(card, vh) {
         const rect = card.getBoundingClientRect();
         const centerY = rect.top + rect.height * 0.5;
-        const normPos = (centerY - vh * 0.5) / (vh * 0.55);
+        const normPos = (centerY - vh * 0.5) / (vh * 0.56);
 
         let targetY = 0;
         let targetScale = 1;
         let targetAlpha = 1;
 
         if (normPos > 0.22) {
-          const t = Math.min(1, (normPos - 0.22) / 0.92);
+          const t = Math.min(1, (normPos - 0.22) / 0.95);
           const smooth = t * t * (3 - 2 * t);
-          targetY = smooth * 22;
-          targetScale = 1 - smooth * 0.025;
-          targetAlpha = 1 - smooth * 0.42;
-        } else if (normPos < -0.25) {
-          const t = Math.min(1, (-0.25 - normPos) / 0.92);
-          const smooth = t * t * (3 - 2 * t);
-          targetY = -smooth * 20;
+          targetY = smooth * 20;
           targetScale = 1 - smooth * 0.022;
-          targetAlpha = 1 - smooth * 0.38;
+          targetAlpha = 1 - smooth * 0.36;
+        } else if (normPos < -0.25) {
+          const t = Math.min(1, (-0.25 - normPos) / 0.95);
+          const smooth = t * t * (3 - 2 * t);
+          targetY = -smooth * 18;
+          targetScale = 1 - smooth * 0.02;
+          targetAlpha = 1 - smooth * 0.34;
         }
 
         return { targetY, targetScale, targetAlpha };
       }
 
-      function tickCardMotionLoop() {
+      function tickCardMotionLoop(now = performance.now()) {
+        const dt = Math.min(0.033, Math.max(0.001, (now - lastMotionNow) / 1000));
+        lastMotionNow = now;
         const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-        const cards = document.querySelectorAll("#flavorsGrid .xmas-card");
+        // Frame-rate independent exponential damping (damping rate ~11/s -> silky glide on both 60Hz & 120Hz)
+        const alphaStep = 1 - Math.exp(-11 * dt);
         let anyMoving = false;
 
-        cards.forEach((card) => {
+        for (let i = 0; i < cachedCards.length; i++) {
+          const card = cachedCards[i];
           const { targetY, targetScale, targetAlpha } = computeTargetCardMotion(card, vh);
           let st = cardMotionState.get(card);
           if (!st) {
@@ -1434,16 +1466,14 @@
             cardMotionState.set(card, st);
           }
 
-          // Exponential smoothing factor (~0.16 per frame at 60fps for velvety glide)
-          const lerp = 0.16;
           const dy = targetY - st.y;
           const ds = targetScale - st.scale;
           const da = targetAlpha - st.alpha;
 
-          if (Math.abs(dy) > 0.05 || Math.abs(ds) > 0.0005 || Math.abs(da) > 0.004) {
-            st.y += dy * lerp;
-            st.scale += ds * lerp;
-            st.alpha += da * lerp;
+          if (Math.abs(dy) > 0.04 || Math.abs(ds) > 0.0004 || Math.abs(da) > 0.003) {
+            st.y += dy * alphaStep;
+            st.scale += ds * alphaStep;
+            st.alpha += da * alphaStep;
             anyMoving = true;
           } else {
             st.y = targetY;
@@ -1453,8 +1483,8 @@
 
           card.style.setProperty("--scroll-y", `${st.y.toFixed(2)}px`);
           card.style.setProperty("--scroll-scale", st.scale.toFixed(4));
-          card.style.setProperty("--scroll-opacity", Math.max(0.45, Math.min(1, st.alpha)).toFixed(3));
-        });
+          card.style.setProperty("--scroll-opacity", Math.max(0.5, Math.min(1, st.alpha)).toFixed(3));
+        }
 
         if (anyMoving) {
           motionLoopId = requestAnimationFrame(tickCardMotionLoop);
@@ -1464,6 +1494,7 @@
       }
 
       function wakeCardMotionLoop() {
+        lastMotionNow = performance.now();
         if (!motionLoopId) {
           motionLoopId = requestAnimationFrame(tickCardMotionLoop);
         }
@@ -1475,8 +1506,11 @@
       const originalRenderGrid = renderGrid;
       renderGrid = function () {
         originalRenderGrid();
+        refreshCachedCards();
         wakeCardMotionLoop();
       };
+
+      refreshCachedCards();
 
       renderGrid();
     });
