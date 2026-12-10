@@ -186,9 +186,108 @@
       background-color: rgba(7, 13, 20, 0.96);
       border-top: 2px solid rgba(52, 211, 153, 0.3);
     }
+    /* Subtle starry night & aurora glow layer for Christmas/winter ambiance */
+    .xmas-aurora-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+      display: none;
+    }
+
+    body.christmas-theme .xmas-aurora-layer {
+      display: block;
+    }
+
+    @keyframes auroraDriftA {
+      0%, 100% {
+        transform: translate3d(-4%, -2%, 0) scale(1) rotate(-3deg);
+        opacity: 0.42;
+      }
+      50% {
+        transform: translate3d(4%, 3%, 0) scale(1.08) rotate(2deg);
+        opacity: 0.68;
+      }
+    }
+
+    @keyframes auroraDriftB {
+      0%, 100% {
+        transform: translate3d(3%, 2%, 0) scale(1.04) rotate(2deg);
+        opacity: 0.34;
+      }
+      50% {
+        transform: translate3d(-4%, -3%, 0) scale(0.98) rotate(-2deg);
+        opacity: 0.58;
+      }
+    }
+
+    .aurora-ribbon-emerald {
+      position: absolute;
+      top: -12%;
+      left: -15%;
+      width: 130%;
+      height: 52%;
+      background: radial-gradient(ellipse at 35% 45%, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.12) 45%, transparent 72%);
+      filter: blur(36px);
+      animation: auroraDriftA 11s ease-in-out infinite;
+    }
+
+    .aurora-ribbon-violet {
+      position: absolute;
+      top: 8%;
+      right: -18%;
+      width: 125%;
+      height: 48%;
+      background: radial-gradient(ellipse at 65% 40%, rgba(168, 85, 247, 0.20), rgba(244, 63, 94, 0.10) 48%, transparent 74%);
+      filter: blur(42px);
+      animation: auroraDriftB 14s ease-in-out infinite;
+    }
+
+    .star-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(224, 242, 254, 0.85);
+      animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+    }
+
+    /* Directional scroll animation on puff cards (appear smoothly when scrolling down, ease/recede smoothly when scrolling up) */
+    .xmas-card {
+      will-change: transform, opacity;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.36s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .xmas-card.scroll-reveal-down {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.97);
+    }
+
+    .xmas-card.scroll-reveal-up {
+      opacity: 0;
+      transform: translate3d(0, -24px, 0) scale(0.97);
+    }
+
+    .xmas-card.scroll-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
   </style>
 </head>
 <body class="christmas-theme bg-voidBg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-100 overflow-x-clip">
+
+  <!-- Starry sky & subtle aurora layer -->
+  <div id="starryAuroraLayer" class="xmas-aurora-layer" aria-hidden="true">
+    <div class="aurora-ribbon-emerald"></div>
+    <div class="aurora-ribbon-violet"></div>
+    <div id="starsContainer" class="absolute inset-0"></div>
+  </div>
 
   <!-- Smooth 60fps Christmas background canvas (scroll-jitter free) -->
   <canvas id="snowCanvas" class="christmas-floating-layer" aria-hidden="true"></canvas>
@@ -1219,6 +1318,82 @@
           }
         });
       }
+
+      // Populate crisp twinkling stars in the background
+      const starsContainer = document.getElementById("starsContainer");
+      if (starsContainer) {
+        const starCount = window.innerWidth < 640 ? 28 : 48;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < starCount; i++) {
+          const dot = document.createElement("span");
+          dot.className = "star-dot";
+          const size = 1.5 + ((i * 5) % 3) * 0.7;
+          const leftPct = ((i * 37 + 11) % 98) + 1;
+          const topPct = ((i * 53 + 7) % 86) + 2;
+          const dur = (2.4 + (i % 5) * 0.65).toFixed(2);
+          const delay = ((i % 7) * 0.35).toFixed(2);
+          dot.style.width = `${size}px`;
+          dot.style.height = `${size}px`;
+          dot.style.left = `${leftPct}%`;
+          dot.style.top = `${topPct}%`;
+          dot.style.opacity = String(0.35 + (i % 4) * 0.16);
+          dot.style.setProperty("--twinkle-dur", `${dur}s`);
+          dot.style.setProperty("--twinkle-delay", `${delay}s`);
+          frag.appendChild(dot);
+        }
+        starsContainer.appendChild(frag);
+      }
+
+      // Track scroll direction so cards appear smoothly when scrolling down and recede smoothly when scrolling up
+      let lastScrollY = window.scrollY || window.pageYOffset || 0;
+      let scrollDirection = "down";
+      window.addEventListener("scroll", () => {
+        const currentY = window.scrollY || window.pageYOffset || 0;
+        if (currentY > lastScrollY + 2) {
+          scrollDirection = "down";
+        } else if (currentY < lastScrollY - 2) {
+          scrollDirection = "up";
+        }
+        lastScrollY = currentY;
+      }, { passive: true });
+
+      const cardObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const card = entry.target;
+            if (entry.isIntersecting) {
+              card.classList.remove("scroll-reveal-down", "scroll-reveal-up");
+              card.classList.add("scroll-visible");
+            } else {
+              card.classList.remove("scroll-visible");
+              if (scrollDirection === "up") {
+                card.classList.remove("scroll-reveal-down");
+                card.classList.add("scroll-reveal-up");
+              } else {
+                card.classList.remove("scroll-reveal-up");
+                card.classList.add("scroll-reveal-down");
+              }
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: "36px 0px 36px 0px"
+        }
+      );
+
+      const originalRenderGrid = renderGrid;
+      renderGrid = function () {
+        originalRenderGrid();
+        const cards = document.querySelectorAll("#flavorsGrid .xmas-card");
+        cards.forEach((card, idx) => {
+          card.style.transitionDelay = `${Math.min(idx, 5) * 45}ms`;
+          card.classList.add(scrollDirection === "up" ? "scroll-reveal-up" : "scroll-reveal-down");
+          cardObserver.observe(card);
+        });
+      };
+
+      renderGrid();
     });
   </script>
 </body>
