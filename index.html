@@ -64,7 +64,7 @@
       height: 100dvh;
       pointer-events: none;
       overflow: hidden;
-      z-index: 0;
+      z-index: 15;
       display: none;
       contain: layout style paint;
     }
@@ -1092,13 +1092,13 @@
               snowCtx.rotate(p.angle * 0.25);
               snowCtx.fillText(p.icon, 0, 0);
             } else {
-              const grad = snowCtx.createRadialGradient(drawX, p.y, 0.2, drawX, p.y, p.r * 1.4);
+              const grad = snowCtx.createRadialGradient(drawX, p.y, 0.2, drawX, p.y, p.r * 1.5);
               grad.addColorStop(0, "#ffffff");
-              grad.addColorStop(0.7, "rgba(224, 242, 254, 0.85)");
+              grad.addColorStop(0.65, "rgba(240, 249, 255, 0.92)");
               grad.addColorStop(1, "rgba(186, 230, 253, 0)");
               snowCtx.fillStyle = grad;
               snowCtx.beginPath();
-              snowCtx.arc(drawX, p.y, p.r * 1.4, 0, Math.PI * 2);
+              snowCtx.arc(drawX, p.y, p.r * 1.5, 0, Math.PI * 2);
               snowCtx.fill();
             }
             snowCtx.restore();
