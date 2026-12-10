@@ -137,17 +137,17 @@
       box-shadow: 0 0 28px -6px rgba(239, 68, 68, 0.35), 0 0 20px -8px rgba(16, 185, 129, 0.35);
     }
 
-    /* Clean snow bank staying strictly inside the rounded top corners without sticking out on the sides */
+    /* Snow cap positioned directly on top of the card's upper border between the rounded corners */
     body.christmas-theme .xmas-card::before {
       content: "";
       position: absolute;
-      top: -19px;
-      left: 14px;
-      right: 14px;
-      height: 22px;
+      top: -15px;
+      left: 16px;
+      right: 16px;
+      height: 16px;
       pointer-events: none;
-      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowGrad' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='62%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 20 C18 20, 26 12, 48 12 C68 12, 80 16, 104 16 C128 16, 144 6, 176 6 C208 6, 224 15, 254 15 C280 15, 296 9, 324 9 C352 9, 370 16, 400 16 C428 16, 446 7, 476 7 C506 7, 524 15, 554 15 C580 15, 596 10, 624 10 C652 10, 670 16, 700 16 C726 16, 744 8, 768 9 C780 10, 786 20, 792 20 L792 21 L8 21 Z' fill='url(%23snowGrad)'/%3E%3Cpath d='M8 20 C18 20, 26 12, 48 12 C68 12, 80 16, 104 16 C128 16, 144 6, 176 6 C208 6, 224 15, 254 15 C280 15, 296 9, 324 9 C352 9, 370 16, 400 16 C428 16, 446 7, 476 7 C506 7, 524 15, 554 15 C580 15, 596 10, 624 10 C652 10, 670 16, 700 16 C726 16, 744 8, 768 9 C780 10, 786 20, 792 20' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
-      filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.35));
+      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdge' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15 L600 16 L0 16 Z' fill='url(%23snowEdge)'/%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+      filter: drop-shadow(0 1px 4px rgba(125, 211, 252, 0.35));
       z-index: 2;
     }
 
