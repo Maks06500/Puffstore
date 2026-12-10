@@ -160,7 +160,7 @@
     .text-center { text-align: center; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .whitespace-nowrap { white-space: nowrap; }
-    .break-words { overflow-wrap: break-word; }
+    .break-words { overflow-wrap: normal; word-break: normal; }
 
     /* Colors & Gradients */
     .bg-voidBg { background-color: #07070c; }
@@ -651,45 +651,44 @@
 
 
 
-  <!-- Header -->
+  <!-- Clean Single-Row Header -->
   <header class="xmas-header sticky top-0 z-30 bg-voidBg/95 border-b border-white/10">
     <div class="xmas-garland" aria-hidden="true"><span>✦ 🎄 ❄ 🎁 ❄ 🎄 ✦</span><span class="hidden sm:inline">✦ 🎁 ❄ 🎄 ❄ 🎁 ✦</span></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- JNR FALCON Badge -->
-        <div class="xmas-badge px-2.5 py-1.5 rounded-xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-orange-500 flex flex-col items-center justify-center shadow-violetGlow shrink-0">
-          <span class="text-sm sm:text-base font-black tracking-tighter text-white leading-none">JNR</span>
-          <span class="text-[8px] font-extrabold tracking-widest text-orange-100 uppercase mt-0.5">FALCON</span>
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="xmas-badge px-2 py-1.5 rounded-xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-orange-500 flex flex-col items-center justify-center shadow-violetGlow shrink-0">
+          <span class="text-xs sm:text-sm font-black tracking-tighter text-white leading-none">JNR</span>
+          <span class="text-[7px] font-extrabold tracking-widest text-orange-100 uppercase mt-0.5">FALCON</span>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">
+        <div>
+          <h1 class="text-sm sm:text-lg font-black tracking-tight text-white leading-tight whitespace-nowrap">
             JNR FALCON 18K
           </h1>
-          <p class="text-[11px] sm:text-xs text-slate-400 truncate">
-            18000 Puffs • <span class="text-amber-300 font-bold">🎄 Spécial Noël</span> • Commandes sur <span class="text-emerald-300 font-semibold">@puff.06k5</span>
+          <p class="text-[10px] sm:text-xs text-slate-400 leading-tight whitespace-nowrap">
+            🎄 Noël • <span class="text-emerald-300 font-semibold">Menton • Monaco • Carnolès</span>
           </p>
         </div>
       </div>
 
-      <!-- Install App, Instagram & Lock/Manage buttons -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <a
           id="headerInstaLink"
           href="https://instagram.com/puff.06k5"
           data-insta-link="true"
-          class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-xs font-bold text-white shadow-amberGlow transition flex items-center gap-1.5 active:scale-95"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-[11px] sm:text-xs font-bold text-white shadow-amberGlow transition flex items-center gap-1.5 active:scale-95 whitespace-nowrap shrink-0"
         >
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
           </svg>
-          <span>@puff.06k5</span>
+          <span class="whitespace-nowrap">@puff.06k5</span>
         </a>
 
         <button
           id="lockManageBtn"
           type="button"
-          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95"
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95 shrink-0"
           title="Gérer"
+          aria-label="Gérer"
         >
           <svg id="lockIconSvg" class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -700,15 +699,34 @@
     </div>
   </header>
 
-  <!-- Top Reminder Banner -->
-  <div class="relative z-20 bg-gradient-to-r from-emerald-950/90 via-slate-900/95 to-amber-950/90 border-b border-emerald-400/25">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs font-semibold text-emerald-200">
-      <span>📍 Livraison :</span>
-      <span class="text-white font-extrabold">Menton • Monaco • Carnolès</span>
-      <span class="hidden sm:inline text-slate-400">•</span>
-      <span class="text-amber-200/90 font-medium">Paiement uniquement en espèces</span>
-      <span class="hidden sm:inline text-slate-400">•</span>
-      <span class="text-slate-200 font-medium">@puff.06k5</span>
+  <!-- Single Unified Status & Cash Bar -->
+  <div id="shopStatusBanner" class="relative z-20 bg-emerald-950/95 border-b border-emerald-400/40 transition-colors">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="shopStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 inline-block"></span>
+        <div class="truncate">
+          <span id="shopStatusBadge" class="font-black uppercase tracking-wider text-emerald-300">BOUTIQUE OUVERTE</span>
+          <span id="shopStatusMessage" class="hidden sm:inline text-slate-200 ml-1.5">
+            • Commandes en DM sur <strong class="text-white">@puff.06k5</strong> • Espèces uniquement
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[11px] font-bold text-amber-200 whitespace-nowrap">💵 Espèces</span>
+        <button
+          id="topStatusIndicatorBtn"
+          type="button"
+          class="px-3 py-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition active:scale-95 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+        >
+          <span id="topStatusBtnDot" class="w-2 h-2 rounded-full bg-slate-950 shrink-0"></span>
+          <span id="topStatusBtnLabel" class="whitespace-nowrap">OUVERT</span>
+        </button>
+        <span id="headerShopStatusPill" class="hidden"></span>
+        <span id="headerShopStatusDot" class="hidden"></span>
+        <span id="headerShopStatusText" class="hidden"></span>
+        <span id="shopStatusTag" class="hidden"></span>
+      </div>
     </div>
   </div>
 
@@ -730,7 +748,14 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2 self-start sm:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            id="toggleShopStatusBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition active:scale-95"
+          >
+            🟢 Statut : OUVERT
+          </button>
           <button
             id="toggleChristmasThemeBtn"
             type="button"
@@ -758,6 +783,32 @@
             class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition active:scale-95"
           >
             Fermer
+          </button>
+        </div>
+      </div>
+
+      <!-- Shop Open / Closed Status Bar inside Admin Panel -->
+      <div class="rounded-xl bg-voidBg/85 border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-white">Statut de la boutique (Ouvert / Fermé)</div>
+          <p id="adminShopStatusDesc" class="text-[11px] text-slate-400 mt-0.5">
+            Boutique ouverte : les commandes sur @puff.06k5 sont actives.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="setShopOpenBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-500/25 border-emerald-400/60 text-emerald-200"
+          >
+            🟢 Ouvert
+          </button>
+          <button
+            id="setShopClosedBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-white/5 border-white/15 text-slate-300 hover:bg-rose-500/15 hover:border-rose-400/40 hover:text-rose-200"
+          >
+            🔴 Fermé
           </button>
         </div>
       </div>
@@ -811,11 +862,21 @@
         <!-- Hero & Quick Highlights -->
     <section class="xmas-panel xmas-hero-snow rounded-2xl bg-surfaceCard/95 border border-surfaceBorder p-4 sm:p-6 shadow-violetGlow space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="space-y-1.5 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-[11px] font-bold">
-            <span>🎄 Stock mis à jour en direct</span>
+        <div class="space-y-2 max-w-2xl min-w-0">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-[11px] font-bold whitespace-nowrap">
+              <span>🎄 Stock en direct</span>
+            </div>
+            <button
+              id="heroStatusBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/55 text-emerald-200 text-xs font-black tracking-wide transition active:scale-95 whitespace-nowrap shrink-0"
+            >
+              <span id="heroStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="heroStatusLabel" class="whitespace-nowrap">OUVERT</span>
+            </button>
           </div>
-          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-snug break-words">
             Découvre les saveurs <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-fuchsia-400 to-emerald-300">JNR FALCON 18K</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -824,17 +885,17 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0">
-          <div class="rounded-xl bg-voidBg/80 border border-white/10 px-3 py-2.5 text-center">
-            <div class="text-sm sm:text-base font-black text-amber-300">18 000</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium">Puffs max</div>
+          <div class="rounded-xl bg-voidBg/85 border border-white/10 px-2.5 py-2.5 text-center">
+            <div class="text-sm sm:text-base font-black text-amber-300 whitespace-nowrap">18 000</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium whitespace-nowrap">Puffs max</div>
           </div>
-          <div class="rounded-xl bg-voidBg/80 border border-white/10 px-3 py-2.5 text-center">
-            <div class="text-sm sm:text-base font-black text-emerald-300">3 zones</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium">Menton • Monaco • Carnolès</div>
+          <div class="rounded-xl bg-voidBg/85 border border-white/10 px-2.5 py-2.5 text-center">
+            <div class="text-sm sm:text-base font-black text-emerald-300 whitespace-nowrap">06 Est</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium whitespace-nowrap">Menton • Monaco</div>
           </div>
-          <div class="rounded-xl bg-voidBg/80 border border-white/10 px-3 py-2.5 text-center">
-            <div class="text-sm sm:text-base font-black text-fuchsia-300">DM direct</div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium">@puff.06k5</div>
+          <div class="rounded-xl bg-voidBg/85 border border-white/10 px-2.5 py-2.5 text-center">
+            <div class="text-sm sm:text-base font-black text-fuchsia-300 whitespace-nowrap">Espèces</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium whitespace-nowrap">@puff.06k5</div>
           </div>
         </div>
       </div>
@@ -1188,11 +1249,30 @@
       }
     ];
 
+    const SHOP_STATUS_STORAGE_KEY = "jnr_falcon_18k_shop_status_v1";
     let flavorsList = [];
+    let shopStatus = "open"; // "open" | "closed"
     let activeFilter = "all";
     let searchTerm = "";
     let onlyInStock = false;
     let isAdminUnlocked = false;
+
+    function loadShopStatus() {
+      try {
+        const saved = localStorage.getItem(SHOP_STATUS_STORAGE_KEY);
+        shopStatus = saved === "closed" ? "closed" : "open";
+      } catch (err) {
+        shopStatus = "open";
+      }
+    }
+
+    function persistShopStatus() {
+      try {
+        localStorage.setItem(SHOP_STATUS_STORAGE_KEY, shopStatus);
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
 
     function cloneDefaultFlavors() {
       return DEFAULT_FLAVORS.map((item) => ({
@@ -1280,6 +1360,120 @@
       }
     }
 
+    function isShopClosed() {
+      return shopStatus === "closed";
+    }
+
+    function syncShopStatusUI() {
+      const closed = isShopClosed();
+      const banner = document.getElementById("shopStatusBanner");
+      const dot = document.getElementById("shopStatusDot");
+      const badge = document.getElementById("shopStatusBadge");
+      const msg = document.getElementById("shopStatusMessage");
+      const tag = document.getElementById("shopStatusTag");
+      const headerPill = document.getElementById("headerShopStatusPill");
+      const headerDot = document.getElementById("headerShopStatusDot");
+      const headerText = document.getElementById("headerShopStatusText");
+      const topStatusBtn = document.getElementById("topStatusIndicatorBtn");
+      const topStatusBtnDot = document.getElementById("topStatusBtnDot");
+      const topStatusBtnLabel = document.getElementById("topStatusBtnLabel");
+      const topBtn = document.getElementById("toggleShopStatusBtn");
+      const openBtn = document.getElementById("setShopOpenBtn");
+      const closedBtn = document.getElementById("setShopClosedBtn");
+      const adminDesc = document.getElementById("adminShopStatusDesc");
+
+      if (headerPill) {
+        headerPill.className = closed
+          ? "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] sm:text-xs font-black tracking-wide shrink-0"
+          : "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] sm:text-xs font-black tracking-wide shrink-0";
+      }
+      if (headerDot) {
+        headerDot.className = closed ? "w-2 h-2 rounded-full bg-rose-400" : "w-2 h-2 rounded-full bg-emerald-400";
+      }
+      if (headerText) {
+        headerText.textContent = closed ? "FERMÉ" : "OUVERT";
+      }
+      if (banner) {
+        banner.className = closed
+          ? "relative z-20 bg-rose-950/95 border-b border-rose-400/45 transition-colors"
+          : "relative z-20 bg-emerald-950/95 border-b border-emerald-400/45 transition-colors";
+      }
+      if (dot) {
+        dot.classList.toggle("bg-emerald-400", !closed);
+        dot.classList.toggle("bg-rose-400", closed);
+      }
+      if (badge) {
+        badge.textContent = closed ? "BOUTIQUE FERMÉE" : "BOUTIQUE OUVERTE";
+        badge.classList.toggle("text-emerald-300", !closed);
+        badge.classList.toggle("text-rose-300", closed);
+      }
+      if (msg) {
+        msg.innerHTML = closed
+          ? 'La boutique est actuellement <strong class="text-rose-200">fermée</strong> : les nouvelles commandes sont temporairement suspendues.'
+          : 'Commandes ouvertes en DM sur <strong class="text-white">@puff.06k5</strong> (Menton • Monaco • Carnolès).';
+      }
+      if (topStatusBtn) {
+        topStatusBtn.className = closed
+          ? "px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs transition active:scale-95 flex items-center gap-1.5"
+          : "px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition active:scale-95 flex items-center gap-1.5";
+      }
+      if (topStatusBtnDot) {
+        topStatusBtnDot.className = closed ? "w-2 h-2 rounded-full bg-white" : "w-2 h-2 rounded-full bg-slate-950";
+      }
+      if (topStatusBtnLabel) {
+        topStatusBtnLabel.textContent = closed ? "FERMÉ" : "OUVERT";
+      }
+      const heroStatusBtn = document.getElementById("heroStatusBtn");
+      const heroStatusDot = document.getElementById("heroStatusDot");
+      const heroStatusLabel = document.getElementById("heroStatusLabel");
+      if (heroStatusBtn) {
+        heroStatusBtn.className = closed
+          ? "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/55 text-rose-200 text-xs font-black tracking-wide transition active:scale-95 whitespace-nowrap shrink-0"
+          : "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/55 text-emerald-200 text-xs font-black tracking-wide transition active:scale-95 whitespace-nowrap shrink-0";
+      }
+      if (heroStatusDot) {
+        heroStatusDot.className = closed ? "w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0" : "w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0";
+      }
+      if (heroStatusLabel) {
+        heroStatusLabel.textContent = closed ? "FERMÉ" : "OUVERT";
+      }
+      if (tag) {
+        tag.textContent = closed ? "🔴 Fermé" : "🟢 Ouvert";
+        tag.className = closed
+          ? "px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/45 text-rose-200 font-extrabold text-xs"
+          : "px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-extrabold text-xs";
+      }
+      if (topBtn) {
+        topBtn.textContent = closed ? "🔴 Statut : FERMÉ" : "🟢 Statut : OUVERT";
+        topBtn.className = closed
+          ? "px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-xs font-bold text-rose-200 transition active:scale-95"
+          : "px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition active:scale-95";
+      }
+      if (openBtn) {
+        openBtn.className = !closed
+          ? "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-emerald-500/25 border-emerald-400/60 text-emerald-200"
+          : "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-white/5 border-white/15 text-slate-300 hover:bg-emerald-500/15 hover:border-emerald-400/40 hover:text-emerald-200";
+      }
+      if (closedBtn) {
+        closedBtn.className = closed
+          ? "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-rose-500/25 border-rose-400/60 text-rose-200"
+          : "px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 bg-white/5 border-white/15 text-slate-300 hover:bg-rose-500/15 hover:border-rose-400/40 hover:text-rose-200";
+      }
+      if (adminDesc) {
+        adminDesc.textContent = closed
+          ? "Boutique fermée : les boutons Commander sont mis en pause côté visiteur."
+          : "Boutique ouverte : les commandes sur @puff.06k5 sont actives.";
+      }
+    }
+
+    function setShopStatus(nextStatus) {
+      shopStatus = nextStatus === "closed" ? "closed" : "open";
+      persistShopStatus();
+      syncShopStatusUI();
+      renderGrid();
+      triggerToast(shopStatus === "closed" ? "Statut mis sur FERMÉ." : "Statut mis sur OUVERT.");
+    }
+
     function renderGrid() {
       const grid = document.getElementById("flavorsGrid");
       const emptyState = document.getElementById("emptyState");
@@ -1320,24 +1514,33 @@
           ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">En Stock</span>`
           : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">Rupture</span>`;
 
-        const actionControl = flavor.inStock
-          ? `<a
-              href="${INSTAGRAM_URL}"
-              data-insta-link="true"
-              data-order-msg="${orderMsg.replace(/"/g, "&quot;")}"
-              data-flavor-label="${flavorTitle.replace(/"/g, "&quot;")}"
-              class="xmas-cta order-cta-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600/40 to-orange-500/40 hover:from-purple-600 hover:to-orange-500 border border-purple-400/50 hover:border-orange-300 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
-            >
-              <span>Commander</span>
-              <span aria-hidden="true">-&gt;</span>
-            </a>`
-          : `<button
+        const closedShop = isShopClosed();
+        const actionControl = closedShop
+          ? `<button
               type="button"
               disabled
-              class="mt-1 w-full py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-500 cursor-not-allowed"
+              class="mt-1 w-full py-2.5 px-3 rounded-xl bg-rose-500/10 border border-rose-400/30 text-xs font-bold text-rose-200/80 cursor-not-allowed"
             >
-              Rupture
-            </button>`;
+              Boutique fermée
+            </button>`
+          : flavor.inStock
+            ? `<a
+                href="${INSTAGRAM_URL}"
+                data-insta-link="true"
+                data-order-msg="${orderMsg.replace(/"/g, "&quot;")}"
+                data-flavor-label="${flavorTitle.replace(/"/g, "&quot;")}"
+                class="xmas-cta order-cta-btn mt-1 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600/40 to-orange-500/40 hover:from-purple-600 hover:to-orange-500 border border-purple-400/50 hover:border-orange-300 text-xs sm:text-sm font-bold text-white text-center transition active:scale-95 flex items-center justify-center gap-1.5"
+              >
+                <span>Commander</span>
+                <span aria-hidden="true">-&gt;</span>
+              </a>`
+            : `<button
+                type="button"
+                disabled
+                class="mt-1 w-full py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-500 cursor-not-allowed"
+              >
+                Rupture
+              </button>`;
 
         const adminControls = isAdminUnlocked
           ? `<div class="mt-3 pt-3 border-t border-dashed border-purple-500/35 flex flex-wrap items-center gap-2">
@@ -1453,8 +1656,10 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      loadShopStatus();
       loadFlavors();
       updateManageButtonState();
+      syncShopStatusUI();
       renderGrid();
 
       const searchInput = document.getElementById("searchInput");
@@ -1462,7 +1667,41 @@
       const filterChips = document.querySelectorAll(".filter-chip");
       const snowCanvas = document.getElementById("snowCanvas");
       const snowCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
+      const toggleShopStatusBtn = document.getElementById("toggleShopStatusBtn");
+      const setShopOpenBtn = document.getElementById("setShopOpenBtn");
+      const setShopClosedBtn = document.getElementById("setShopClosedBtn");
       const toggleChristmasThemeBtn = document.getElementById("toggleChristmasThemeBtn");
+
+      const topStatusIndicatorBtn = document.getElementById("topStatusIndicatorBtn");
+      const heroStatusBtn = document.getElementById("heroStatusBtn");
+      function handleQuickStatusClick() {
+        if (isAdminUnlocked) {
+          setShopStatus(isShopClosed() ? "open" : "closed");
+        } else {
+          openCodeModal();
+        }
+      }
+      if (topStatusIndicatorBtn) {
+        topStatusIndicatorBtn.addEventListener("click", handleQuickStatusClick);
+      }
+      if (heroStatusBtn) {
+        heroStatusBtn.addEventListener("click", handleQuickStatusClick);
+      }
+      if (toggleShopStatusBtn) {
+        toggleShopStatusBtn.addEventListener("click", () => {
+          setShopStatus(isShopClosed() ? "open" : "closed");
+        });
+      }
+      if (setShopOpenBtn) {
+        setShopOpenBtn.addEventListener("click", () => {
+          setShopStatus("open");
+        });
+      }
+      if (setShopClosedBtn) {
+        setShopClosedBtn.addEventListener("click", () => {
+          setShopStatus("closed");
+        });
+      }
       const cycleSnowDensityBtn = document.getElementById("cycleSnowDensityBtn");
       let isChristmasActive = true;
       const snowModes = [
