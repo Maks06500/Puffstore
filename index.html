@@ -254,29 +254,17 @@
       animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
     }
 
-    /* Directional scroll animation on puff cards (appear smoothly when scrolling down, ease/recede smoothly when scrolling up) */
+    /* Continuous & directional scroll motion on puff cards (visible even on slow scroll) */
     .xmas-card {
+      --scroll-y: 0px;
+      --scroll-scale: 1;
+      --scroll-opacity: 1;
+      transform: translate3d(0, var(--scroll-y), 0) scale(var(--scroll-scale));
+      opacity: var(--scroll-opacity);
       will-change: transform, opacity;
       transition:
-        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.36s ease,
         border-color 0.2s ease,
         box-shadow 0.2s ease;
-    }
-
-    .xmas-card.scroll-reveal-down {
-      opacity: 0;
-      transform: translate3d(0, 26px, 0) scale(0.97);
-    }
-
-    .xmas-card.scroll-reveal-up {
-      opacity: 0;
-      transform: translate3d(0, -24px, 0) scale(0.97);
-    }
-
-    .xmas-card.scroll-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
     }
   </style>
 </head>
@@ -1344,53 +1332,60 @@
         starsContainer.appendChild(frag);
       }
 
-      // Track scroll direction so cards appear smoothly when scrolling down and recede smoothly when scrolling up
-      let lastScrollY = window.scrollY || window.pageYOffset || 0;
-      let scrollDirection = "down";
-      window.addEventListener("scroll", () => {
-        const currentY = window.scrollY || window.pageYOffset || 0;
-        if (currentY > lastScrollY + 2) {
-          scrollDirection = "down";
-        } else if (currentY < lastScrollY - 2) {
-          scrollDirection = "up";
-        }
-        lastScrollY = currentY;
-      }, { passive: true });
+      // Continuous scroll-linked card motion so slow scrolling animates every card smoothly in both directions
+      let scrollTicking = false;
 
-      const cardObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const card = entry.target;
-            if (entry.isIntersecting) {
-              card.classList.remove("scroll-reveal-down", "scroll-reveal-up");
-              card.classList.add("scroll-visible");
-            } else {
-              card.classList.remove("scroll-visible");
-              if (scrollDirection === "up") {
-                card.classList.remove("scroll-reveal-down");
-                card.classList.add("scroll-reveal-up");
-              } else {
-                card.classList.remove("scroll-reveal-up");
-                card.classList.add("scroll-reveal-down");
-              }
-            }
-          });
-        },
-        {
-          threshold: 0.08,
-          rootMargin: "36px 0px 36px 0px"
+      function updateCardsScrollMotion() {
+        scrollTicking = false;
+        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const cards = document.querySelectorAll("#flavorsGrid .xmas-card");
+
+        cards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          // Distance of card center relative to viewport vertical center (-1 at top edge, 0 at center, +1 at bottom edge)
+          const centerY = rect.top + rect.height * 0.5;
+          const normPos = (centerY - vh * 0.5) / (vh * 0.52);
+
+          // As card comes from bottom (normPos > 0.45): rises gently into place (scroll-down entrance)
+          // As card moves upward toward top (normPos < -0.55): eases slightly upward and fades gently (scroll-up exit)
+          let offsetY = 0;
+          let scale = 1;
+          let alpha = 1;
+
+          if (normPos > 0.48) {
+            const t = Math.min(1, (normPos - 0.48) / 0.62);
+            const eased = t * t * (3 - 2 * t);
+            offsetY = eased * 28;
+            scale = 1 - eased * 0.035;
+            alpha = 1 - eased * 0.68;
+          } else if (normPos < -0.55) {
+            const t = Math.min(1, (-0.55 - normPos) / 0.62);
+            const eased = t * t * (3 - 2 * t);
+            offsetY = -eased * 24;
+            scale = 1 - eased * 0.03;
+            alpha = 1 - eased * 0.62;
+          }
+
+          card.style.setProperty("--scroll-y", `${offsetY.toFixed(1)}px`);
+          card.style.setProperty("--scroll-scale", scale.toFixed(3));
+          card.style.setProperty("--scroll-opacity", Math.max(0.22, alpha).toFixed(2));
+        });
+      }
+
+      function scheduleCardsScrollMotion() {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateCardsScrollMotion);
         }
-      );
+      }
+
+      window.addEventListener("scroll", scheduleCardsScrollMotion, { passive: true });
+      window.addEventListener("resize", scheduleCardsScrollMotion, { passive: true });
 
       const originalRenderGrid = renderGrid;
       renderGrid = function () {
         originalRenderGrid();
-        const cards = document.querySelectorAll("#flavorsGrid .xmas-card");
-        cards.forEach((card, idx) => {
-          card.style.transitionDelay = `${Math.min(idx, 5) * 45}ms`;
-          card.classList.add(scrollDirection === "up" ? "scroll-reveal-up" : "scroll-reveal-down");
-          cardObserver.observe(card);
-        });
+        scheduleCardsScrollMotion();
       };
 
       renderGrid();
