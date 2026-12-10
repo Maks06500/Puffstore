@@ -488,7 +488,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-[11px] font-bold">
-            <span>🎄 Édition Hiver • Stock mis à jour en direct</span>
+            <span>🎄 Stock mis à jour en direct</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">
             Découvre les saveurs <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-fuchsia-400 to-emerald-300">JNR FALCON 18K</span>
@@ -559,6 +559,15 @@
         <button data-filter="instock" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20">
           En Stock
         </button>
+        <button data-filter="ice" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20">
+          ❄ Glacé / Ice
+        </button>
+        <button data-filter="fruit" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20">
+          🍓 Fruité
+        </button>
+        <button data-filter="mint" type="button" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-surfaceCard text-slate-300 border border-surfaceBorder hover:border-white/20">
+          🌿 Menthe
+        </button>
       </div>
     </section>
 
@@ -598,7 +607,72 @@
         </p>
       </div>
     </section>
+
+    <!-- Delivery Zones, Slots & Quick FAQ -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="xmas-panel rounded-2xl bg-surfaceCard/90 border border-surfaceBorder p-5 space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-white">📍 Zones &amp; créneaux de remise</h3>
+        <div class="space-y-2 text-xs text-slate-300">
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-voidBg/75 border border-white/10 px-3 py-2">
+            <span class="font-bold text-emerald-300">Menton &amp; Carnolès</span>
+            <span class="text-slate-300">Remise directe / point de RDV</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-voidBg/75 border border-white/10 px-3 py-2">
+            <span class="font-bold text-amber-300">Monaco</span>
+            <span class="text-slate-300">Sur accord en DM @puff.06k5</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-voidBg/75 border border-white/10 px-3 py-2">
+            <span class="font-bold text-fuchsia-300">Disponibilités</span>
+            <span class="text-slate-300">Après-midi &amp; soirée (selon stock)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xmas-panel rounded-2xl bg-surfaceCard/90 border border-surfaceBorder p-5 space-y-2.5">
+        <h3 class="text-sm sm:text-base font-extrabold text-white">❓ Questions rapides</h3>
+        <details class="group rounded-xl bg-voidBg/75 border border-white/10 px-3.5 py-2.5">
+          <summary class="cursor-pointer list-none text-xs font-bold text-white flex items-center justify-between">
+            <span>Comment commander rapidement ?</span>
+            <span class="text-amber-300 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+            Clique sur <strong class="text-white">Commander</strong> sur la saveur voulue : le texte est copié et Instagram <strong class="text-white">@puff.06k5</strong> s'ouvre pour coller ton message.
+          </p>
+        </details>
+        <details class="group rounded-xl bg-voidBg/75 border border-white/10 px-3.5 py-2.5">
+          <summary class="cursor-pointer list-none text-xs font-bold text-white flex items-center justify-between">
+            <span>Quelle est l'autonomie annoncée ?</span>
+            <span class="text-amber-300 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+            Le modèle <strong class="text-white">JNR FALCON 18K</strong> est annoncé jusqu'à <strong class="text-white">18 000 puffs</strong> selon l'usage.
+          </p>
+        </details>
+        <details class="group rounded-xl bg-voidBg/75 border border-white/10 px-3.5 py-2.5">
+          <summary class="cursor-pointer list-none text-xs font-bold text-white flex items-center justify-between">
+            <span>Qui peut commander ?</span>
+            <span class="text-amber-300 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+            Vente strictement réservée aux personnes majeures (<strong class="text-white">18+</strong>).
+          </p>
+        </details>
+      </div>
+    </section>
   </main>
+
+  <!-- Scroll to top button -->
+  <button
+    id="scrollToTopBtn"
+    type="button"
+    aria-label="Remonter en haut de la page"
+    title="Remonter en haut"
+    class="fixed bottom-5 right-4 sm:right-6 z-40 w-11 h-11 rounded-full bg-surfaceCard/95 hover:bg-surfaceCard border border-amber-400/50 text-amber-200 shadow-violetGlow flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-200 active:scale-95"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
 
   <!-- Toast notification -->
   <div
@@ -941,10 +1015,32 @@
 
       const normalizedQuery = searchTerm.trim().toLowerCase();
 
+      function getFlavorCategory(name) {
+        const upper = String(name || "").toUpperCase();
+        if (upper.includes("MINT") || upper.includes("MENTHE")) return "mint";
+        if (upper.includes("ICE") || upper.includes("COOL")) return "ice";
+        return "fruit";
+      }
+
+      function getFlavorCategoryBadge(cat) {
+        if (cat === "mint") {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-500/15 text-teal-200 border border-teal-400/30">🌿 Menthe</span>`;
+        }
+        if (cat === "ice") {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/30">❄ Glacé</span>`;
+        }
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-400/30">🍓 Fruité</span>`;
+      }
+
       const filtered = flavorsList.filter((flavor) => {
         const matchesSearch = !normalizedQuery || String(flavor.name || "").toLowerCase().includes(normalizedQuery);
         const matchesStockToggle = !onlyInStock || Boolean(flavor.inStock);
-        const matchesChip = activeFilter === "instock" ? Boolean(flavor.inStock) : true;
+        const cat = getFlavorCategory(flavor.name);
+        let matchesChip = true;
+        if (activeFilter === "instock") matchesChip = Boolean(flavor.inStock);
+        else if (activeFilter === "ice") matchesChip = cat === "ice";
+        else if (activeFilter === "fruit") matchesChip = cat === "fruit";
+        else if (activeFilter === "mint") matchesChip = cat === "mint";
 
         return matchesSearch && matchesStockToggle && matchesChip;
       });
@@ -1036,7 +1132,7 @@
                 <h2 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-snug break-words">
                   ${flavorTitle}
                 </h2>
-                <div>${stockBadge}</div>
+                <div class="flex flex-wrap items-center gap-1.5">${stockBadge}${getFlavorCategoryBadge(getFlavorCategory(flavorTitle))}</div>
               </div>
 
               <div class="xmas-price text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-orange-400 leading-none">
@@ -1585,7 +1681,27 @@
 
       window.addEventListener("scroll", wakeCardMotionLoop, { passive: true });
       window.addEventListener("resize", () => {
-        measureCardDocCenters();
+        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+      if (scrollToTopBtn) {
+        function syncScrollTopBtn() {
+          const y = window.scrollY || window.pageYOffset || 0;
+          if (y > 320) {
+            scrollToTopBtn.classList.remove("opacity-0", "pointer-events-none", "translate-y-2");
+            scrollToTopBtn.classList.add("opacity-100", "translate-y-0");
+          } else {
+            scrollToTopBtn.classList.add("opacity-0", "pointer-events-none", "translate-y-2");
+            scrollToTopBtn.classList.remove("opacity-100", "translate-y-0");
+          }
+        }
+        window.addEventListener("scroll", syncScrollTopBtn, { passive: true });
+        syncScrollTopBtn();
+
+        scrollToTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      measureCardDocCenters();
         wakeCardMotionLoop();
       }, { passive: true });
 
