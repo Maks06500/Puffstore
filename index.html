@@ -288,23 +288,17 @@
       animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
     }
 
-    /* Rock-steady GPU 3D tilt, vertical glide & bright luminous sweep on scroll (zero jitter) */
+    /* Ultra-smooth, zero-jitter GPU glide, scale lift & luminous sweep on scroll */
     .xmas-card {
       --scroll-y: 0px;
-      --scroll-rot-x: 0deg;
-      --scroll-rot-y: 0deg;
       --scroll-scale: 1;
       --sheen-pos: 50%;
       --sheen-alpha: 0.14;
-      transform: perspective(900px) translate3d(0, var(--scroll-y), 0) rotateX(var(--scroll-rot-x)) rotateY(var(--scroll-rot-y)) scale3d(var(--scroll-scale), var(--scroll-scale), 1);
+      transform: translate3d(0, var(--scroll-y), 0) scale(var(--scroll-scale));
       transform-origin: center center;
       touch-action: pan-y;
-      will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transition:
-        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.christmas-theme .xmas-card {
@@ -1424,111 +1418,102 @@
         starsContainer.appendChild(frag);
       }
 
-      // Batch-read geometry once per frame (zero read-write-read layout thrashing = zero tremble)
+      // Zero-reflow scroll motion: cache document Y centers once on layout/resize, compute from scrollY with smooth damping
       const cardMotionState = new WeakMap();
       let cachedCards = [];
+      let cachedDocCenters = [];
       let motionLoopId = null;
       let lastMotionNow = performance.now();
+      let lastScrollY = window.scrollY || window.pageYOffset || 0;
+      let scrollVelocity = 0;
 
-      function refreshCachedCards() {
+      function measureCardDocCenters() {
         cachedCards = Array.from(document.querySelectorAll("#flavorsGrid .xmas-card"));
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        cachedDocCenters = cachedCards.map((card) => {
+          const rect = card.getBoundingClientRect();
+          return rect.top + scrollTop + rect.height * 0.5;
+        });
       }
 
-      function computeTargetFromCenter(centerY, idx, vh) {
-        const normPos = Math.max(-1.25, Math.min(1.25, (centerY - vh * 0.5) / (vh * 0.52)));
-
-        // Strong & smooth 3D perspective tilt + subtle column yaw + vertical glide & center lift
-        const targetRotX = -normPos * 10.5;
-        const colSign = (idx % 3 === 0) ? -1 : (idx % 3 === 2) ? 1 : 0;
-        const targetRotY = colSign * (1 - Math.min(1, Math.abs(normPos))) * 2.8;
+      function computeSmoothCardTargets(docCenterY, idx, scrollTop, vh, vel) {
+        const viewportCenterY = docCenterY - scrollTop;
+        const normPos = Math.max(-1.25, Math.min(1.25, (viewportCenterY - vh * 0.5) / (vh * 0.54)));
 
         const absNorm = Math.abs(normPos);
-        const edgeFactor = absNorm > 0.14 ? Math.min(1, (absNorm - 0.14) / 0.88) : 0;
+        const edgeFactor = absNorm > 0.12 ? Math.min(1, (absNorm - 0.12) / 0.9) : 0;
         const smoothEdge = edgeFactor * edgeFactor * (3 - 2 * edgeFactor);
         const centerBoost = Math.max(0, 1 - absNorm * 1.15);
         const smoothCenter = centerBoost * centerBoost * (3 - 2 * centerBoost);
 
-        const targetY = normPos >= 0 ? smoothEdge * 32 : -smoothEdge * 28;
-        const targetScale = 1 + smoothCenter * 0.02 - smoothEdge * 0.032;
-        const targetSheen = Math.max(10, Math.min(90, 50 - normPos * 38));
-        const targetSheenAlpha = 0.09 + smoothCenter * 0.16;
+        // Strong & silky vertical glide + velocity surge + subtle center lift (no 3D plane text shimmer)
+        const velSurge = Math.max(-14, Math.min(14, -vel * 0.012));
+        const targetY = (normPos >= 0 ? smoothEdge * 34 : -smoothEdge * 30) + velSurge;
+        const targetScale = 1 + smoothCenter * 0.026 - smoothEdge * 0.035;
+        const targetSheen = Math.max(10, Math.min(90, 50 - normPos * 40));
+        const targetSheenAlpha = 0.09 + smoothCenter * 0.17;
 
-        return { targetY, targetRotX, targetRotY, targetScale, targetSheen, targetSheenAlpha };
+        return { targetY, targetScale, targetSheen, targetSheenAlpha };
       }
 
       function tickCardMotionLoop(now = performance.now()) {
         const dt = Math.min(0.033, Math.max(0.001, (now - lastMotionNow) / 1000));
         lastMotionNow = now;
+
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const instantVel = (scrollTop - lastScrollY) / dt;
+        lastScrollY = scrollTop;
+        scrollVelocity += (instantVel - scrollVelocity) * Math.min(1, dt * 14);
+
         const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-        const alphaStep = 1 - Math.exp(-20 * dt);
+        // Critically smooth exponential response (~16/s) so motion is strong, liquid & completely free of jitter
+        const alphaStep = 1 - Math.exp(-16 * dt);
         let anyMoving = false;
 
-        // 1) Read all rects first in a single batch so style writes never invalidate layout mid-loop
-        const centers = new Array(cachedCards.length);
-        for (let i = 0; i < cachedCards.length; i++) {
-          const rect = cachedCards[i].getBoundingClientRect();
-          centers[i] = rect.top + rect.height * 0.5;
-        }
-
-        // 2) Interpolate & write CSS variables cleanly
         for (let i = 0; i < cachedCards.length; i++) {
           const card = cachedCards[i];
-          const { targetY, targetRotX, targetRotY, targetScale, targetSheen, targetSheenAlpha } =
-            computeTargetFromCenter(centers[i], i, vh);
+          const docCenter = cachedDocCenters[i];
+          if (docCenter === undefined) continue;
+
+          const { targetY, targetScale, targetSheen, targetSheenAlpha } =
+            computeSmoothCardTargets(docCenter, i, scrollTop, vh, scrollVelocity);
 
           let st = cardMotionState.get(card);
           if (!st) {
-            st = {
-              y: targetY,
-              rotX: targetRotX,
-              rotY: targetRotY,
-              scale: targetScale,
-              sheen: targetSheen,
-              sheenAlpha: targetSheenAlpha
-            };
+            st = { y: targetY, scale: targetScale, sheen: targetSheen, sheenAlpha: targetSheenAlpha };
             cardMotionState.set(card, st);
           }
 
           const dy = targetY - st.y;
-          const drx = targetRotX - st.rotX;
-          const dry = targetRotY - st.rotY;
           const ds = targetScale - st.scale;
           const dh = targetSheen - st.sheen;
           const dha = targetSheenAlpha - st.sheenAlpha;
 
           if (
-            Math.abs(dy) > 0.04 ||
-            Math.abs(drx) > 0.02 ||
-            Math.abs(dry) > 0.02 ||
-            Math.abs(ds) > 0.0004 ||
-            Math.abs(dh) > 0.1 ||
+            Math.abs(dy) > 0.05 ||
+            Math.abs(ds) > 0.0005 ||
+            Math.abs(dh) > 0.12 ||
             Math.abs(dha) > 0.003
           ) {
             st.y += dy * alphaStep;
-            st.rotX += drx * alphaStep;
-            st.rotY += dry * alphaStep;
             st.scale += ds * alphaStep;
             st.sheen += dh * alphaStep;
             st.sheenAlpha += dha * alphaStep;
             anyMoving = true;
           } else {
             st.y = targetY;
-            st.rotX = targetRotX;
-            st.rotY = targetRotY;
             st.scale = targetScale;
             st.sheen = targetSheen;
             st.sheenAlpha = targetSheenAlpha;
           }
 
-          card.style.setProperty("--scroll-y", `${st.y.toFixed(1)}px`);
-          card.style.setProperty("--scroll-rot-x", `${st.rotX.toFixed(1)}deg`);
-          card.style.setProperty("--scroll-rot-y", `${st.rotY.toFixed(1)}deg`);
-          card.style.setProperty("--scroll-scale", st.scale.toFixed(3));
-          card.style.setProperty("--sheen-pos", `${st.sheen.toFixed(0)}%`);
-          card.style.setProperty("--sheen-alpha", Math.max(0.06, Math.min(0.28, st.sheenAlpha)).toFixed(2));
+          card.style.setProperty("--scroll-y", `${st.y.toFixed(2)}px`);
+          card.style.setProperty("--scroll-scale", st.scale.toFixed(4));
+          card.style.setProperty("--sheen-pos", `${st.sheen.toFixed(1)}%`);
+          card.style.setProperty("--sheen-alpha", Math.max(0.06, Math.min(0.28, st.sheenAlpha)).toFixed(3));
         }
 
-        if (anyMoving) {
+        if (anyMoving || Math.abs(scrollVelocity) > 2) {
           motionLoopId = requestAnimationFrame(tickCardMotionLoop);
         } else {
           motionLoopId = null;
@@ -1543,16 +1528,21 @@
       }
 
       window.addEventListener("scroll", wakeCardMotionLoop, { passive: true });
-      window.addEventListener("resize", wakeCardMotionLoop, { passive: true });
+      window.addEventListener("resize", () => {
+        measureCardDocCenters();
+        wakeCardMotionLoop();
+      }, { passive: true });
 
       const originalRenderGrid = renderGrid;
       renderGrid = function () {
         originalRenderGrid();
-        refreshCachedCards();
-        wakeCardMotionLoop();
+        requestAnimationFrame(() => {
+          measureCardDocCenters();
+          wakeCardMotionLoop();
+        });
       };
 
-      refreshCachedCards();
+      measureCardDocCenters();
 
       renderGrid();
     });
