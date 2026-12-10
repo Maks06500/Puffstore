@@ -671,8 +671,15 @@
         </div>
       </div>
 
-      <!-- Install App, Instagram & Lock/Manage buttons -->
+      <!-- Top Live Shop Status Pill + Instagram & Lock/Manage buttons -->
       <div class="flex items-center gap-2 shrink-0">
+        <span
+          id="headerShopStatusPill"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] sm:text-xs font-black tracking-wide shrink-0"
+        >
+          <span id="headerShopStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="headerShopStatusText">OUVERT</span>
+        </span>
         <a
           id="headerInstaLink"
           href="https://instagram.com/puff.06k5"
@@ -699,6 +706,25 @@
       </div>
     </div>
   </header>
+
+  <!-- Top Shop Open / Closed Bar (Right at the top of the page) -->
+  <div id="shopStatusBanner" class="relative z-20 bg-emerald-950/95 border-b border-emerald-400/45 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span id="shopStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <div>
+          <span id="shopStatusBadge" class="font-black uppercase tracking-wider text-emerald-300">BOUTIQUE OUVERTE</span>
+          <span class="text-slate-500 mx-1.5">•</span>
+          <span id="shopStatusMessage" class="text-slate-100 font-medium text-xs sm:text-sm">
+            Commandes ouvertes en DM sur <strong class="text-white">@puff.06k5</strong> (Menton • Monaco • Carnolès).
+          </span>
+        </div>
+      </div>
+      <span id="shopStatusTag" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-extrabold text-xs">
+        🟢 Ouvert aux commandes
+      </span>
+    </div>
+  </div>
 
   <!-- Top Reminder Banner -->
   <div class="relative z-20 bg-gradient-to-r from-emerald-950/90 via-slate-900/95 to-amber-950/90 border-b border-emerald-400/25">
@@ -872,23 +898,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Shop Open / Closed Banner -->
-    <div id="shopStatusBanner" class="xmas-panel rounded-2xl bg-surfaceCard/95 border border-emerald-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-      <div class="flex items-center gap-2.5">
-        <span id="shopStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <div>
-          <span id="shopStatusBadge" class="font-extrabold uppercase tracking-wider text-emerald-300">OUVERT</span>
-          <span class="text-slate-500 mx-1.5">•</span>
-          <span id="shopStatusMessage" class="text-slate-200 font-medium">
-            Commandes ouvertes en DM sur <strong class="text-white">@puff.06k5</strong> (Menton • Monaco • Carnolès).
-          </span>
-        </div>
-      </div>
-      <span id="shopStatusTag" class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-bold text-[11px]">
-        🟢 Disponible
-      </span>
-    </div>
 
     <!-- Delivery Zones & Cash Payment Banner -->
     <div id="deliveryBanner" class="xmas-panel xmas-delivery-snow rounded-2xl bg-surfaceCard/90 border border-surfaceBorder px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
@@ -1360,21 +1369,36 @@
       const badge = document.getElementById("shopStatusBadge");
       const msg = document.getElementById("shopStatusMessage");
       const tag = document.getElementById("shopStatusTag");
+      const headerPill = document.getElementById("headerShopStatusPill");
+      const headerDot = document.getElementById("headerShopStatusDot");
+      const headerText = document.getElementById("headerShopStatusText");
       const topBtn = document.getElementById("toggleShopStatusBtn");
       const openBtn = document.getElementById("setShopOpenBtn");
       const closedBtn = document.getElementById("setShopClosedBtn");
       const adminDesc = document.getElementById("adminShopStatusDesc");
 
+      if (headerPill) {
+        headerPill.className = closed
+          ? "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] sm:text-xs font-black tracking-wide shrink-0"
+          : "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] sm:text-xs font-black tracking-wide shrink-0";
+      }
+      if (headerDot) {
+        headerDot.className = closed ? "w-2 h-2 rounded-full bg-rose-400" : "w-2 h-2 rounded-full bg-emerald-400";
+      }
+      if (headerText) {
+        headerText.textContent = closed ? "FERMÉ" : "OUVERT";
+      }
       if (banner) {
-        banner.classList.toggle("border-emerald-400/35", !closed);
-        banner.classList.toggle("border-rose-500/45", closed);
+        banner.className = closed
+          ? "relative z-20 bg-rose-950/95 border-b border-rose-400/45 transition-colors"
+          : "relative z-20 bg-emerald-950/95 border-b border-emerald-400/45 transition-colors";
       }
       if (dot) {
         dot.classList.toggle("bg-emerald-400", !closed);
-        dot.classList.toggle("bg-rose-500", closed);
+        dot.classList.toggle("bg-rose-400", closed);
       }
       if (badge) {
-        badge.textContent = closed ? "FERMÉ" : "OUVERT";
+        badge.textContent = closed ? "BOUTIQUE FERMÉE" : "BOUTIQUE OUVERTE";
         badge.classList.toggle("text-emerald-300", !closed);
         badge.classList.toggle("text-rose-300", closed);
       }
@@ -1384,10 +1408,10 @@
           : 'Commandes ouvertes en DM sur <strong class="text-white">@puff.06k5</strong> (Menton • Monaco • Carnolès).';
       }
       if (tag) {
-        tag.textContent = closed ? "🔴 Fermé" : "🟢 Disponible";
+        tag.textContent = closed ? "🔴 Fermé aux commandes" : "🟢 Ouvert aux commandes";
         tag.className = closed
-          ? "px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/40 text-rose-200 font-bold text-[11px]"
-          : "px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-bold text-[11px]";
+          ? "px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/45 text-rose-200 font-extrabold text-xs"
+          : "px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-extrabold text-xs";
       }
       if (topBtn) {
         topBtn.textContent = closed ? "🔴 Statut : FERMÉ" : "🟢 Statut : OUVERT";
