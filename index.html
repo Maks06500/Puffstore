@@ -137,6 +137,24 @@
       box-shadow: 0 0 28px -6px rgba(239, 68, 68, 0.35), 0 0 20px -8px rgba(16, 185, 129, 0.35);
     }
 
+    /* Snow cap directly on top of the delivery border */
+    body.christmas-theme .xmas-delivery-snow {
+      position: relative;
+    }
+
+    body.christmas-theme .xmas-delivery-snow::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 16px;
+      right: 16px;
+      height: 15px;
+      pointer-events: none;
+      background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowEdge' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23f0f9ff'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15 L600 16 L0 16 Z' fill='url(%23snowEdge)'/%3E%3Cpath d='M0 15 C14 15, 22 8, 42 8 C60 8, 72 12, 94 12 C118 12, 132 4, 160 4 C188 4, 204 11, 232 11 C256 11, 272 6, 298 6 C324 6, 340 12, 368 12 C392 12, 408 5, 434 5 C460 5, 476 11, 502 11 C526 11, 542 6, 566 7 C582 8, 590 15, 600 15' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+      filter: drop-shadow(0 1px 4px rgba(125, 211, 252, 0.4));
+      z-index: 3;
+    }
+
     /* Snow cap positioned directly on top of the card's upper border between the rounded corners */
     body.christmas-theme .xmas-card::before {
       content: "";
@@ -444,7 +462,7 @@
     </section>
 
     <!-- Delivery Zones Banner -->
-    <div class="xmas-panel rounded-2xl bg-surfaceCard/90 border border-surfaceBorder px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+    <div id="deliveryBanner" class="xmas-panel xmas-delivery-snow rounded-2xl bg-surfaceCard/90 border border-surfaceBorder px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
       <div class="flex items-center gap-2">
         <span class="text-emerald-300 font-bold">📍 Livraison locale :</span>
         <span class="font-semibold text-white">Menton • Monaco • Carnolès</span>
@@ -1084,15 +1102,16 @@
             }
 
             snowCtx.save();
-            snowCtx.globalAlpha = p.alpha;
             if (p.icon) {
-              snowCtx.font = `${p.size}px Apple Color Emoji, Segoe UI Emoji, sans-serif`;
+              snowCtx.globalAlpha = Math.min(0.22, p.alpha * 0.28);
+              snowCtx.font = `${Math.max(12, p.size - 2)}px Apple Color Emoji, Segoe UI Emoji, sans-serif`;
               snowCtx.textAlign = "center";
               snowCtx.textBaseline = "middle";
               snowCtx.translate(drawX, p.y);
               snowCtx.rotate(p.angle * 0.25);
               snowCtx.fillText(p.icon, 0, 0);
             } else {
+              snowCtx.globalAlpha = p.alpha;
               const grad = snowCtx.createRadialGradient(drawX, p.y, 0.2, drawX, p.y, p.r * 1.5);
               grad.addColorStop(0, "#ffffff");
               grad.addColorStop(0.65, "rgba(240, 249, 255, 0.92)");
