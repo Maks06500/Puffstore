@@ -288,18 +288,27 @@
       animation: twinkleStar var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
     }
 
-    /* Continuous & directional scroll motion on puff cards (frame-rate independent ultra-smooth glide) */
+    /* Stylish 3D perspective glide + subtle luminous sweep on scroll */
     .xmas-card {
       --scroll-y: 0px;
+      --scroll-rot-x: 0deg;
       --scroll-scale: 1;
       --scroll-opacity: 1;
-      transform: translate3d(0, var(--scroll-y), 0) scale(var(--scroll-scale));
+      --sheen-pos: 50%;
+      transform: perspective(920px) translate3d(0, var(--scroll-y), 0) rotateX(var(--scroll-rot-x)) scale(var(--scroll-scale));
       opacity: var(--scroll-opacity);
+      transform-origin: center center;
       will-change: transform, opacity;
       backface-visibility: hidden;
       transition:
         border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.christmas-theme .xmas-card {
+      background-image:
+        radial-gradient(circle at var(--sheen-pos, 50%) 18%, rgba(254, 240, 138, 0.11), transparent 52%),
+        linear-gradient(165deg, rgba(15, 26, 36, 0.94) 0%, rgba(22, 16, 28, 0.94) 100%);
     }
   </style>
 </head>
@@ -1413,7 +1422,7 @@
         starsContainer.appendChild(frag);
       }
 
-      // Frame-rate independent damped scroll-linked motion on cards (60Hz & 120Hz ultra-smooth)
+      // Stylish 3D tilt + vertical glide + dynamic sheen on scroll (60Hz & 120Hz smooth)
       const cardMotionState = new WeakMap();
       let cachedCards = [];
       let motionLoopId = null;
@@ -1426,64 +1435,70 @@
       function computeTargetCardMotion(card, vh) {
         const rect = card.getBoundingClientRect();
         const centerY = rect.top + rect.height * 0.5;
-        const normPos = (centerY - vh * 0.5) / (vh * 0.56);
+        const normPos = Math.max(-1.25, Math.min(1.25, (centerY - vh * 0.5) / (vh * 0.55)));
 
-        let targetY = 0;
-        let targetScale = 1;
-        let targetAlpha = 1;
+        // Subtle perspective tilt & smooth lift near viewport edges
+        const targetRotX = (-normPos * 5.2);
+        const absNorm = Math.abs(normPos);
+        const edgeFactor = absNorm > 0.22 ? Math.min(1, (absNorm - 0.22) / 0.95) : 0;
+        const smoothEdge = edgeFactor * edgeFactor * (3 - 2 * edgeFactor);
 
-        if (normPos > 0.22) {
-          const t = Math.min(1, (normPos - 0.22) / 0.95);
-          const smooth = t * t * (3 - 2 * t);
-          targetY = smooth * 20;
-          targetScale = 1 - smooth * 0.022;
-          targetAlpha = 1 - smooth * 0.36;
-        } else if (normPos < -0.25) {
-          const t = Math.min(1, (-0.25 - normPos) / 0.95);
-          const smooth = t * t * (3 - 2 * t);
-          targetY = -smooth * 18;
-          targetScale = 1 - smooth * 0.02;
-          targetAlpha = 1 - smooth * 0.34;
-        }
+        const targetY = normPos >= 0 ? smoothEdge * 18 : -smoothEdge * 16;
+        const targetScale = 1 - smoothEdge * 0.02;
+        const targetAlpha = 1 - smoothEdge * 0.28;
+        const targetSheen = Math.max(15, Math.min(85, 50 - normPos * 28));
 
-        return { targetY, targetScale, targetAlpha };
+        return { targetY, targetRotX, targetScale, targetAlpha, targetSheen };
       }
 
       function tickCardMotionLoop(now = performance.now()) {
         const dt = Math.min(0.033, Math.max(0.001, (now - lastMotionNow) / 1000));
         lastMotionNow = now;
         const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-        // Frame-rate independent exponential damping (damping rate ~11/s -> silky glide on both 60Hz & 120Hz)
-        const alphaStep = 1 - Math.exp(-11 * dt);
+        const alphaStep = 1 - Math.exp(-12 * dt);
         let anyMoving = false;
 
         for (let i = 0; i < cachedCards.length; i++) {
           const card = cachedCards[i];
-          const { targetY, targetScale, targetAlpha } = computeTargetCardMotion(card, vh);
+          const { targetY, targetRotX, targetScale, targetAlpha, targetSheen } = computeTargetCardMotion(card, vh);
           let st = cardMotionState.get(card);
           if (!st) {
-            st = { y: targetY, scale: targetScale, alpha: targetAlpha };
+            st = { y: targetY, rotX: targetRotX, scale: targetScale, alpha: targetAlpha, sheen: targetSheen };
             cardMotionState.set(card, st);
           }
 
           const dy = targetY - st.y;
+          const dr = targetRotX - st.rotX;
           const ds = targetScale - st.scale;
           const da = targetAlpha - st.alpha;
+          const dh = targetSheen - st.sheen;
 
-          if (Math.abs(dy) > 0.04 || Math.abs(ds) > 0.0004 || Math.abs(da) > 0.003) {
+          if (
+            Math.abs(dy) > 0.04 ||
+            Math.abs(dr) > 0.02 ||
+            Math.abs(ds) > 0.0004 ||
+            Math.abs(da) > 0.003 ||
+            Math.abs(dh) > 0.1
+          ) {
             st.y += dy * alphaStep;
+            st.rotX += dr * alphaStep;
             st.scale += ds * alphaStep;
             st.alpha += da * alphaStep;
+            st.sheen += dh * alphaStep;
             anyMoving = true;
           } else {
             st.y = targetY;
+            st.rotX = targetRotX;
             st.scale = targetScale;
             st.alpha = targetAlpha;
+            st.sheen = targetSheen;
           }
 
           card.style.setProperty("--scroll-y", `${st.y.toFixed(2)}px`);
+          card.style.setProperty("--scroll-rot-x", `${st.rotX.toFixed(2)}deg`);
           card.style.setProperty("--scroll-scale", st.scale.toFixed(4));
-          card.style.setProperty("--scroll-opacity", Math.max(0.5, Math.min(1, st.alpha)).toFixed(3));
+          card.style.setProperty("--scroll-opacity", Math.max(0.62, Math.min(1, st.alpha)).toFixed(3));
+          card.style.setProperty("--sheen-pos", `${st.sheen.toFixed(1)}%`);
         }
 
         if (anyMoving) {
