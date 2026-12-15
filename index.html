@@ -280,6 +280,7 @@
     .-translate-y-1\/2 { transform: translateY(-50%); }
     .translate-y-0 { transform: translateY(0); }
     .translate-y-2 { transform: translateY(0.5rem); }
+    .translate-x-full { transform: translateX(100%); }
     .transition, .transition-all, .transition-colors, .transition-opacity, .transition-transform { transition-duration: 150ms; transition-timing-function: ease-out; }
     .duration-200 { transition-duration: 200ms; }
     .active\:scale-95:active { transform: scale(0.95); }
@@ -700,24 +701,12 @@
         </div>
       </div>
 
-      <!-- Install App, Instagram & Lock/Manage buttons -->
+      <!-- Boutons propres + Menu latéral (3 traits) -->
       <div class="flex items-center gap-2 shrink-0">
-        <a
-          id="headerInstaLink"
-          href="https://instagram.com/puff.06k5"
-          data-insta-link="true"
-          class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-xs font-bold text-white shadow-amberGlow transition flex items-center gap-1.5 active:scale-95"
-        >
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-          <span>@puff.06k5</span>
-        </a>
-
         <button
           id="openAccountModalBtn"
           type="button"
-          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95"
+          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-100 transition flex items-center gap-1.5 active:scale-95 whitespace-nowrap"
           title="Compte / Connexion"
         >
           <span id="accountBadgeDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
@@ -727,7 +716,7 @@
         <button
           id="openTicketsBtn"
           type="button"
-          class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-semibold text-emerald-200 transition flex items-center gap-1.5 active:scale-95"
+          class="hidden sm:flex px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-semibold text-emerald-200 transition items-center gap-1.5 active:scale-95 whitespace-nowrap"
           title="Tickets / Chat en direct"
         >
           <span>Tickets</span>
@@ -735,20 +724,119 @@
         </button>
 
         <button
-          id="lockManageBtn"
+          id="openSideMenuBtn"
           type="button"
-          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95"
-          title="Gérer"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-100 transition active:scale-95 flex items-center justify-center shrink-0 relative"
+          title="Menu"
         >
-          <svg id="lockIconSvg" class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <span id="manageBtnText" class="hidden sm:inline">Gérer</span>
-          <span id="ordersBadgeCount" class="hidden px-1.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-400/40 text-[10px] font-extrabold text-orange-200">0</span>
+          <span id="ordersBadgeCount" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-orange-500 border border-voidBg text-[10px] font-extrabold text-white">0</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Menu latéral (3 traits) -->
+  <div id="sideNavOverlay" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm"></div>
+  <aside
+    id="sideNavDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-72 max-w-[85vw] translate-x-full transition-transform duration-200 bg-surfaceCard border-l border-purple-500/40 p-5 flex flex-col justify-between shadow-violetGlow"
+    aria-label="Menu principal"
+  >
+    <div class="space-y-5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="drawerAccountDot" class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
+          <div class="min-w-0">
+            <p id="drawerAccountStatus" class="text-sm font-extrabold text-white truncate">Invité</p>
+            <p id="drawerAccountRoleLabel" class="text-[11px] text-slate-400 truncate">Non connecté</p>
+          </div>
+        </div>
+        <button
+          id="closeSideMenuBtn"
+          type="button"
+          aria-label="Fermer le menu"
+          class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 hover:text-white"
+        >
+          ✕
+        </button>
+      </div>
+
+      <nav class="space-y-2.5">
+        <button
+          id="drawerLoginBtn"
+          type="button"
+          class="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-left text-xs font-extrabold text-white shadow-amberGlow transition flex items-center justify-between active:scale-95"
+        >
+          <span>Se connecter</span>
+          <span>→</span>
+        </button>
+
+        <button
+          id="drawerRegisterBtn"
+          type="button"
+          class="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-left text-xs font-bold text-slate-100 transition flex items-center justify-between active:scale-95"
+        >
+          <span>S'inscrire (Créer un compte)</span>
+          <span>+</span>
+        </button>
+
+        <button
+          id="drawerTicketsBtn"
+          type="button"
+          class="w-full px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-left text-xs font-bold text-emerald-200 transition flex items-center justify-between active:scale-95"
+        >
+          <span>Tickets & Chat en direct</span>
+          <span id="drawerTicketsCount" class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-[10px] font-extrabold text-emerald-100">0</span>
+        </button>
+
+        <a
+          id="headerInstaLink"
+          href="https://instagram.com/puff.06k5"
+          data-insta-link="true"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-left text-xs font-bold text-slate-100 transition flex items-center justify-between active:scale-95"
+        >
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-fuchsia-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Instagram @puff.06k5</span>
+          </span>
+          <span>↗</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-white/10 space-y-2.5">
+      <button
+        id="lockManageBtn"
+        type="button"
+        class="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-left text-xs font-semibold text-orange-300 transition flex items-center justify-between active:scale-95"
+      >
+        <span class="flex items-center gap-2">
+          <svg id="lockIconSvg" class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="manageBtnText">Gérer</span>
+        </span>
+        <span class="text-[11px] text-slate-400">Fondateur</span>
+      </button>
+
+      <button
+        id="drawerLogoutBtn"
+        type="button"
+        class="hidden w-full px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-left text-xs font-bold text-rose-200 transition active:scale-95"
+      >
+        Se déconnecter
+      </button>
+    </div>
+  </aside>
 
   <!-- Top Reminder Banner -->
   <div class="relative z-20 bg-gradient-to-r from-emerald-950/90 via-slate-900/95 to-amber-950/90 border-b border-emerald-400/25">
@@ -2030,6 +2118,34 @@
         isAdminUnlocked = false;
         closeAdminDrawer();
       }
+      const dDot = document.getElementById("drawerAccountDot");
+      const dStatus = document.getElementById("drawerAccountStatus");
+      const dRole = document.getElementById("drawerAccountRoleLabel");
+      const dTickets = document.getElementById("drawerTicketsCount");
+      const dLogout = document.getElementById("drawerLogoutBtn");
+
+      if (dStatus) {
+        dStatus.textContent = currentUserSession ? currentUserSession.username : "Invité";
+      }
+      if (dRole) {
+        dRole.textContent = currentUserSession
+          ? (isFounderSession() ? "Rôle : Fondateur" : "Rôle : Membre")
+          : "Non connecté";
+      }
+      if (dDot) {
+        dDot.className = currentUserSession
+          ? (isFounderSession()
+              ? "w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"
+              : "w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0")
+          : "w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0";
+      }
+      if (dTickets) {
+        dTickets.textContent = String(getVisibleTicketsForSession().length);
+      }
+      if (dLogout) {
+        dLogout.classList.toggle("hidden", !currentUserSession);
+      }
+
       updateManageButtonState();
       updateOrdersBadges();
     }
@@ -4159,6 +4275,71 @@
           accountAuthModal.classList.add("hidden");
           accountAuthModal.classList.remove("flex");
         }
+      }
+
+      const sideNavDrawer = document.getElementById("sideNavDrawer");
+      const sideNavOverlay = document.getElementById("sideNavOverlay");
+      const openSideMenuBtn = document.getElementById("openSideMenuBtn");
+      const closeSideMenuBtn = document.getElementById("closeSideMenuBtn");
+      const drawerLoginBtn = document.getElementById("drawerLoginBtn");
+      const drawerRegisterBtn = document.getElementById("drawerRegisterBtn");
+      const drawerTicketsBtn = document.getElementById("drawerTicketsBtn");
+      const drawerLogoutBtn = document.getElementById("drawerLogoutBtn");
+
+      function openSideMenu() {
+        syncAccountAndTicketsUI();
+        if (!sideNavDrawer || !sideNavOverlay) return;
+        sideNavOverlay.classList.remove("hidden");
+        sideNavDrawer.classList.remove("translate-x-full");
+        if (openSideMenuBtn) openSideMenuBtn.setAttribute("aria-expanded", "true");
+      }
+
+      function closeSideMenu() {
+        if (!sideNavDrawer || !sideNavOverlay) return;
+        sideNavDrawer.classList.add("translate-x-full");
+        sideNavOverlay.classList.add("hidden");
+        if (openSideMenuBtn) openSideMenuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      if (openSideMenuBtn) openSideMenuBtn.addEventListener("click", openSideMenu);
+      if (closeSideMenuBtn) closeSideMenuBtn.addEventListener("click", closeSideMenu);
+      if (sideNavOverlay) sideNavOverlay.addEventListener("click", closeSideMenu);
+
+      if (drawerLoginBtn) {
+        drawerLoginBtn.addEventListener("click", () => {
+          closeSideMenu();
+          setAuthMode("login");
+          openAccountModal();
+        });
+      }
+
+      if (drawerRegisterBtn) {
+        drawerRegisterBtn.addEventListener("click", () => {
+          closeSideMenu();
+          setAuthMode("register");
+          openAccountModal();
+        });
+      }
+
+      if (drawerTicketsBtn) {
+        drawerTicketsBtn.addEventListener("click", () => {
+          closeSideMenu();
+          const tBtn = document.getElementById("openTicketsBtn");
+          if (tBtn) tBtn.click();
+        });
+      }
+
+      if (drawerLogoutBtn) {
+        drawerLogoutBtn.addEventListener("click", () => {
+          closeSideMenu();
+          if (logoutAccountBtn) logoutAccountBtn.click();
+        });
+      }
+
+      if (lockManageBtn) {
+        lockManageBtn.addEventListener("click", () => {
+          closeSideMenu();
+        });
       }
 
       if (openAccountModalBtn) openAccountModalBtn.addEventListener("click", openAccountModal);
