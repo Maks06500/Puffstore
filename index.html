@@ -1723,7 +1723,9 @@
     const SESSION_STORAGE_KEY = "jnr_falcon_18k_active_session_v1";
     const TICKETS_STORAGE_KEY = "jnr_falcon_18k_tickets_v1";
     const CLOUD_BIN_ID_KEY = "jnr_falcon_18k_cloud_bin_id_v1";
+    const CLOUD_OBJ_ID_KEY = "jnr_falcon_18k_cloud_obj_id_v1";
     const CLOUD_API_BASE = "https://api.npoint.io/bins";
+    const RESTFUL_API_BASE = "https://api.restful-api.dev/objects";
     const SHARED_SYNC_ROOM_KEY = "puffstore-06k5-jnr18k-sync-v1";
     const DEFAULT_MAP_COORDS = { lat: 43.7745, lng: 7.5026, zoom: 14 };
 
@@ -1739,6 +1741,7 @@
     let onlyInStock = false;
     let isAdminUnlocked = false;
     let cloudBinId = null;
+    let cloudObjId = null;
     let cloudSyncInFlight = false;
     let pendingPushAfterSync = false;
     let lastCloudSyncStatus = "Local";
@@ -1848,11 +1851,77 @@
       };
     }
 
+    function getSavedCloudObjId() {
+      if (cloudObjId) return cloudObjId;
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const fromUrl = params.get("syncId") || params.get("syncBin") || params.get("ordersBin");
+        if (fromUrl && /^[a-zA-Z0-9_-]{4,64}$/.test(fromUrl.trim())) {
+          cloudObjId = fromUrl.trim();
+          localStorage.setItem(CLOUD_OBJ_ID_KEY, cloudObjId);
+          return cloudObjId;
+        }
+      } catch (e) {}
+      try {
+        const saved = localStorage.getItem(CLOUD_OBJ_ID_KEY);
+        if (saved && /^[a-zA-Z0-9_-]{4,64}$/.test(saved.trim())) {
+          cloudObjId = saved.trim();
+          return cloudObjId;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function setSavedCloudObjId(id) {
+      if (!id) return;
+      cloudObjId = String(id).trim();
+      try {
+        localStorage.setItem(CLOUD_OBJ_ID_KEY, cloudObjId);
+      } catch (e) {}
+    }
+
     async function writeSharedRoomCloud(payload) {
       const roomSlug = getSharedRoomSlug();
+      const existingObjId = getSavedCloudObjId();
+
+      // 1) Try restful-api.dev (supports full JSON POST/PUT/GET with CORS)
+      try {
+        if (existingObjId) {
+          const putRes = await fetch(`${RESTFUL_API_BASE}/${encodeURIComponent(existingObjId)}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: roomSlug,
+              data: payload
+            })
+          });
+          if (putRes.ok) {
+            lastCloudSyncStatus = "En ligne";
+            return true;
+          }
+        }
+        const postRes = await fetch(RESTFUL_API_BASE, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: roomSlug,
+            data: payload
+          })
+        });
+        if (postRes.ok) {
+          const created = await postRes.json();
+          if (created && created.id) {
+            setSavedCloudObjId(created.id);
+          }
+          lastCloudSyncStatus = "En ligne";
+          return true;
+        }
+      } catch (e) {}
+
+      // 2) Fallback to kvdb / textdb
       const endpoints = [
-        { url: `https://textdb.dev/${encodeURIComponent(roomSlug)}`, method: "POST", isText: true },
-        { url: `https://kvdb.io/A9xK2mP7/${encodeURIComponent(roomSlug)}`, method: "POST", isText: false }
+        { url: `https://kvdb.io/A9xK2mP7/${encodeURIComponent(roomSlug)}`, method: "POST", isText: false },
+        { url: `https://textdb.dev/${encodeURIComponent(roomSlug)}`, method: "POST", isText: true }
       ];
       for (let i = 0; i < endpoints.length; i++) {
         const ep = endpoints[i];
@@ -1874,9 +1943,50 @@
 
     async function readSharedRoomCloud() {
       const roomSlug = getSharedRoomSlug();
+      const existingObjId = getSavedCloudObjId();
+
+      // 1) Read from restful-api.dev by saved ID or by listing matching room name
+      try {
+        if (existingObjId) {
+          const res = await fetch(`${RESTFUL_API_BASE}/${encodeURIComponent(existingObjId)}?t=${Date.now()}`, {
+            cache: "no-store"
+          });
+          if (res.ok) {
+            const obj = await res.json();
+            const d = obj && obj.data ? obj.data : null;
+            if (d && (Array.isArray(d.orders) || Array.isArray(d.tickets) || Array.isArray(d.accounts))) {
+              lastCloudSyncStatus = "En ligne";
+              return d;
+            }
+          }
+        }
+
+        const listRes = await fetch(`${RESTFUL_API_BASE}?t=${Date.now()}`, { cache: "no-store" });
+        if (listRes.ok) {
+          const items = await listRes.json();
+          if (Array.isArray(items)) {
+            const matches = items.filter((it) => it && it.name === roomSlug && it.data);
+            if (matches.length > 0) {
+              // Pick most recently updated room object
+              matches.sort((a, b) => Number((b.data && b.data.updatedAt) || 0) - Number((a.data && a.data.updatedAt) || 0));
+              const best = matches[0];
+              if (best.id) {
+                setSavedCloudObjId(best.id);
+              }
+              const d = best.data;
+              if (d && (Array.isArray(d.orders) || Array.isArray(d.tickets) || Array.isArray(d.accounts))) {
+                lastCloudSyncStatus = "En ligne";
+                return d;
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      // 2) Fallback read from kvdb / textdb
       const readUrls = [
-        `https://textdb.dev/${encodeURIComponent(roomSlug)}?t=${Date.now()}`,
-        `https://kvdb.io/A9xK2mP7/${encodeURIComponent(roomSlug)}?t=${Date.now()}`
+        `https://kvdb.io/A9xK2mP7/${encodeURIComponent(roomSlug)}?t=${Date.now()}`,
+        `https://textdb.dev/${encodeURIComponent(roomSlug)}?t=${Date.now()}`
       ];
       for (let i = 0; i < readUrls.length; i++) {
         try {
@@ -2485,6 +2595,7 @@
         modal.scrollTop = 0;
       }
       renderClientOrderChatModal();
+      pullOrdersFromCloud();
     }
 
     function closeClientOrderChat() {
@@ -3056,6 +3167,7 @@
       updateManageButtonState();
       renderAdminOrders();
       renderGrid();
+      pullOrdersFromCloud();
       if (typeof window.__refreshCardScrollMotion === "function") {
         requestAnimationFrame(window.__refreshCardScrollMotion);
       }
@@ -3093,7 +3205,7 @@
         if (!document.hidden) {
           pullOrdersFromCloud();
         }
-      }, 1500);
+      }, 1000);
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
           pullOrdersFromCloud();
