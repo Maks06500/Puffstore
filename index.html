@@ -1097,20 +1097,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="sm:col-span-2">
-            <label for="orderAddressInput" class="block text-xs font-semibold text-slate-200 mb-1">
-              Adresse complète / point de rendez-vous *
-            </label>
-            <input
-              id="orderAddressInput"
-              type="text"
-              required
-              placeholder="Ex: 14 Promenade du Soleil, 06500 Menton..."
-              class="w-full rounded-xl bg-voidBg border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-400"
-            />
-          </div>
-
+        <div class="grid grid-cols-1 gap-3">
           <div>
             <label for="orderClientHandleInput" class="block text-xs font-semibold text-slate-200 mb-1">
               Ton pseudo Insta / Snap / contact (optionnel)
@@ -1119,18 +1106,6 @@
               id="orderClientHandleInput"
               type="text"
               placeholder="Ex: @client.06"
-              class="w-full rounded-xl bg-voidBg border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
-            />
-          </div>
-
-          <div>
-            <label for="orderNoteInput" class="block text-xs font-semibold text-slate-200 mb-1">
-              Précision / note (optionnel)
-            </label>
-            <input
-              id="orderNoteInput"
-              type="text"
-              placeholder="Ex: Appeler en arrivant, bâtiment B..."
               class="w-full rounded-xl bg-voidBg border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
             />
           </div>
@@ -1491,10 +1466,8 @@
             </div>
 
             <div class="text-xs text-slate-200 space-y-1">
-              <p><strong class="text-purple-300">Adresse :</strong> ${escapeHtml(order.address)}</p>
-              <p><strong class="text-purple-300">GPS carte :</strong> <span class="font-mono text-slate-300">${latStr}, ${lngStr}</span> • <a href="${gmapsLink}" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline hover:text-orange-300">Voir sur Google Maps ↗</a></p>
-              ${order.clientHandle ? `<p><strong class="text-purple-300">Contact client :</strong> ${escapeHtml(order.clientHandle)}</p>` : ""}
-              ${order.note ? `<p><strong class="text-purple-300">Note :</strong> ${escapeHtml(order.note)}</p>` : ""}
+              <p><strong class="text-purple-300">Point carte (GPS) :</strong> <span class="font-mono text-slate-300">${latStr}, ${lngStr}</span> • <a href="${gmapsLink}" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline hover:text-orange-300">Voir sur Google Maps ↗</a></p>
+              ${order.clientHandle ? `<p><strong class="text-purple-300">Pseudo / contact :</strong> ${escapeHtml(order.clientHandle)}</p>` : ""}
             </div>
 
             <div class="pt-2 border-t border-white/5 flex flex-wrap items-center gap-2">
@@ -2463,20 +2436,11 @@
           const errEl = document.getElementById("orderFormError");
 
           const chosenFlavor = flavorsList.find((f) => f.id === (selectEl ? selectEl.value : ""));
-          const addressVal = (addrInput ? addrInput.value : "").trim();
           const qtyVal = Math.max(1, Math.min(50, Number(qtyInput ? qtyInput.value : 1) || 1));
 
           if (!chosenFlavor) {
             if (errEl) {
               errEl.textContent = "Sélectionne une saveur.";
-              errEl.classList.remove("hidden");
-            }
-            return;
-          }
-
-          if (!addressVal) {
-            if (errEl) {
-              errEl.textContent = "Indique ton adresse ou ton point de rendez-vous.";
               errEl.classList.remove("hidden");
             }
             return;
@@ -2500,9 +2464,9 @@
             quantity: qtyVal,
             unitPrice,
             totalPrice,
-            address: addressVal,
+            address: "",
             clientHandle: (handleInput ? handleInput.value : "").trim(),
-            note: (noteInput ? noteInput.value : "").trim(),
+            note: "",
             lat: selectedCoords.lat,
             lng: selectedCoords.lng,
             status: "Nouveau",
@@ -2545,7 +2509,7 @@
             const orderId = copyBtn.getAttribute("data-copy-order");
             const item = ordersList.find((o) => o.id === orderId);
             if (item) {
-              const summary = `Commande @${INSTAGRAM_HANDLE}: ${item.flavorName} ×${item.quantity} (${item.totalPrice}€) | Adresse: ${item.address} | GPS: ${Number(item.lat).toFixed(6)}, ${Number(item.lng).toFixed(6)}${item.clientHandle ? ` | Client: ${item.clientHandle}` : ""}`;
+              const summary = `Commande @${INSTAGRAM_HANDLE}: ${item.flavorName} ×${item.quantity} (${item.totalPrice}€) | GPS: ${Number(item.lat).toFixed(6)}, ${Number(item.lng).toFixed(6)}${item.clientHandle ? ` | Pseudo: ${item.clientHandle}` : ""}`;
               copyOrderMessage(summary);
               triggerToast("Résumé de commande copié !");
             }
