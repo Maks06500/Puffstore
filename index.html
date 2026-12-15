@@ -1011,8 +1011,8 @@
   </button>
 
   <!-- Order Map & Puff Selection Modal -->
-  <div id="orderMapModal" class="fixed inset-0 z-50 hidden flex-col items-center justify-start p-3 sm:p-4 pb-24 sm:pb-6 bg-black/85 overflow-y-auto" style="top: 0; left: 0; right: 0; bottom: 0; height: 100%; min-height: 100vh; max-height: 100%; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;">
-    <div class="xmas-panel w-full max-w-2xl rounded-2xl bg-surfaceCard border border-purple-500/45 p-4 sm:p-6 shadow-violetGlow space-y-4 my-2 sm:my-auto shrink-0" style="overflow: visible;">
+  <div id="orderMapModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; background: rgba(7, 7, 12, 0.96); overflow-y: scroll; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: auto; padding: 14px 12px 120px 12px; box-sizing: border-box;">
+    <div id="orderMapSheet" class="xmas-panel rounded-2xl bg-surfaceCard border border-purple-500/45 p-4 sm:p-6 shadow-violetGlow space-y-4" style="max-width: 672px; margin: 0 auto; overflow: visible; position: relative;">
       <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
         <div>
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 text-[11px] font-bold">
@@ -1623,8 +1623,12 @@
 
       if (modal) {
         modal.classList.remove("hidden");
-        modal.classList.add("flex");
+        modal.classList.remove("flex");
+        modal.style.display = "block";
         modal.scrollTop = 0;
+        if (window.visualViewport) {
+          modal.style.height = Math.round(window.visualViewport.height) + "px";
+        }
       }
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
@@ -1639,6 +1643,7 @@
       if (!modal) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      modal.style.display = "none";
     }
 
     function cloneDefaultFlavors() {
@@ -1909,6 +1914,15 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", () => {
+          const m = document.getElementById("orderMapModal");
+          if (m && !m.classList.contains("hidden")) {
+            m.style.height = Math.round(window.visualViewport.height) + "px";
+          }
+        });
+      }
+
       loadFlavors();
       loadOrders();
       updateManageButtonState();
