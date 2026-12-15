@@ -1724,6 +1724,7 @@
     const TICKETS_STORAGE_KEY = "jnr_falcon_18k_tickets_v1";
     const CLOUD_BIN_ID_KEY = "jnr_falcon_18k_cloud_bin_id_v1";
     const CLOUD_API_BASE = "https://api.npoint.io/bins";
+    const SHARED_SYNC_ROOM_KEY = "puffstore-06k5-jnr18k-sync-v1";
     const DEFAULT_MAP_COORDS = { lat: 43.7745, lng: 7.5026, zoom: 14 };
 
     let flavorsList = [];
@@ -1739,6 +1740,8 @@
     let isAdminUnlocked = false;
     let cloudBinId = null;
     let cloudSyncInFlight = false;
+    let pendingPushAfterSync = false;
+    let lastCloudSyncStatus = "Local";
 
     let leafletMap = null;
     let leafletMarker = null;
@@ -1805,6 +1808,18 @@
       });
     }
 
+    function getSharedRoomSlug() {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const fromUrl = params.get("syncBin") || params.get("ordersBin");
+        if (fromUrl && /^[a-zA-Z0-9_-]{4,64}$/.test(fromUrl.trim())) {
+          return fromUrl.trim();
+        }
+      } catch (e) {}
+      const host = (window.location && window.location.host ? window.location.host : "local").replace(/[^a-zA-Z0-9.-]/g, "-");
+      return `${SHARED_SYNC_ROOM_KEY}-${host}`;
+    }
+
     function getSharedBinIdFromUrlOrStorage() {
       try {
         const params = new URLSearchParams(window.location.search || "");
@@ -1823,6 +1838,62 @@
       return null;
     }
 
+    function buildSyncPayload() {
+      return {
+        room: getSharedRoomSlug(),
+        orders: ordersList,
+        tickets: ticketsList,
+        accounts: accountsList,
+        updatedAt: Date.now()
+      };
+    }
+
+    async function writeSharedRoomCloud(payload) {
+      const roomSlug = getSharedRoomSlug();
+      const endpoints = [
+        { url: `https://textdb.dev/${encodeURIComponent(roomSlug)}`, method: "POST", isText: true },
+        { url: `https://kvdb.io/A9xK2mP7/${encodeURIComponent(roomSlug)}`, method: "POST", isText: false }
+      ];
+      for (let i = 0; i < endpoints.length; i++) {
+        const ep = endpoints[i];
+        try {
+          const res = await fetch(ep.url, {
+            method: ep.method,
+            headers: { "Content-Type": ep.isText ? "text/plain;charset=UTF-8" : "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            lastCloudSyncStatus = "En ligne";
+            return true;
+          }
+        } catch (e) {}
+      }
+      lastCloudSyncStatus = "Local";
+      return false;
+    }
+
+    async function readSharedRoomCloud() {
+      const roomSlug = getSharedRoomSlug();
+      const readUrls = [
+        `https://textdb.dev/${encodeURIComponent(roomSlug)}?t=${Date.now()}`,
+        `https://kvdb.io/A9xK2mP7/${encodeURIComponent(roomSlug)}?t=${Date.now()}`
+      ];
+      for (let i = 0; i < readUrls.length; i++) {
+        try {
+          const res = await fetch(readUrls[i], { cache: "no-store" });
+          if (!res.ok) continue;
+          const rawText = await res.text();
+          if (!rawText || !rawText.trim()) continue;
+          const parsed = JSON.parse(rawText);
+          if (parsed && (Array.isArray(parsed.orders) || Array.isArray(parsed.tickets) || Array.isArray(parsed.accounts))) {
+            lastCloudSyncStatus = "En ligne";
+            return parsed;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
     async function ensureCloudBin(createIfMissing) {
       if (cloudBinId) return cloudBinId;
       const existing = getSharedBinIdFromUrlOrStorage();
@@ -1830,58 +1901,48 @@
         cloudBinId = existing;
         return cloudBinId;
       }
-      if (!createIfMissing) return null;
+      cloudBinId = getSharedRoomSlug();
       try {
-        const res = await fetch(CLOUD_API_BASE, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orders: ordersList, tickets: ticketsList, accounts: accountsList, updatedAt: Date.now() })
-        });
-        if (!res.ok) return null;
-        const data = await res.json();
-        const createdId = data && (data.id || data.bin_id || data.key);
-        if (createdId && /^[a-zA-Z0-9_-]{6,64}$/.test(String(createdId).trim())) {
-          cloudBinId = String(createdId).trim();
-          try {
-            localStorage.setItem(CLOUD_BIN_ID_KEY, cloudBinId);
-          } catch (e) {}
-          return cloudBinId;
-        }
+        localStorage.setItem(CLOUD_BIN_ID_KEY, cloudBinId);
       } catch (e) {}
-      return null;
+      if (createIfMissing) {
+        await writeSharedRoomCloud(buildSyncPayload());
+      }
+      return cloudBinId;
     }
 
     async function pushOrdersToCloud() {
-      if (cloudSyncInFlight) return;
+      if (cloudSyncInFlight) {
+        pendingPushAfterSync = true;
+        return;
+      }
       cloudSyncInFlight = true;
       try {
-        const binId = await ensureCloudBin(true);
-        if (!binId) return;
-        await fetch(`${CLOUD_API_BASE}/${encodeURIComponent(binId)}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orders: ordersList, tickets: ticketsList, accounts: accountsList, updatedAt: Date.now() })
-        });
+        await ensureCloudBin(false);
+        const ok = await writeSharedRoomCloud(buildSyncPayload());
+        if (!ok) {
+          lastCloudSyncStatus = "Local";
+        }
       } catch (e) {
+        lastCloudSyncStatus = "Local";
       } finally {
         cloudSyncInFlight = false;
+        if (pendingPushAfterSync) {
+          pendingPushAfterSync = false;
+          pushOrdersToCloud();
+        }
       }
     }
 
     async function pullOrdersFromCloud() {
       if (cloudSyncInFlight) return;
-      const binId = await ensureCloudBin(false);
-      if (!binId) return;
       cloudSyncInFlight = true;
       try {
-        const res = await fetch(`${CLOUD_API_BASE}/${encodeURIComponent(binId)}?t=${Date.now()}`, {
-          cache: "no-store"
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        const remoteOrders = data && Array.isArray(data.orders) ? data.orders : null;
-        const remoteTickets = data && Array.isArray(data.tickets) ? data.tickets : null;
-        const remoteAccounts = data && Array.isArray(data.accounts) ? data.accounts : null;
+        const data = await readSharedRoomCloud();
+        if (!data) return;
+        const remoteOrders = Array.isArray(data.orders) ? data.orders : null;
+        const remoteTickets = Array.isArray(data.tickets) ? data.tickets : null;
+        const remoteAccounts = Array.isArray(data.accounts) ? data.accounts : null;
         if (!remoteOrders && !remoteTickets && !remoteAccounts) return;
 
         const prevOrdersJson = JSON.stringify(ordersList);
@@ -1925,6 +1986,10 @@
       } catch (e) {
       } finally {
         cloudSyncInFlight = false;
+        if (pendingPushAfterSync) {
+          pendingPushAfterSync = false;
+          pushOrdersToCloud();
+        }
       }
     }
 
@@ -3028,7 +3093,7 @@
         if (!document.hidden) {
           pullOrdersFromCloud();
         }
-      }, 2500);
+      }, 1500);
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
           pullOrdersFromCloud();
