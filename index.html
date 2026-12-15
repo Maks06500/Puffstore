@@ -4272,7 +4272,14 @@
         }
       }
 
-           const sideNavDrawer = document.getElementById("sideNavDrawer");
+      function closeAccountModal() {
+        if (accountAuthModal) {
+          accountAuthModal.classList.add("hidden");
+          accountAuthModal.classList.remove("flex");
+        }
+      }
+
+      const sideNavDrawer = document.getElementById("sideNavDrawer");
       const sideNavOverlay = document.getElementById("sideNavOverlay");
       const openSideMenuBtn = document.getElementById("openSideMenuBtn");
       const closeSideMenuBtn = document.getElementById("closeSideMenuBtn");
@@ -4280,6 +4287,7 @@
       const drawerRegisterBtn = document.getElementById("drawerRegisterBtn");
       const drawerTicketsBtn = document.getElementById("drawerTicketsBtn");
       const drawerLogoutBtn = document.getElementById("drawerLogoutBtn");
+
       let sideMenuCloseTimer = null;
 
       function openSideMenu() {
@@ -4311,130 +4319,6 @@
           }
           sideMenuCloseTimer = null;
         }, 250);
-      }
-
-      if (openSideMenuBtn) openSideMenuBtn.addEventListener("click", openSideMenu);
-      if (closeSideMenuBtn) closeSideMenuBtn.addEventListener("click", closeSideMenu);
-      if (sideNavOverlay) sideNavOverlay.addEventListener("click", closeSideMenu);
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && sideNavDrawer && !sideNavDrawer.classList.contains("translate-x-full")) {
-          closeSideMenu();
-        }
-      });
-
-      if (drawerLoginBtn) {
-        drawerLoginBtn.addEventListener("click", () => {
-          closeSideMenu();
-          setAuthMode("login");
-          openAccountModal();
-        });
-      }
-
-      if (drawerRegisterBtn) {
-        drawerRegisterBtn.addEventListener("click", () => {
-          closeSideMenu();
-          setAuthMode("register");
-          openAccountModal();
-        });
-      }
-
-      if (drawerTicketsBtn) {
-        drawerTicketsBtn.addEventListener("click", () => {
-          closeSideMenu();
-          const tBtn = document.getElementById("openTicketsBtn");
-          if (tBtn) tBtn.click();
-        });
-      }
-
-      if (drawerLogoutBtn) {
-        drawerLogoutBtn.addEventListener("click", () => {
-          closeSideMenu();
-          if (logoutAccountBtn) logoutAccountBtn.click();
-        });
-      }
-
-      if (lockManageBtn) {
-        lockManageBtn.addEventListener("click", () => {
-          closeSideMenu();
-        });
-      }
-
-nt.getElementById("ticketsChatModal");
-            if (tModal && !tModal.classList.contains("hidden")) {
-              renderTicketsModal();
-            }
-          }
-        });
-      }
-
-      // Account modal events
-      const openAccountModalBtn = document.getElementById("openAccountModalBtn");
-      const closeAccountModalBtn = document.getElementById("closeAccountModalBtn");
-      const tabLoginModeBtn = document.getElementById("tabLoginModeBtn");
-      const tabRegisterModeBtn = document.getElementById("tabRegisterModeBtn");
-      const accountAuthForm = document.getElementById("accountAuthForm");
-      const logoutAccountBtn = document.getElementById("logoutAccountBtn");
-      const accountAuthModal = document.getElementById("accountAuthModal");
-
-      function setAuthMode(mode) {
-        authMode = mode === "register" ? "register" : "login";
-        const submitBtn = document.getElementById("accountAuthSubmitBtn");
-        const titleEl = document.getElementById("accountModalTitle");
-        const errEl = document.getElementById("accountAuthError");
-        if (errEl) errEl.classList.add("hidden");
-
-        if (authMode === "register") {
-          if (tabRegisterModeBtn) tabRegisterModeBtn.className = "py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-orange-500 text-white transition";
-          if (tabLoginModeBtn) tabLoginModeBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
-          if (submitBtn) submitBtn.textContent = "Créer mon compte";
-          if (titleEl) titleEl.textContent = "Créer un compte";
-        } else {
-          if (tabLoginModeBtn) tabLoginModeBtn.className = "py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-orange-500 text-white transition";
-          if (tabRegisterModeBtn) tabRegisterModeBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
-          if (submitBtn) submitBtn.textContent = "Se connecter";
-          if (titleEl) titleEl.textContent = "Connexion au compte";
-        }
-      }
-
-      function openAccountModal() {
-        syncAccountAndTicketsUI();
-        setAuthMode(authMode);
-        if (accountAuthModal) {
-          accountAuthModal.classList.remove("hidden");
-          accountAuthModal.classList.add("flex");
-        }
-      }
-
-      function closeAccountModal() {
-        if (accountAuthModal) {
-          accountAuthModal.classList.add("hidden");
-          accountAuthModal.classList.remove("flex");
-        }
-      }
-
-      const sideNavDrawer = document.getElementById("sideNavDrawer");
-      const sideNavOverlay = document.getElementById("sideNavOverlay");
-      const openSideMenuBtn = document.getElementById("openSideMenuBtn");
-      const closeSideMenuBtn = document.getElementById("closeSideMenuBtn");
-      const drawerLoginBtn = document.getElementById("drawerLoginBtn");
-      const drawerRegisterBtn = document.getElementById("drawerRegisterBtn");
-      const drawerTicketsBtn = document.getElementById("drawerTicketsBtn");
-      const drawerLogoutBtn = document.getElementById("drawerLogoutBtn");
-
-      function openSideMenu() {
-        syncAccountAndTicketsUI();
-        if (!sideNavDrawer || !sideNavOverlay) return;
-        sideNavOverlay.classList.remove("hidden");
-        sideNavDrawer.classList.remove("translate-x-full");
-        if (openSideMenuBtn) openSideMenuBtn.setAttribute("aria-expanded", "true");
-      }
-
-      function closeSideMenu() {
-        if (!sideNavDrawer || !sideNavOverlay) return;
-        sideNavDrawer.classList.add("translate-x-full");
-        sideNavOverlay.classList.add("hidden");
-        if (openSideMenuBtn) openSideMenuBtn.setAttribute("aria-expanded", "false");
       }
 
       if (openSideMenuBtn) openSideMenuBtn.addEventListener("click", openSideMenu);
