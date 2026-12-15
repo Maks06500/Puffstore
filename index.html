@@ -1386,6 +1386,35 @@
           <span id="sessionRoleBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border"></span>
         </div>
         <p id="sessionRoleDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+        <div id="founderAdminManagerBox" class="hidden pt-3 border-t border-white/10 space-y-3">
+          <div>
+            <p class="text-xs font-extrabold text-amber-300">Ajouter / gérer un administrateur</p>
+            <p class="text-[11px] text-slate-400">Promouvoir un compte existant ou créer directement un compte administrateur (rôle Fondateur) synchronisé.</p>
+          </div>
+          <form id="addAdminAccountForm" class="space-y-2.5">
+            <input
+              id="newAdminUsernameInput"
+              type="text"
+              required
+              placeholder="Pseudo / identifiant admin (ex: admin06)"
+              class="w-full rounded-xl bg-surfaceCard border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+            />
+            <input
+              id="newAdminPasswordInput"
+              type="password"
+              placeholder="Mot de passe (requis si nouveau compte)"
+              class="w-full rounded-xl bg-surfaceCard border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+            />
+            <button
+              type="submit"
+              class="w-full py-2 px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-xs font-extrabold text-slate-950 transition active:scale-95"
+            >
+              + Ajouter un administrateur
+            </button>
+          </form>
+          <p id="addAdminFeedback" class="hidden text-[11px] font-semibold"></p>
+          <div id="adminsListBox" class="space-y-1.5 pt-1"></div>
+        </div>
         <div class="flex items-center justify-end gap-2 pt-1">
           <button
             id="logoutAccountBtn"
@@ -2360,8 +2389,50 @@
         dLogout.classList.toggle("hidden", !currentUserSession);
       }
 
+
+    function renderFounderAdminsList() {
+      const box = document.getElementById("founderAdminManagerBox");
+      const listEl = document.getElementById("adminsListBox");
+      if (!box || !listEl) return;
+
+      if (!isFounderSession()) {
+        box.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      box.classList.remove("hidden");
+      const founders = accountsList.filter((a) => a && a.role === "Fondateur");
+      if (!founders.length) {
+        listEl.innerHTML = `<p class="text-[11px] text-slate-500">Aucun compte administrateur enregistré pour l'instant.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = founders.map((acc) => {
+        const isSelf = currentUserSession && currentUserSession.username.toLowerCase() === acc.usernameKey;
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-lg bg-surfaceCard/90 border border-white/10 px-3 py-1.5 text-xs">
+            <div class="min-w-0">
+              <span class="font-bold text-white truncate">${escapeHtml(acc.username)}</span>
+              <span class="ml-1.5 text-[10px] font-extrabold text-amber-300">Fondateur</span>
+            </div>
+            ${
+              isSelf
+                ? `<span class="text-[10px] text-slate-400 shrink-0">Actif</span>`
+                : `<button type="button" data-demote-admin="${escapeHtml(acc.usernameKey)}" class="demote-admin-btn text-[11px] font-semibold text-rose-300 hover:text-rose-200 shrink-0">Retirer</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function finishAccountSyncExtras() {
+      renderFounderAdminsList();
+    }
+
       updateManageButtonState();
       updateOrdersBadges();
+      finishAccountSyncExtras();
     }
 
     function renderTicketsModal() {
@@ -4747,6 +4818,93 @@
           const formattedMsg = isFounderSession() ? (processAdminRoleInput(val) || val) : val;
           appendTicketMessage(activeTicketId, formattedMsg);
           if (replyInput) replyInput.value = "";
+        });
+      }
+
+
+      const addAdminAccountForm = document.getElementById("addAdminAccountForm");
+      const adminsListBox = document.getElementById("adminsListBox");
+
+      if (addAdminAccountForm) {
+        addAdminAccountForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const feedback = document.getElementById("addAdminFeedback");
+          const uInput = document.getElementById("newAdminUsernameInput");
+          const pInput = document.getElementById("newAdminPasswordInput");
+
+          if (!isFounderSession()) {
+            if (feedback) {
+              feedback.textContent = "Seul un compte Fondateur peut ajouter un administrateur.";
+              feedback.className = "text-[11px] font-semibold text-rose-400";
+              feedback.classList.remove("hidden");
+            }
+            return;
+          }
+
+          const rawUser = (uInput ? uInput.value : "").trim();
+          const rawPass = pInput ? pInput.value : "";
+          if (!rawUser) return;
+
+          const uKey = rawUser.toLowerCase();
+          const existing = accountsList.find((a) => a && a.usernameKey === uKey);
+
+          if (existing) {
+            existing.role = "Fondateur";
+            if (rawPass) {
+              existing.pwHash = hashPasswordSimple(rawPass);
+            }
+            if (feedback) {
+              feedback.textContent = `Compte ${existing.username} promu administrateur (Fondateur).`;
+              feedback.className = "text-[11px] font-semibold text-emerald-300";
+              feedback.classList.remove("hidden");
+            }
+          } else {
+            if (!rawPass || rawPass.length < 3) {
+              if (feedback) {
+                feedback.textContent = "Entre un mot de passe (3 caractères min.) pour créer ce compte admin.";
+                feedback.className = "text-[11px] font-semibold text-rose-400";
+                feedback.classList.remove("hidden");
+              }
+              return;
+            }
+            accountsList.push({
+              username: rawUser,
+              usernameKey: uKey,
+              pwHash: hashPasswordSimple(rawPass),
+              role: "Fondateur",
+              createdAt: Date.now()
+            });
+            if (feedback) {
+              feedback.textContent = `Administrateur ${rawUser} ajouté et synchronisé.`;
+              feedback.className = "text-[11px] font-semibold text-emerald-300";
+              feedback.classList.remove("hidden");
+            }
+          }
+
+          persistAccountsAndSession();
+          persistOrders();
+          broadcastOrdersUpdate();
+          renderFounderAdminsList();
+          if (uInput) uInput.value = "";
+          if (pInput) pInput.value = "";
+          triggerToast(`Administrateur ${rawUser} ajouté.`);
+        });
+      }
+
+      if (adminsListBox) {
+        adminsListBox.addEventListener("click", (e) => {
+          const btn = e.target.closest(".demote-admin-btn");
+          if (!btn || !isFounderSession()) return;
+          const targetKey = btn.getAttribute("data-demote-admin");
+          const targetAcc = accountsList.find((a) => a && a.usernameKey === targetKey);
+          if (targetAcc) {
+            targetAcc.role = "Membre";
+            persistAccountsAndSession();
+            persistOrders();
+            broadcastOrdersUpdate();
+            renderFounderAdminsList();
+            triggerToast(`Rôle admin retiré pour ${targetAcc.username}.`);
+          }
         });
       }
 
