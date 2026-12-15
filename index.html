@@ -715,6 +715,26 @@
         </a>
 
         <button
+          id="openAccountModalBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95"
+          title="Compte / Connexion"
+        >
+          <span id="accountBadgeDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+          <span id="accountHeaderLabel">Connexion</span>
+        </button>
+
+        <button
+          id="openTicketsBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-semibold text-emerald-200 transition flex items-center gap-1.5 active:scale-95"
+          title="Tickets / Chat en direct"
+        >
+          <span>Tickets</span>
+          <span id="ticketsBadgeCount" class="px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-[10px] font-extrabold text-emerald-100">0</span>
+        </button>
+
+        <button
           id="lockManageBtn"
           type="button"
           class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5 active:scale-95"
@@ -1248,6 +1268,181 @@
     </div>
   </div>
 
+  <!-- Account Login / Register Modal -->
+  <div id="accountAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-surfaceCard border border-purple-500/45 p-5 shadow-violetGlow space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[11px] font-bold">
+            Compte & Rôles
+          </span>
+          <h3 id="accountModalTitle" class="text-base sm:text-lg font-extrabold text-white mt-1">
+            Connexion ou Création de compte
+          </h3>
+        </div>
+        <button id="closeAccountModalBtn" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+          ✕
+        </button>
+      </div>
+
+      <!-- Active session view when logged in -->
+      <div id="accountActiveSessionBox" class="hidden rounded-xl bg-voidBg/90 border border-emerald-400/35 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs text-slate-400">Connecté en tant que</p>
+            <p id="sessionUsernameDisplay" class="text-sm font-extrabold text-white"></p>
+          </div>
+          <span id="sessionRoleBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border"></span>
+        </div>
+        <p id="sessionRoleDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            id="logoutAccountBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-xs font-bold text-rose-200 transition active:scale-95"
+          >
+            Se déconnecter
+          </button>
+        </div>
+      </div>
+
+      <!-- Login / Register tabs & form -->
+      <div id="accountAuthFormsWrapper" class="space-y-4">
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-voidBg border border-white/10">
+          <button id="tabLoginModeBtn" type="button" class="py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-orange-500 text-white transition">
+            Connexion
+          </button>
+          <button id="tabRegisterModeBtn" type="button" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            Créer un compte
+          </button>
+        </div>
+
+        <form id="accountAuthForm" class="space-y-3">
+          <div>
+            <label for="authUsernameInput" class="block text-xs font-semibold text-slate-200 mb-1">
+              Identifiant / Pseudo *
+            </label>
+            <input
+              id="authUsernameInput"
+              type="text"
+              required
+              autocomplete="username"
+              placeholder="Ex: client06 ou @puff.06k5"
+              class="w-full rounded-xl bg-voidBg border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div>
+            <label for="authPasswordInput" class="block text-xs font-semibold text-slate-200 mb-1">
+              Mot de passe *
+            </label>
+            <input
+              id="authPasswordInput"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full rounded-xl bg-voidBg border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div id="founderCodeFieldBox">
+            <label for="authFounderCodeInput" class="block text-xs font-semibold text-amber-200 mb-1">
+              Code rôle Fondateur (requis uniquement pour le rôle Fondateur)
+            </label>
+            <input
+              id="authFounderCodeInput"
+              type="password"
+              autocomplete="off"
+              placeholder="Laisser vide pour compte standard"
+              class="w-full rounded-xl bg-voidBg border border-amber-400/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <p id="accountAuthError" class="hidden text-xs font-semibold text-rose-400"></p>
+
+          <button
+            id="accountAuthSubmitBtn"
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-xs sm:text-sm font-bold text-white shadow-amberGlow transition active:scale-95"
+          >
+            Se connecter
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Synchronized Live Ticket Chat Modal -->
+  <div id="ticketsChatModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl bg-surfaceCard border border-emerald-400/45 p-4 sm:p-5 shadow-violetGlow space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3 shrink-0">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Tickets & Chat en Direct Synchronisé
+          </span>
+          <h3 id="ticketsModalTitle" class="text-base sm:text-lg font-extrabold text-white mt-1">
+            Mes Tickets en direct
+          </h3>
+          <p id="ticketsModalSubtitle" class="text-xs text-slate-400">
+            Crée un ticket ou discute en temps réel avec PUFF.06K5.
+          </p>
+        </div>
+        <button id="closeTicketsModalBtn" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">
+          ✕
+        </button>
+      </div>
+
+      <!-- Create new ticket bar -->
+      <form id="createTicketForm" class="flex flex-col sm:flex-row gap-2 shrink-0">
+        <input
+          id="newTicketSubjectInput"
+          type="text"
+          required
+          placeholder="Sujet du ticket (ex: Livraison Menton, question saveur...)"
+          class="flex-1 rounded-xl bg-voidBg border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+        />
+        <button
+          type="submit"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-xs sm:text-sm font-bold text-white transition active:scale-95 shrink-0"
+        >
+          + Nouveau ticket
+        </button>
+      </form>
+
+      <!-- Tickets list + Active ticket thread -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1 min-h-0 overflow-hidden">
+        <div id="ticketsSidebarList" class="sm:col-span-5 rounded-xl bg-voidBg/80 border border-white/10 p-2 space-y-1.5 overflow-y-auto" style="max-height: 280px;"></div>
+
+        <div class="sm:col-span-7 rounded-xl bg-voidBg/90 border border-white/10 p-3 flex flex-col justify-between min-h-0" style="height: 280px;">
+          <div id="activeTicketHeader" class="border-b border-white/10 pb-2 mb-2 flex items-center justify-between gap-2 shrink-0">
+            <span id="activeTicketTitleLabel" class="text-xs font-extrabold text-white truncate">Aucun ticket sélectionné</span>
+            <span id="activeTicketStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/5 text-slate-300 shrink-0">-</span>
+          </div>
+
+          <div id="activeTicketMessagesBox" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+
+          <form id="ticketReplyForm" class="flex items-center gap-2 pt-2 mt-2 border-t border-white/10 shrink-0">
+            <input
+              id="ticketReplyInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Écrire un message dans ce ticket..."
+              class="flex-1 rounded-xl bg-surfaceCard border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+            />
+            <button
+              type="submit"
+              class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-xs font-bold text-white transition active:scale-95 shrink-0"
+            >
+              Envoyer
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="xmas-footer border-t border-white/10 bg-voidBg/95 mt-12 pb-20 sm:pb-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1433,12 +1628,20 @@
     ];
 
     const ORDERS_STORAGE_KEY = "jnr_falcon_18k_admin_orders_v1";
+    const ACCOUNTS_STORAGE_KEY = "jnr_falcon_18k_accounts_v1";
+    const SESSION_STORAGE_KEY = "jnr_falcon_18k_active_session_v1";
+    const TICKETS_STORAGE_KEY = "jnr_falcon_18k_tickets_v1";
     const CLOUD_BIN_ID_KEY = "jnr_falcon_18k_cloud_bin_id_v1";
     const CLOUD_API_BASE = "https://api.npoint.io/bins";
     const DEFAULT_MAP_COORDS = { lat: 43.7745, lng: 7.5026, zoom: 14 };
 
     let flavorsList = [];
     let ordersList = [];
+    let ticketsList = [];
+    let accountsList = [];
+    let currentUserSession = null;
+    let activeTicketId = null;
+    let authMode = "login";
     let activeFilter = "all";
     let searchTerm = "";
     let onlyInStock = false;
@@ -1541,7 +1744,7 @@
         const res = await fetch(CLOUD_API_BASE, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orders: ordersList, updatedAt: Date.now() })
+          body: JSON.stringify({ orders: ordersList, tickets: ticketsList, accounts: accountsList, updatedAt: Date.now() })
         });
         if (!res.ok) return null;
         const data = await res.json();
@@ -1566,7 +1769,7 @@
         await fetch(`${CLOUD_API_BASE}/${encodeURIComponent(binId)}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orders: ordersList, updatedAt: Date.now() })
+          body: JSON.stringify({ orders: ordersList, tickets: ticketsList, accounts: accountsList, updatedAt: Date.now() })
         });
       } catch (e) {
       } finally {
@@ -1586,22 +1789,45 @@
         if (!res.ok) return;
         const data = await res.json();
         const remoteOrders = data && Array.isArray(data.orders) ? data.orders : null;
-        if (!remoteOrders) return;
+        const remoteTickets = data && Array.isArray(data.tickets) ? data.tickets : null;
+        const remoteAccounts = data && Array.isArray(data.accounts) ? data.accounts : null;
+        if (!remoteOrders && !remoteTickets && !remoteAccounts) return;
 
-        const prevJson = JSON.stringify(ordersList);
-        ordersList = mergeOrdersLists(ordersList, remoteOrders);
-        const nextJson = JSON.stringify(ordersList);
+        const prevOrdersJson = JSON.stringify(ordersList);
+        const prevTicketsJson = JSON.stringify(ticketsList);
+        const prevAccountsJson = JSON.stringify(accountsList);
 
-        if (nextJson !== prevJson) {
+        if (remoteOrders) {
+          ordersList = mergeOrdersLists(ordersList, remoteOrders);
+        }
+        if (remoteTickets) {
+          ticketsList = mergeTicketsLists(ticketsList, remoteTickets);
+        }
+        if (remoteAccounts) {
+          accountsList = mergeAccountsLists(accountsList, remoteAccounts);
+        }
+
+        const nextOrdersJson = JSON.stringify(ordersList);
+        const nextTicketsJson = JSON.stringify(ticketsList);
+        const nextAccountsJson = JSON.stringify(accountsList);
+
+        if (nextOrdersJson !== prevOrdersJson || nextTicketsJson !== prevTicketsJson || nextAccountsJson !== prevAccountsJson) {
           try {
-            localStorage.setItem(ORDERS_STORAGE_KEY, nextJson);
+            localStorage.setItem(ORDERS_STORAGE_KEY, nextOrdersJson);
+            localStorage.setItem(TICKETS_STORAGE_KEY, nextTicketsJson);
+            localStorage.setItem(ACCOUNTS_STORAGE_KEY, nextAccountsJson);
           } catch (e) {}
           updateOrdersBadges();
-          if (isAdminUnlocked) {
+          syncAccountAndTicketsUI();
+          if (isAdminUnlocked && isFounderSession()) {
             renderAdminOrders();
           }
           if (activeClientChatOrderId) {
             renderClientOrderChatModal();
+          }
+          const tModal = document.getElementById("ticketsChatModal");
+          if (tModal && !tModal.classList.contains("hidden")) {
+            renderTicketsModal();
           }
           syncFloatingClientChatBtn();
         }
@@ -1611,9 +1837,354 @@
       }
     }
 
+    function isFounderSession() {
+      return Boolean(currentUserSession && currentUserSession.role === "Fondateur");
+    }
+
+    function hashPasswordSimple(pw) {
+      const str = String(pw || "");
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i * 31);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+    }
+
+    function loadAccountsAndSession() {
+      try {
+        const rawAcc = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+        const parsedAcc = rawAcc ? JSON.parse(rawAcc) : [];
+        accountsList = Array.isArray(parsedAcc) ? parsedAcc : [];
+      } catch (e) {
+        accountsList = [];
+      }
+
+      try {
+        const rawSes = localStorage.getItem(SESSION_STORAGE_KEY);
+        const parsedSes = rawSes ? JSON.parse(rawSes) : null;
+        if (parsedSes && parsedSes.username && parsedSes.role) {
+          currentUserSession = {
+            username: String(parsedSes.username),
+            role: parsedSes.role === "Fondateur" ? "Fondateur" : "Membre"
+          };
+        } else {
+          currentUserSession = null;
+        }
+      } catch (e) {
+        currentUserSession = null;
+      }
+    }
+
+    function persistAccountsAndSession() {
+      try {
+        localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accountsList));
+      } catch (e) {}
+      try {
+        if (currentUserSession) {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUserSession));
+        } else {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function loadTickets() {
+      try {
+        const raw = localStorage.getItem(TICKETS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        ticketsList = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        ticketsList = [];
+      }
+    }
+
+    function mergeTicketsLists(localArr, remoteArr) {
+      const map = new Map();
+      const addAll = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((t) => {
+          if (!t || !t.id) return;
+          const existing = map.get(t.id);
+          if (!existing) {
+            map.set(t.id, {
+              ...t,
+              messages: Array.isArray(t.messages) ? t.messages.slice() : []
+            });
+          } else {
+            const msgMap = new Map();
+            (Array.isArray(existing.messages) ? existing.messages : []).forEach((m, idx) => {
+              msgMap.set(m.id || `tm-e-${idx}`, m);
+            });
+            (Array.isArray(t.messages) ? t.messages : []).forEach((m, idx) => {
+              msgMap.set(m.id || `tm-r-${idx}`, m);
+            });
+            map.set(t.id, {
+              ...existing,
+              ...t,
+              status: t.status === "Fermé" || existing.status === "Fermé" ? "Fermé" : (t.status || existing.status || "Ouvert"),
+              messages: Array.from(msgMap.values())
+            });
+          }
+        });
+      };
+      addAll(remoteArr);
+      addAll(localArr);
+      return Array.from(map.values()).sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+    }
+
+    function mergeAccountsLists(localArr, remoteArr) {
+      const map = new Map();
+      const addAll = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((acc) => {
+          if (!acc || !acc.usernameKey) return;
+          const existing = map.get(acc.usernameKey);
+          map.set(acc.usernameKey, {
+            ...(existing || {}),
+            ...acc,
+            role: (existing && existing.role === "Fondateur") || acc.role === "Fondateur" ? "Fondateur" : "Membre"
+          });
+        });
+      };
+      addAll(remoteArr);
+      addAll(localArr);
+      return Array.from(map.values());
+    }
+
+    function persistTickets() {
+      try {
+        localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(ticketsList));
+      } catch (e) {}
+      pushOrdersToCloud();
+    }
+
+    function getVisibleTicketsForSession() {
+      if (isFounderSession()) {
+        return ticketsList;
+      }
+      const actor = currentUserSession ? currentUserSession.username.toLowerCase() : "";
+      if (!actor) {
+        return ticketsList.filter((t) => t.ownerKey === "guest");
+      }
+      return ticketsList.filter((t) => t.ownerKey === actor || (t.participantKeys && t.participantKeys.includes(actor)));
+    }
+
+    function syncAccountAndTicketsUI() {
+      const dot = document.getElementById("accountBadgeDot");
+      const lbl = document.getElementById("accountHeaderLabel");
+      const ticketsBadge = document.getElementById("ticketsBadgeCount");
+      const activeBox = document.getElementById("accountActiveSessionBox");
+      const authFormsBox = document.getElementById("accountAuthFormsWrapper");
+      const userDisp = document.getElementById("sessionUsernameDisplay");
+      const roleBadge = document.getElementById("sessionRoleBadge");
+      const roleDesc = document.getElementById("sessionRoleDesc");
+
+      if (dot && lbl) {
+        if (currentUserSession) {
+          lbl.textContent = currentUserSession.username;
+          dot.className = isFounderSession()
+            ? "w-2 h-2 rounded-full bg-amber-400 shrink-0"
+            : "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+        } else {
+          lbl.textContent = "Connexion";
+          dot.className = "w-2 h-2 rounded-full bg-slate-400 shrink-0";
+        }
+      }
+
+      if (ticketsBadge) {
+        const visTickets = getVisibleTicketsForSession();
+        ticketsBadge.textContent = String(visTickets.length);
+      }
+
+      if (activeBox && authFormsBox) {
+        if (currentUserSession) {
+          activeBox.classList.remove("hidden");
+          authFormsBox.classList.add("hidden");
+          if (userDisp) userDisp.textContent = currentUserSession.username;
+          if (roleBadge) {
+            if (isFounderSession()) {
+              roleBadge.textContent = "👑 Fondateur";
+              roleBadge.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-amber-500/20 border-amber-400/50 text-amber-200";
+            } else {
+              roleBadge.textContent = "Membre";
+              roleBadge.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-emerald-500/15 border-emerald-400/35 text-emerald-200";
+            }
+          }
+          if (roleDesc) {
+            roleDesc.textContent = isFounderSession()
+              ? "Accès complet au panel Fondateur, aux commandes et à tous les tickets en direct."
+              : "Compte standard connecté. Le panel Fondateur reste réservé exclusivement au rôle Fondateur.";
+          }
+        } else {
+          activeBox.classList.add("hidden");
+          authFormsBox.classList.remove("hidden");
+        }
+      }
+
+      if (!isFounderSession() && isAdminUnlocked) {
+        isAdminUnlocked = false;
+        closeAdminDrawer();
+      }
+      updateManageButtonState();
+      updateOrdersBadges();
+    }
+
+    function renderTicketsModal() {
+      const listEl = document.getElementById("ticketsSidebarList");
+      const titleLbl = document.getElementById("activeTicketTitleLabel");
+      const statusBadge = document.getElementById("activeTicketStatusBadge");
+      const msgsBox = document.getElementById("activeTicketMessagesBox");
+      const modalSub = document.getElementById("ticketsModalSubtitle");
+      const visTickets = getVisibleTicketsForSession();
+
+      if (modalSub) {
+        modalSub.textContent = isFounderSession()
+          ? "Mode Fondateur : tous les tickets clients synchronisés en temps réel."
+          : currentUserSession
+            ? `Connecté : ${currentUserSession.username} • Tickets synchronisés en direct.`
+            : "Mode invité : connecte-toi pour retrouver tes tickets sur tous tes appareils.";
+      }
+
+      if (!activeTicketId && visTickets.length > 0) {
+        activeTicketId = visTickets[0].id;
+      } else if (activeTicketId && !visTickets.some((t) => t.id === activeTicketId)) {
+        activeTicketId = visTickets.length > 0 ? visTickets[0].id : null;
+      }
+
+      if (listEl) {
+        if (!visTickets.length) {
+          listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6 px-2">Aucun ticket actif. Crée un ticket ci-dessus pour démarrer le chat en direct.</p>`;
+        } else {
+          listEl.innerHTML = visTickets.map((t) => {
+            const selected = t.id === activeTicketId;
+            const lastMsg = Array.isArray(t.messages) && t.messages.length ? t.messages[t.messages.length - 1].text : "Nouveau ticket";
+            return `
+              <button
+                type="button"
+                data-select-ticket-id="${escapeHtml(t.id)}"
+                class="ticket-select-item w-full text-left rounded-lg p-2.5 border transition ${
+                  selected
+                    ? "bg-emerald-500/20 border-emerald-400/50 text-white"
+                    : "bg-surfaceCard/70 hover:bg-white/5 border-white/10 text-slate-200"
+                }"
+              >
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs font-extrabold truncate">${escapeHtml(t.subject || "Ticket")}</span>
+                  <span class="text-[10px] font-bold text-emerald-300 shrink-0">${escapeHtml(t.status || "Ouvert")}</span>
+                </div>
+                <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(t.authorName || "Client")} • ${escapeHtml(lastMsg)}</p>
+              </button>
+            `;
+          }).join("");
+        }
+      }
+
+      const currentTicket = visTickets.find((t) => t.id === activeTicketId) || null;
+      if (!currentTicket) {
+        if (titleLbl) titleLbl.textContent = "Aucun ticket sélectionné";
+        if (statusBadge) statusBadge.textContent = "-";
+        if (msgsBox) msgsBox.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Sélectionne ou crée un ticket pour afficher la conversation.</p>`;
+        return;
+      }
+
+      if (titleLbl) titleLbl.textContent = currentTicket.subject || "Ticket";
+      if (statusBadge) statusBadge.textContent = currentTicket.status || "Ouvert";
+      if (msgsBox) {
+        const msgs = Array.isArray(currentTicket.messages) ? currentTicket.messages : [];
+        if (!msgs.length) {
+          msgsBox.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Aucun message pour le moment.</p>`;
+        } else {
+          msgsBox.innerHTML = msgs.map((m) => {
+            const isFounderMsg = m.role === "Fondateur" || m.role === "seller";
+            const alignClass = isFounderMsg
+              ? "mr-auto bg-amber-500/15 border-amber-400/35 text-amber-100"
+              : "ml-auto bg-emerald-500/20 border-emerald-400/40 text-emerald-100";
+            return `
+              <div class="rounded-lg border px-2.5 py-1.5 max-w-[88%] ${alignClass}">
+                <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
+                  <span>${escapeHtml(m.author || (isFounderMsg ? "Fondateur (PUFF.06K5)" : "Membre"))}</span>
+                  <span class="text-slate-400 font-normal">${escapeHtml(m.time || "")}</span>
+                </div>
+                <p class="text-xs text-white mt-0.5 break-words">${escapeHtml(m.text || "")}</p>
+              </div>
+            `;
+          }).join("");
+          msgsBox.scrollTop = msgsBox.scrollHeight;
+        }
+      }
+    }
+
+    function createSupportTicket(subject) {
+      const cleanSubject = String(subject || "").trim();
+      if (!cleanSubject) return null;
+      const authorName = currentUserSession ? currentUserSession.username : "Invité";
+      const ownerKey = currentUserSession ? currentUserSession.username.toLowerCase() : "guest";
+      const nowTime = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+      const newTicket = {
+        id: `tkt-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        subject: cleanSubject,
+        authorName,
+        ownerKey,
+        participantKeys: [ownerKey],
+        status: "Ouvert",
+        updatedAt: Date.now(),
+        messages: [
+          {
+            id: `tmsg-${Date.now()}`,
+            role: currentUserSession && currentUserSession.role === "Fondateur" ? "Fondateur" : "Membre",
+            author: authorName,
+            text: `Ticket ouvert : ${cleanSubject}`,
+            time: nowTime
+          }
+        ]
+      };
+
+      ticketsList.unshift(newTicket);
+      activeTicketId = newTicket.id;
+      persistTickets();
+      broadcastOrdersUpdate();
+      syncAccountAndTicketsUI();
+      renderTicketsModal();
+      return newTicket;
+    }
+
+    function appendTicketMessage(ticketId, text) {
+      const cleanText = String(text || "").trim();
+      if (!cleanText || !ticketId) return null;
+      const tkt = ticketsList.find((t) => t.id === ticketId);
+      if (!tkt) return null;
+
+      if (!Array.isArray(tkt.messages)) tkt.messages = [];
+      const roleLabel = isFounderSession() ? "Fondateur" : "Membre";
+      const authorLabel = currentUserSession
+        ? (isFounderSession() ? `${currentUserSession.username} (Fondateur)` : currentUserSession.username)
+        : "Invité";
+
+      tkt.messages.push({
+        id: `tmsg-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        role: roleLabel,
+        author: authorLabel,
+        text: cleanText,
+        time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+      });
+      tkt.updatedAt = Date.now();
+      persistTickets();
+      broadcastOrdersUpdate();
+      renderTicketsModal();
+      return tkt;
+    }
+
     function persistOrders() {
       try {
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersList));
+        localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(ticketsList));
+        localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accountsList));
       } catch (err) {
         // Ignore storage quota errors
       }
@@ -1648,7 +2219,7 @@
     function broadcastOrdersUpdate() {
       if (orderSyncChannel) {
         try {
-          orderSyncChannel.postMessage({ type: "orders_updated", orders: ordersList });
+          orderSyncChannel.postMessage({ type: "orders_updated", orders: ordersList, tickets: ticketsList, accounts: accountsList });
         } catch (e) {}
       }
     }
@@ -1968,7 +2539,25 @@
       totalEl.textContent = `${unitPrice * qty}€`;
     }
 
+    let pendingOrderFlavorId = null;
+
+    function isAccountLoggedIn() {
+      return Boolean(currentUserSession && currentUserSession.username);
+    }
+
     function openOrderMapModal(preselectedFlavorId) {
+      if (!isAccountLoggedIn()) {
+        pendingOrderFlavorId = preselectedFlavorId || null;
+        triggerToast("Crée un compte ou connecte-toi avant de commander avec la carte.");
+        const accModal = document.getElementById("accountAuthModal");
+        if (typeof syncAccountAndTicketsUI === "function") syncAccountAndTicketsUI();
+        if (accModal) {
+          accModal.classList.remove("hidden");
+          accModal.classList.add("flex");
+        }
+        return;
+      }
+
       const inStockFlavors = flavorsList.filter((f) => Boolean(f.inStock));
       if (!inStockFlavors.length) {
         triggerToast("Aucune saveur en stock pour le moment.");
@@ -1991,6 +2580,10 @@
       }
 
       if (qtyInput) qtyInput.value = "1";
+      const handleInputEl = document.getElementById("orderClientHandleInput");
+      if (handleInputEl && currentUserSession && currentUserSession.username && !handleInputEl.value.trim()) {
+        handleInputEl.value = currentUserSession.username;
+      }
       if (errEl) {
         errEl.textContent = "";
         errEl.classList.add("hidden");
@@ -2266,6 +2859,11 @@
     }
 
     function openAdminDrawer() {
+      if (!isFounderSession()) {
+        isAdminUnlocked = false;
+        triggerToast("Accès réservé uniquement au rôle Fondateur.");
+        return;
+      }
       isAdminUnlocked = true;
       const drawer = document.getElementById("adminDrawer");
       const ordersPanel = document.getElementById("adminOrdersPanel");
@@ -2302,7 +2900,10 @@
 
       loadFlavors();
       loadOrders();
+      loadTickets();
+      loadAccountsAndSession();
       loadClientActiveOrderId();
+      syncAccountAndTicketsUI();
       pullOrdersFromCloud();
       setInterval(() => {
         if (!document.hidden) {
@@ -2680,6 +3281,11 @@
 
       if (lockManageBtn) {
         lockManageBtn.addEventListener("click", () => {
+          if (!isFounderSession()) {
+            triggerToast("Panel réservé au rôle Fondateur. Connecte-toi ou entre le code Fondateur.");
+            openCodeModal();
+            return;
+          }
           if (isAdminUnlocked) {
             const drawer = document.getElementById("adminDrawer");
             if (drawer && drawer.classList.contains("hidden")) {
@@ -2709,9 +3315,15 @@
           const enteredCode = (input ? input.value : "").trim();
 
           if (enteredCode === ADMIN_SECRET_CODE) {
+            currentUserSession = {
+              username: (currentUserSession && currentUserSession.username) ? currentUserSession.username : "Fondateur",
+              role: "Fondateur"
+            };
+            persistAccountsAndSession();
+            syncAccountAndTicketsUI();
             closeCodeModal();
             openAdminDrawer();
-            triggerToast("Accès Gérer déverrouillé.");
+            triggerToast("Rôle Fondateur activé • Panel déverrouillé.");
           } else if (errorMsg) {
             errorMsg.classList.remove("hidden");
           }
@@ -2845,6 +3457,12 @@
       if (orderMapForm) {
         orderMapForm.addEventListener("submit", (e) => {
           e.preventDefault();
+          if (!isAccountLoggedIn()) {
+            triggerToast("Connexion obligatoire avant d'envoyer une commande.");
+            closeOrderMapModal();
+            openAccountModal();
+            return;
+          }
           const selectEl = document.getElementById("orderFlavorSelect");
           const qtyInput = document.getElementById("orderQuantityInput");
           const addrInput = document.getElementById("orderAddressInput");
@@ -3459,7 +4077,7 @@
             if (Array.isArray(parsed)) {
               ordersList = parsed;
               updateOrdersBadges();
-              if (isAdminUnlocked) {
+              if (isAdminUnlocked && isFounderSession()) {
                 renderAdminOrders();
               }
               if (activeClientChatOrderId) {
@@ -3468,7 +4086,258 @@
             }
           } catch (e) {}
         }
+        if (ev && ev.key === TICKETS_STORAGE_KEY && ev.newValue) {
+          try {
+            const parsedT = JSON.parse(ev.newValue);
+            if (Array.isArray(parsedT)) {
+              ticketsList = parsedT;
+              syncAccountAndTicketsUI();
+              renderTicketsModal();
+            }
+          } catch (e) {}
+        }
       });
+
+      if (orderSyncChannel) {
+        orderSyncChannel.addEventListener("message", (ev) => {
+          if (ev && ev.data && ev.data.type === "orders_updated") {
+            if (Array.isArray(ev.data.tickets)) {
+              ticketsList = ev.data.tickets;
+            }
+            if (Array.isArray(ev.data.accounts)) {
+              accountsList = ev.data.accounts;
+            }
+            syncAccountAndTicketsUI();
+            const tModal = document.getElementById("ticketsChatModal");
+            if (tModal && !tModal.classList.contains("hidden")) {
+              renderTicketsModal();
+            }
+          }
+        });
+      }
+
+      // Account modal events
+      const openAccountModalBtn = document.getElementById("openAccountModalBtn");
+      const closeAccountModalBtn = document.getElementById("closeAccountModalBtn");
+      const tabLoginModeBtn = document.getElementById("tabLoginModeBtn");
+      const tabRegisterModeBtn = document.getElementById("tabRegisterModeBtn");
+      const accountAuthForm = document.getElementById("accountAuthForm");
+      const logoutAccountBtn = document.getElementById("logoutAccountBtn");
+      const accountAuthModal = document.getElementById("accountAuthModal");
+
+      function setAuthMode(mode) {
+        authMode = mode === "register" ? "register" : "login";
+        const submitBtn = document.getElementById("accountAuthSubmitBtn");
+        const titleEl = document.getElementById("accountModalTitle");
+        const errEl = document.getElementById("accountAuthError");
+        if (errEl) errEl.classList.add("hidden");
+
+        if (authMode === "register") {
+          if (tabRegisterModeBtn) tabRegisterModeBtn.className = "py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-orange-500 text-white transition";
+          if (tabLoginModeBtn) tabLoginModeBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+          if (submitBtn) submitBtn.textContent = "Créer mon compte";
+          if (titleEl) titleEl.textContent = "Créer un compte";
+        } else {
+          if (tabLoginModeBtn) tabLoginModeBtn.className = "py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-orange-500 text-white transition";
+          if (tabRegisterModeBtn) tabRegisterModeBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+          if (submitBtn) submitBtn.textContent = "Se connecter";
+          if (titleEl) titleEl.textContent = "Connexion au compte";
+        }
+      }
+
+      function openAccountModal() {
+        syncAccountAndTicketsUI();
+        setAuthMode(authMode);
+        if (accountAuthModal) {
+          accountAuthModal.classList.remove("hidden");
+          accountAuthModal.classList.add("flex");
+        }
+      }
+
+      function closeAccountModal() {
+        if (accountAuthModal) {
+          accountAuthModal.classList.add("hidden");
+          accountAuthModal.classList.remove("flex");
+        }
+      }
+
+      if (openAccountModalBtn) openAccountModalBtn.addEventListener("click", openAccountModal);
+      if (closeAccountModalBtn) closeAccountModalBtn.addEventListener("click", closeAccountModal);
+      if (tabLoginModeBtn) tabLoginModeBtn.addEventListener("click", () => setAuthMode("login"));
+      if (tabRegisterModeBtn) tabRegisterModeBtn.addEventListener("click", () => setAuthMode("register"));
+
+      if (logoutAccountBtn) {
+        logoutAccountBtn.addEventListener("click", () => {
+          currentUserSession = null;
+          isAdminUnlocked = false;
+          persistAccountsAndSession();
+          closeAdminDrawer();
+          syncAccountAndTicketsUI();
+          renderTicketsModal();
+          triggerToast("Déconnecté.");
+        });
+      }
+
+      if (accountAuthForm) {
+        accountAuthForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const userInput = document.getElementById("authUsernameInput");
+          const passInput = document.getElementById("authPasswordInput");
+          const codeInput = document.getElementById("authFounderCodeInput");
+          const errEl = document.getElementById("accountAuthError");
+
+          const username = (userInput ? userInput.value : "").trim();
+          const password = passInput ? passInput.value : "";
+          const founderCode = (codeInput ? codeInput.value : "").trim();
+
+          if (!username || !password) {
+            if (errEl) {
+              errEl.textContent = "Renseigne un identifiant et un mot de passe.";
+              errEl.classList.remove("hidden");
+            }
+            return;
+          }
+
+          const usernameKey = username.toLowerCase();
+          const pwHash = hashPasswordSimple(password);
+          const existing = accountsList.find((a) => a.usernameKey === usernameKey);
+
+          if (authMode === "register") {
+            if (existing) {
+              if (errEl) {
+                errEl.textContent = "Ce compte existe déjà. Passe sur l'onglet Connexion.";
+                errEl.classList.remove("hidden");
+              }
+              return;
+            }
+            if (founderCode && founderCode !== ADMIN_SECRET_CODE) {
+              if (errEl) {
+                errEl.textContent = "Code Fondateur invalide.";
+                errEl.classList.remove("hidden");
+              }
+              return;
+            }
+            const assignedRole = founderCode === ADMIN_SECRET_CODE ? "Fondateur" : "Membre";
+            accountsList.push({
+              username,
+              usernameKey,
+              pwHash,
+              role: assignedRole,
+              createdAt: Date.now()
+            });
+            currentUserSession = { username, role: assignedRole };
+            persistAccountsAndSession();
+            persistOrders();
+            broadcastOrdersUpdate();
+            syncAccountAndTicketsUI();
+            renderTicketsModal();
+            if (passInput) passInput.value = "";
+            if (codeInput) codeInput.value = "";
+            closeAccountModal();
+            triggerToast(`Compte ${username} créé (${assignedRole}).`);
+            if (pendingOrderFlavorId !== null) {
+              const targetFlavor = pendingOrderFlavorId;
+              pendingOrderFlavorId = null;
+              setTimeout(() => openOrderMapModal(targetFlavor), 120);
+            }
+          } else {
+            if (!existing || existing.pwHash !== pwHash) {
+              if (errEl) {
+                errEl.textContent = "Identifiant ou mot de passe incorrect.";
+                errEl.classList.remove("hidden");
+              }
+              return;
+            }
+            if (founderCode && founderCode !== ADMIN_SECRET_CODE) {
+              if (errEl) {
+                errEl.textContent = "Code Fondateur invalide.";
+                errEl.classList.remove("hidden");
+              }
+              return;
+            }
+            if (founderCode === ADMIN_SECRET_CODE && existing.role !== "Fondateur") {
+              existing.role = "Fondateur";
+            }
+            currentUserSession = {
+              username: existing.username,
+              role: existing.role === "Fondateur" ? "Fondateur" : "Membre"
+            };
+            persistAccountsAndSession();
+            persistOrders();
+            broadcastOrdersUpdate();
+            syncAccountAndTicketsUI();
+            renderTicketsModal();
+            if (passInput) passInput.value = "";
+            if (codeInput) codeInput.value = "";
+            closeAccountModal();
+            triggerToast(`Connecté en tant que ${currentUserSession.username} (${currentUserSession.role}).`);
+            if (pendingOrderFlavorId !== null) {
+              const targetFlavor = pendingOrderFlavorId;
+              pendingOrderFlavorId = null;
+              setTimeout(() => openOrderMapModal(targetFlavor), 120);
+            }
+          }
+        });
+      }
+
+      // Ticket chat modal events
+      const openTicketsBtn = document.getElementById("openTicketsBtn");
+      const closeTicketsModalBtn = document.getElementById("closeTicketsModalBtn");
+      const ticketsChatModal = document.getElementById("ticketsChatModal");
+      const createTicketForm = document.getElementById("createTicketForm");
+      const ticketsSidebarList = document.getElementById("ticketsSidebarList");
+      const ticketReplyForm = document.getElementById("ticketReplyForm");
+
+      if (openTicketsBtn) {
+        openTicketsBtn.addEventListener("click", () => {
+          renderTicketsModal();
+          if (ticketsChatModal) {
+            ticketsChatModal.classList.remove("hidden");
+            ticketsChatModal.classList.add("flex");
+          }
+        });
+      }
+
+      if (closeTicketsModalBtn) {
+        closeTicketsModalBtn.addEventListener("click", () => {
+          if (ticketsChatModal) {
+            ticketsChatModal.classList.add("hidden");
+            ticketsChatModal.classList.remove("flex");
+          }
+        });
+      }
+
+      if (createTicketForm) {
+        createTicketForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const subjInput = document.getElementById("newTicketSubjectInput");
+          const val = subjInput ? subjInput.value.trim() : "";
+          if (!val) return;
+          createSupportTicket(val);
+          if (subjInput) subjInput.value = "";
+          triggerToast("Ticket créé et synchronisé.");
+        });
+      }
+
+      if (ticketsSidebarList) {
+        ticketsSidebarList.addEventListener("click", (e) => {
+          const itemBtn = e.target.closest("[data-select-ticket-id]");
+          if (!itemBtn) return;
+          activeTicketId = itemBtn.getAttribute("data-select-ticket-id");
+          renderTicketsModal();
+        });
+      }
+
+      if (ticketReplyForm) {
+        ticketReplyForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const replyInput = document.getElementById("ticketReplyInput");
+          const val = replyInput ? replyInput.value.trim() : "";
+          if (!val || !activeTicketId) return;
+          appendTicketMessage(activeTicketId, val);
+          if (replyInput) replyInput.value = "";
+        });
+      }
 
     });
   </script>
