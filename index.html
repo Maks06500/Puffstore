@@ -1433,6 +1433,8 @@
     ];
 
     const ORDERS_STORAGE_KEY = "jnr_falcon_18k_admin_orders_v1";
+    const CLOUD_BIN_ID_KEY = "jnr_falcon_18k_cloud_bin_id_v1";
+    const CLOUD_API_BASE = "https://api.npoint.io/bins";
     const DEFAULT_MAP_COORDS = { lat: 43.7745, lng: 7.5026, zoom: 14 };
 
     let flavorsList = [];
@@ -1441,6 +1443,8 @@
     let searchTerm = "";
     let onlyInStock = false;
     let isAdminUnlocked = false;
+    let cloudBinId = null;
+    let cloudSyncInFlight = false;
 
     let leafletMap = null;
     let leafletMarker = null;
@@ -1468,12 +1472,152 @@
       }
     }
 
+    function mergeOrdersLists(localArr, remoteArr) {
+      const map = new Map();
+      const addAll = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((item) => {
+          if (!item || !item.id) return;
+          const existing = map.get(item.id);
+          if (!existing) {
+            map.set(item.id, {
+              ...item,
+              messages: Array.isArray(item.messages) ? item.messages.slice() : []
+            });
+          } else {
+            const msgMap = new Map();
+            (Array.isArray(existing.messages) ? existing.messages : []).forEach((m, idx) => {
+              msgMap.set(m.id || `e-${idx}`, m);
+            });
+            (Array.isArray(item.messages) ? item.messages : []).forEach((m, idx) => {
+              msgMap.set(m.id || `r-${idx}`, m);
+            });
+            const mergedMsgs = Array.from(msgMap.values());
+            map.set(item.id, {
+              ...existing,
+              ...item,
+              status: item.status === "Traité" || existing.status === "Traité" ? "Traité" : (item.status || existing.status || "Nouveau"),
+              messages: mergedMsgs
+            });
+          }
+        });
+      };
+      addAll(remoteArr);
+      addAll(localArr);
+      return Array.from(map.values()).sort((a, b) => {
+        const ta = Number(String(a.id || "").split("-")[1] || 0);
+        const tb = Number(String(b.id || "").split("-")[1] || 0);
+        return tb - ta;
+      });
+    }
+
+    function getSharedBinIdFromUrlOrStorage() {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const fromUrl = params.get("syncBin") || params.get("ordersBin");
+        if (fromUrl && /^[a-zA-Z0-9_-]{6,64}$/.test(fromUrl.trim())) {
+          localStorage.setItem(CLOUD_BIN_ID_KEY, fromUrl.trim());
+          return fromUrl.trim();
+        }
+      } catch (e) {}
+      try {
+        const stored = localStorage.getItem(CLOUD_BIN_ID_KEY);
+        if (stored && /^[a-zA-Z0-9_-]{6,64}$/.test(stored.trim())) {
+          return stored.trim();
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function ensureCloudBin(createIfMissing) {
+      if (cloudBinId) return cloudBinId;
+      const existing = getSharedBinIdFromUrlOrStorage();
+      if (existing) {
+        cloudBinId = existing;
+        return cloudBinId;
+      }
+      if (!createIfMissing) return null;
+      try {
+        const res = await fetch(CLOUD_API_BASE, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orders: ordersList, updatedAt: Date.now() })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const createdId = data && (data.id || data.bin_id || data.key);
+        if (createdId && /^[a-zA-Z0-9_-]{6,64}$/.test(String(createdId).trim())) {
+          cloudBinId = String(createdId).trim();
+          try {
+            localStorage.setItem(CLOUD_BIN_ID_KEY, cloudBinId);
+          } catch (e) {}
+          return cloudBinId;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function pushOrdersToCloud() {
+      if (cloudSyncInFlight) return;
+      cloudSyncInFlight = true;
+      try {
+        const binId = await ensureCloudBin(true);
+        if (!binId) return;
+        await fetch(`${CLOUD_API_BASE}/${encodeURIComponent(binId)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orders: ordersList, updatedAt: Date.now() })
+        });
+      } catch (e) {
+      } finally {
+        cloudSyncInFlight = false;
+      }
+    }
+
+    async function pullOrdersFromCloud() {
+      if (cloudSyncInFlight) return;
+      const binId = await ensureCloudBin(false);
+      if (!binId) return;
+      cloudSyncInFlight = true;
+      try {
+        const res = await fetch(`${CLOUD_API_BASE}/${encodeURIComponent(binId)}?t=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const remoteOrders = data && Array.isArray(data.orders) ? data.orders : null;
+        if (!remoteOrders) return;
+
+        const prevJson = JSON.stringify(ordersList);
+        ordersList = mergeOrdersLists(ordersList, remoteOrders);
+        const nextJson = JSON.stringify(ordersList);
+
+        if (nextJson !== prevJson) {
+          try {
+            localStorage.setItem(ORDERS_STORAGE_KEY, nextJson);
+          } catch (e) {}
+          updateOrdersBadges();
+          if (isAdminUnlocked) {
+            renderAdminOrders();
+          }
+          if (activeClientChatOrderId) {
+            renderClientOrderChatModal();
+          }
+          syncFloatingClientChatBtn();
+        }
+      } catch (e) {
+      } finally {
+        cloudSyncInFlight = false;
+      }
+    }
+
     function persistOrders() {
       try {
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersList));
       } catch (err) {
         // Ignore storage quota errors
       }
+      pushOrdersToCloud();
     }
 
     function updateOrdersBadges() {
@@ -2159,6 +2303,17 @@
       loadFlavors();
       loadOrders();
       loadClientActiveOrderId();
+      pullOrdersFromCloud();
+      setInterval(() => {
+        if (!document.hidden) {
+          pullOrdersFromCloud();
+        }
+      }, 2500);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          pullOrdersFromCloud();
+        }
+      });
       syncFloatingClientChatBtn();
       updateManageButtonState();
       updateOrdersBadges();
