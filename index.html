@@ -1180,6 +1180,19 @@
     </div>
   </div>
 
+  <!-- Floating client order chat button (visible once a client places an order) -->
+  <button
+    id="floatingClientChatBtn"
+    type="button"
+    aria-label="Ouvrir le chat de ma commande"
+    title="Chat de ma commande"
+    class="hidden fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 border border-emerald-300/50 text-white shadow-violetGlow flex items-center gap-2 transition-all duration-200 active:scale-95"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse shrink-0"></span>
+    <span class="text-xs font-extrabold tracking-tight">Chat commande</span>
+    <span id="floatingClientChatBadge" class="px-1.5 py-0.5 rounded-full bg-black/35 text-[10px] font-extrabold text-emerald-100">1</span>
+  </button>
+
   <!-- Toast notification -->
   <div
     id="toastBanner"
@@ -1556,6 +1569,7 @@
       if (activeClientChatOrderId === orderId) {
         renderClientOrderChatModal();
       }
+      syncFloatingClientChatBtn();
       return entry;
     }
 
@@ -1576,6 +1590,51 @@
       if (modal) {
         modal.classList.add("hidden");
         modal.style.display = "none";
+      }
+    }
+
+    const CLIENT_ACTIVE_ORDER_KEY = "jnr_falcon_18k_client_active_order_v1";
+    let clientActiveOrderId = null;
+
+    function loadClientActiveOrderId() {
+      try {
+        const saved = localStorage.getItem(CLIENT_ACTIVE_ORDER_KEY);
+        clientActiveOrderId = saved && String(saved).trim() ? String(saved).trim() : null;
+      } catch (e) {
+        clientActiveOrderId = null;
+      }
+    }
+
+    function setClientActiveOrderId(orderId) {
+      clientActiveOrderId = orderId ? String(orderId) : null;
+      try {
+        if (clientActiveOrderId) {
+          localStorage.setItem(CLIENT_ACTIVE_ORDER_KEY, clientActiveOrderId);
+        } else {
+          localStorage.removeItem(CLIENT_ACTIVE_ORDER_KEY);
+        }
+      } catch (e) {}
+      syncFloatingClientChatBtn();
+    }
+
+    function syncFloatingClientChatBtn() {
+      const btn = document.getElementById("floatingClientChatBtn");
+      const badge = document.getElementById("floatingClientChatBadge");
+      if (!btn) return;
+
+      const order = clientActiveOrderId
+        ? ordersList.find((o) => o.id === clientActiveOrderId)
+        : null;
+
+      if (!order) {
+        btn.classList.add("hidden");
+        return;
+      }
+
+      btn.classList.remove("hidden");
+      if (badge) {
+        const msgCount = Array.isArray(order.messages) ? order.messages.length : 0;
+        badge.textContent = String(Math.max(1, msgCount));
       }
     }
 
@@ -2095,6 +2154,8 @@
 
       loadFlavors();
       loadOrders();
+      loadClientActiveOrderId();
+      syncFloatingClientChatBtn();
       updateManageButtonState();
       updateOrdersBadges();
       renderGrid();
@@ -2691,6 +2752,7 @@
           if (handleInput) handleInput.value = "";
           if (noteInput) noteInput.value = "";
 
+          setClientActiveOrderId(newOrder.id);
           closeOrderMapModal();
           openClientOrderChat(newOrder.id);
           triggerToast(`Commande envoyée • Chat ouvert avec PUFF.06K5`);
@@ -3061,6 +3123,15 @@
       if (closeClientChatBtn) {
         closeClientChatBtn.addEventListener("click", closeClientOrderChat);
       }
+      const floatingClientChatBtn = document.getElementById("floatingClientChatBtn");
+      if (floatingClientChatBtn) {
+        floatingClientChatBtn.addEventListener("click", () => {
+          if (clientActiveOrderId) {
+            openClientOrderChat(clientActiveOrderId);
+          }
+        });
+      }
+
 
       if (clientChatForm) {
         clientChatForm.addEventListener("submit", (e) => {
@@ -3100,6 +3171,7 @@
             if (activeClientChatOrderId) {
               renderClientOrderChatModal();
             }
+            syncFloatingClientChatBtn();
           }
         });
       }
