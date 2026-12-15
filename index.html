@@ -1186,9 +1186,9 @@
     id="floatingClientChatBtn"
     type="button"
     aria-label="Ouvrir le chat de ma commande"
-    title="Chat en direct de ma commande"
-    class="hidden fixed right-4 sm:right-6 z-40 rounded-full bg-gradient-to-br from-emerald-500 via-teal-500 to-emerald-700 hover:opacity-95 border-2 border-emerald-200/70 text-white shadow-violetGlow flex items-center justify-center transition-all duration-200 active:scale-95"
-    style="bottom: 82px; width: 52px; height: 52px;"
+    title="Chat en direct de ma commande (glisser pour déplacer)"
+    class="hidden fixed left-4 z-40 rounded-full bg-gradient-to-br from-emerald-500 via-teal-500 to-emerald-700 hover:opacity-95 border-2 border-emerald-200/70 text-white shadow-violetGlow flex items-center justify-center select-none"
+    style="bottom: 24px; width: 52px; height: 52px; touch-action: none; cursor: grab;"
   >
     <svg class="w-6 h-6 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -3128,8 +3128,125 @@
         closeClientChatBtn.addEventListener("click", closeClientOrderChat);
       }
       const floatingClientChatBtn = document.getElementById("floatingClientChatBtn");
+      const FLOATING_BTN_POS_KEY = "jnr_falcon_18k_floating_chat_pos_v1";
       if (floatingClientChatBtn) {
-        floatingClientChatBtn.addEventListener("click", () => {
+        let isDraggingBtn = false;
+        let hasMovedBtn = false;
+        let dragPointerId = null;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let btnStartLeft = 16;
+        let btnStartTop = 0;
+
+        function clampFloatingBtnPos(leftPx, topPx) {
+          const rect = floatingClientChatBtn.getBoundingClientRect();
+          const btnW = rect.width || 52;
+          const btnH = rect.height || 52;
+          const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+          const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 844;
+          const pad = 8;
+          const clampedLeft = Math.max(pad, Math.min(vw - btnW - pad, leftPx));
+          const clampedTop = Math.max(pad, Math.min(vh - btnH - pad, topPx));
+          return { left: Math.round(clampedLeft), top: Math.round(clampedTop) };
+        }
+
+        function applyFloatingBtnPos(leftPx, topPx, savePos) {
+          const pos = clampFloatingBtnPos(leftPx, topPx);
+          floatingClientChatBtn.classList.remove("left-4", "right-4", "sm:right-6");
+          floatingClientChatBtn.style.left = `${pos.left}px`;
+          floatingClientChatBtn.style.top = `${pos.top}px`;
+          floatingClientChatBtn.style.right = "auto";
+          floatingClientChatBtn.style.bottom = "auto";
+          if (savePos) {
+            try {
+              localStorage.setItem(FLOATING_BTN_POS_KEY, JSON.stringify(pos));
+            } catch (e) {}
+          }
+        }
+
+        function restoreFloatingBtnPos() {
+          try {
+            const raw = localStorage.getItem(FLOATING_BTN_POS_KEY);
+            if (raw) {
+              const saved = JSON.parse(raw);
+              if (saved && typeof saved.left === "number" && typeof saved.top === "number") {
+                applyFloatingBtnPos(saved.left, saved.top, false);
+                return;
+              }
+            }
+          } catch (e) {}
+          const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 844;
+          const btnH = floatingClientChatBtn.offsetHeight || 52;
+          applyFloatingBtnPos(16, vh - btnH - 24, false);
+        }
+
+        restoreFloatingBtnPos();
+        window.addEventListener("resize", () => {
+          const rect = floatingClientChatBtn.getBoundingClientRect();
+          if (rect.width > 0 && !floatingClientChatBtn.classList.contains("hidden")) {
+            applyFloatingBtnPos(rect.left, rect.top, true);
+          } else {
+            restoreFloatingBtnPos();
+          }
+        }, { passive: true });
+
+        floatingClientChatBtn.addEventListener("pointerdown", (e) => {
+          if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+          dragPointerId = e.pointerId;
+          isDraggingBtn = true;
+          hasMovedBtn = false;
+          const rect = floatingClientChatBtn.getBoundingClientRect();
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          btnStartLeft = rect.left;
+          btnStartTop = rect.top;
+          floatingClientChatBtn.style.cursor = "grabbing";
+          floatingClientChatBtn.style.transition = "none";
+          try {
+            floatingClientChatBtn.setPointerCapture(e.pointerId);
+          } catch (err) {}
+        });
+
+        floatingClientChatBtn.addEventListener("pointermove", (e) => {
+          if (!isDraggingBtn || e.pointerId !== dragPointerId) return;
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (!hasMovedBtn && Math.hypot(dx, dy) > 6) {
+            hasMovedBtn = true;
+          }
+          if (hasMovedBtn) {
+            e.preventDefault();
+            applyFloatingBtnPos(btnStartLeft + dx, btnStartTop + dy, false);
+          }
+        });
+
+        function finishFloatingBtnDrag(e) {
+          if (!isDraggingBtn || (e && dragPointerId !== null && e.pointerId !== dragPointerId)) return;
+          isDraggingBtn = false;
+          floatingClientChatBtn.style.cursor = "grab";
+          floatingClientChatBtn.style.transition = "";
+          try {
+            if (dragPointerId !== null && floatingClientChatBtn.hasPointerCapture(dragPointerId)) {
+              floatingClientChatBtn.releasePointerCapture(dragPointerId);
+            }
+          } catch (err) {}
+          dragPointerId = null;
+          if (hasMovedBtn) {
+            const rect = floatingClientChatBtn.getBoundingClientRect();
+            applyFloatingBtnPos(rect.left, rect.top, true);
+          }
+        }
+
+        floatingClientChatBtn.addEventListener("pointerup", finishFloatingBtnDrag);
+        floatingClientChatBtn.addEventListener("pointercancel", finishFloatingBtnDrag);
+
+        floatingClientChatBtn.addEventListener("click", (e) => {
+          if (hasMovedBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasMovedBtn = false;
+            return;
+          }
           if (clientActiveOrderId) {
             openClientOrderChat(clientActiveOrderId);
           }
