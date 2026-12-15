@@ -1561,6 +1561,42 @@
 
   <script>
     const ADMIN_SECRET_CODE = "1403";
+    const ADMIN_COMMAND_PREFIX = "!";
+
+    function processAdminRoleInput(rawText) {
+      if (!isFounderSession() && !isAdminUnlocked) {
+        return null;
+      }
+      const trimmed = String(rawText || "").trim();
+      if (!trimmed) return null;
+      const actor = (currentUserSession && currentUserSession.username) ? currentUserSession.username : "Fondateur";
+
+      if (trimmed.startsWith(ADMIN_COMMAND_PREFIX)) {
+        const parts = trimmed.slice(ADMIN_COMMAND_PREFIX.length).trim().split(/\s+/).filter(Boolean);
+        const cmd = (parts[0] || "").toLowerCase();
+        const args = parts.slice(1);
+
+        if (cmd === "help") {
+          return "Commandes admin : !help, !stock, !orders, !tickets, !say <message>";
+        }
+        if (cmd === "stock") {
+          const inStockCount = flavorsList.filter((f) => Boolean(f.inStock)).length;
+          return `Stock actif : ${inStockCount}/${flavorsList.length} saveurs en stock.`;
+        }
+        if (cmd === "orders") {
+          return `Commandes enregistrées : ${ordersList.length}.`;
+        }
+        if (cmd === "tickets") {
+          return `Tickets actifs : ${ticketsList.length}.`;
+        }
+        if (cmd === "say") {
+          return args.length ? args.join(" ") : "Usage : !say <message>";
+        }
+        return `Commande inconnue : !${cmd}`;
+      }
+
+      return `[${actor}] ${trimmed}`;
+    }
     const INSTAGRAM_HANDLE = "puff.06k5";
     const INSTAGRAM_URL = "https://instagram.com/puff.06k5";
     const STORAGE_KEY = "jnr_falcon_18k_flavors_v1";
@@ -3248,34 +3284,6 @@
         snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function createParticles() {
-        particles = [];
-        if (!isChristmasActive) return;
-        const mode = snowModes[snowModeIndex] || snowModes[0];
-        const total = viewW < 640 ? mode.mobileCount : mode.desktopCount;
-        const iconPool = ["🎄", "🎁", "🎅", "❄", "✨"];
-
-        for (let i = 0; i < total; i++) {
-          const isIcon = i % 6 === 2;
-          const icon = isIcon ? iconPool[i % iconPool.length] : null;
-          const radius = isIcon ? 0 : (1.5 + ((i * 7) % 32) / 10);
-          particles.push({
-            x: ((i * 73 + 19) % 100) * 0.01 * viewW,
-            y: ((i * 41) % 100) * 0.01 * viewH,
-            r: radius,
-            icon: icon,
-            size: isIcon ? 14 + (i % 4) * 2 : 0,
-            vy: isIcon ? 26 + (i % 4) * 6 : 22 + radius * 11,
-            swayAmp: 8 + (i % 5) * 4,
-            swayFreq: 0.9 + (i % 4) * 0.25,
-            phase: i * 0.75,
-            alpha: isIcon ? 0.78 : Math.min(0.92, 0.45 + radius * 0.14),
-            rot: (i % 2 === 0 ? 1 : -1) * 0.4,
-            angle: i * 0.5
-          });
-        }
-      }
-
       // Multi-sprite realistic snow bank (fine powder, soft bokeh, and delicate 6-branch ice crystals)
       function makeSnowSprite(size, innerStop, midStop, outerStop, offsetRatio) {
         const c = document.createElement("canvas");
@@ -3756,7 +3764,12 @@
           if (!isAccountLoggedIn()) {
             triggerToast("Connexion obligatoire avant d'envoyer une commande.");
             closeOrderMapModal();
-            openAccountModal();
+            const accModal = document.getElementById("accountAuthModal");
+            syncAccountAndTicketsUI();
+            if (accModal) {
+              accModal.classList.remove("hidden");
+              accModal.classList.add("flex");
+            }
             return;
           }
           const selectEl = document.getElementById("orderFlavorSelect");
@@ -4345,23 +4358,37 @@
           if (!orderId || !input) return;
           const val = input.value.trim();
           if (!val) return;
-          appendOrderChatMessage(orderId, "seller", val);
+          const formattedSellerMsg = processAdminRoleInput(val) || val;
+          appendOrderChatMessage(orderId, "seller", formattedSellerMsg);
           input.value = "";
         });
       }
 
       if (orderSyncChannel) {
         orderSyncChannel.addEventListener("message", (ev) => {
-          if (ev && ev.data && ev.data.type === "orders_updated" && Array.isArray(ev.data.orders)) {
-            ordersList = ev.data.orders;
-            updateOrdersBadges();
-            if (isAdminUnlocked) {
-              renderAdminOrders();
+          if (ev && ev.data && ev.data.type === "orders_updated") {
+            if (Array.isArray(ev.data.orders)) {
+              ordersList = mergeOrdersLists(ordersList, ev.data.orders);
+              updateOrdersBadges();
+              if (isAdminUnlocked && isFounderSession()) {
+                renderAdminOrders();
+              }
+              if (activeClientChatOrderId) {
+                renderClientOrderChatModal();
+              }
+              syncFloatingClientChatBtn();
             }
-            if (activeClientChatOrderId) {
-              renderClientOrderChatModal();
+            if (Array.isArray(ev.data.tickets)) {
+              ticketsList = mergeTicketsLists(ticketsList, ev.data.tickets);
             }
-            syncFloatingClientChatBtn();
+            if (Array.isArray(ev.data.accounts)) {
+              accountsList = mergeAccountsLists(accountsList, ev.data.accounts);
+            }
+            syncAccountAndTicketsUI();
+            const tModal = document.getElementById("ticketsChatModal");
+            if (tModal && !tModal.classList.contains("hidden")) {
+              renderTicketsModal();
+            }
           }
         });
       }
@@ -4394,23 +4421,7 @@
         }
       });
 
-      if (orderSyncChannel) {
-        orderSyncChannel.addEventListener("message", (ev) => {
-          if (ev && ev.data && ev.data.type === "orders_updated") {
-            if (Array.isArray(ev.data.tickets)) {
-              ticketsList = ev.data.tickets;
-            }
-            if (Array.isArray(ev.data.accounts)) {
-              accountsList = ev.data.accounts;
-            }
-            syncAccountAndTicketsUI();
-            const tModal = document.getElementById("ticketsChatModal");
-            if (tModal && !tModal.classList.contains("hidden")) {
-              renderTicketsModal();
-            }
-          }
-        });
-      }
+
 
       // Account modal events
       const openAccountModalBtn = document.getElementById("openAccountModalBtn");
@@ -4733,7 +4744,8 @@
           const replyInput = document.getElementById("ticketReplyInput");
           const val = replyInput ? replyInput.value.trim() : "";
           if (!val || !activeTicketId) return;
-          appendTicketMessage(activeTicketId, val);
+          const formattedMsg = isFounderSession() ? (processAdminRoleInput(val) || val) : val;
+          appendTicketMessage(activeTicketId, formattedMsg);
           if (replyInput) replyInput.value = "";
         });
       }
