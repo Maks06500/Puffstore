@@ -724,7 +724,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           <span id="manageBtnText" class="hidden sm:inline">Gérer</span>
-          <span id="ordersBadgeCount" class="px-1.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-400/40 text-[10px] font-extrabold text-orange-200">0</span>
+          <span id="ordersBadgeCount" class="hidden px-1.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-400/40 text-[10px] font-extrabold text-orange-200">0</span>
         </button>
       </div>
     </div>
@@ -1481,6 +1481,7 @@
       const badge = document.getElementById("ordersBadgeCount");
       const adminCount = document.getElementById("adminOrdersCount");
       if (badge) {
+        badge.classList.toggle("hidden", !isAdminUnlocked);
         badge.textContent = String(unreadCount > 0 ? unreadCount : ordersList.length);
       }
       if (adminCount) {
